@@ -2,3 +2,14 @@
 
 | Date | Decision | Options considered | Why |
 |---|---|---|---|
+| 2026-12-18 | Settings through a web page served by the clock; no native app for now | Native phone app | A native app is a second product; the web page works on any phone. Revisit if this becomes a product. |
+| 2026-12-18 | Same device in every room; each unit has its own ID and settings | Bedside, kitchen and desk variants | One design to build and test; alarms choose which units they play on. |
+| 2026-12-18 | Clocks are controllers for one software alarm system; snooze and dismiss act on the alarm event | Each clock runs its own alarms | Dismissing on one clock must end the alarm everywhere it plays. Details at requirements. |
+| 2026-12-18 | A Wi-Fi-down plan is required | Rely on Wi-Fi | An alarm clock must not miss an alarm. Details at requirements. |
+| 2026-12-18 | Calendars: Outlook and iCloud shared calendars | Google only | Both publish a private calendar link (ICS), so one reader covers both. |
+| 2026-12-18 | Sunrise light built into the clock; room-light control (Hue or similar) in v2 | Room lights only | Works without other smart-home gear. Hue needs only firmware later, no hardware. |
+| 2026-12-18 | Wake light aimed at one side of the bed; alarm sound starts quiet | Room-filling light and sound | Must work for two people sharing a bed. |
+| 2026-12-18 | Sleep-phase wake out of v1, option kept open | Radar in v1 | Hobby radar gives breathing and heart rate, not sleep stages. Reserve a connector and case space. |
+| 2026-12-18 | No vibration | Pillow puck or wearable | Not needed. |
+| 2026-12-18 | v1 is personal, designed as if it could become a product | Pure one-off | A product is fairly likely: pre-certified radio, tracked unit cost. |
+| 2026-12-18 | Public repo | Private while it might be a product | Owner's call; studio default. |

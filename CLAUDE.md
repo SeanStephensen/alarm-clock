@@ -1,0 +1,43 @@
+# Alarm clock: project memory
+
+Follow `~/Documents/Projects/studio/RULES.md` before working here (it covers reading other projects and studio lessons).
+No personal info in this repo: it is public.
+
+## Goal
+Personal use for v1; becoming a product later is fairly likely, so design v1 as if it could be one.
+A system of identical e-ink alarm clocks (bedside, kitchen, desk) with a built-in sunrise light. The clocks are controllers for one software alarm system that reads shared calendars.
+
+## Status
+- Stage: 0 Kickoff
+- Last gate passed: none
+- Next step: owner picks a budget tier from `docs/benchmark.md` and approves kickoff
+- Budget: not chosen yet
+
+## Key decisions (details in docs/decisions.md)
+- 2026-12-18: Settings through a web page served by the clock; no native app for now.
+- 2026-12-18: Every room gets the same device; each unit has its own ID and settings.
+- 2026-12-18: Clocks are controllers for one software alarm system. Alarm behaviour details at requirements.
+- 2026-12-18: Sunrise light built in; room-light control (Hue or similar) in v2.
+- 2026-12-18: Sleep-phase wake and vibration are out of v1.
+- 2026-12-18: Repo is public.
+
+## Lessons: candidates for studio
+- Calendar and notification data: the keyboard needs the same. Build one shared approach (ICS links, device web page), not two.
+
+## Open questions for the owner
+- Budget tier (see `docs/benchmark.md`).
+- Wi-Fi-down plan: needed, details at requirements.
+
+## Related ideas (studio issues)
+- studio#9 Pocket alarm: e-ink pocket watch in the same family.
+- studio#10 Under-mattress sleep-cycle sensor that feeds any alarm clock.
+
+## Repo map
+- `docs/`: benchmark, requirements, decisions, reviews, test reports
+- `mech/`: build123d CAD source; `mech/out/` exports (STEP/STL/GLB)
+- `elec/`: KiCad project
+- `firmware/`: clock firmware
+- `software/`: alarm system and settings web page
+- `bom/`: BOM CSVs per revision
+- `build/`: assembly instructions
+- `site/`: web viewer (GitHub Pages)

@@ -8,10 +8,10 @@ Personal use for v1; becoming a product later is fairly likely, so design v1 as 
 A system of identical e-ink alarm clocks (bedside, kitchen, desk) with a built-in sunrise light. The clocks are controllers for one software alarm system that reads shared calendars.
 
 ## Status
-- Stage: 0 Kickoff
-- Last gate passed: none
-- Next step: owner picks a budget tier from `docs/benchmark.md` and approves kickoff
-- Budget: not chosen yet
+- Stage: 1 Requirements
+- Last gate passed: Kickoff (approved 2026-12-18, docs/reviews/KICKOFF.md)
+- Next step: draft `docs/requirements.md` (incl. alarm system behaviour and Wi-Fi-down plan), owner reviews, then SRR
+- Budget: Tier B, CAD 900–1,400, in steps (see docs/benchmark.md section 5): two printed clocks first, wood housings later
 
 ## Key decisions (details in docs/decisions.md)
 - 2026-12-18: Settings through a web page served by the clock; no native app for now.
@@ -25,7 +25,6 @@ A system of identical e-ink alarm clocks (bedside, kitchen, desk) with a built-i
 - Calendar and notification data: the keyboard needs the same. Build one shared approach (ICS links, device web page), not two.
 
 ## Open questions for the owner
-- Budget tier (see `docs/benchmark.md`).
 - Wi-Fi-down plan: needed, details at requirements.
 
 ## Related ideas (studio issues)

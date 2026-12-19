@@ -54,6 +54,23 @@ Optional across tiers: a 3D printer (roughly CAD 400–700), already flagged in 
 
 Tier B. The value of this product is the system, not one clock, and a custom PCB is where the sunrise light's power and heat, the display and the audio get designed properly. Product-ready choices (pre-certified radio, tracked unit cost) cost little extra now and save a redesign later. The extra wood units from Tier C can follow once Rev A proves the design.
 
+## 5. Tier B in steps (picked 2026-12-18)
+
+Development costs are paid once, whatever the number of clocks. Unit costs repeat per clock. No 3D printer in the studio, so cases come from an online print service (or a friend's printer, which cuts a case to about CAD 10–20 of filament).
+
+| Step | What it buys | Cost (CAD) | Running total (CAD) |
+|---|---|---|---|
+| 1. Breadboard | Dev boards and modules to prove the display, light, audio and alarm software | 100–200 | 100–200 |
+| 2. First PCB spin | 5 boards from the fab with SMT assembly | 150–250 | 250–450 |
+| 3. Test prints | A couple of fit-check prints | 30–80 | 280–530 |
+| 4. Clock 1, printed | Parts for one clock (120–260) + printed case (30–80) | 150–340 | 430–870 |
+| 5. Clock 2, printed | Same again; uses a spare board from the first spin | 150–340 | 580–1,210 |
+| 6. PCB re-spin, if needed | Fixes found while testing clocks 1 and 2; expect one | 150–250 | 730–1,460 |
+| 7. Wood housings for both | Laser-cut or hand-finished wood, 40–120 each; electronics reused | 80–240 | 810–1,700 |
+
+CNC-machined wood instead of laser-cut costs 150–400 per housing, which makes step 7 CAD 300–800.
+The case is designed so the same electronics drop into a printed or a wood housing.
+
 ## Sources
 - Sunrise alarm clock prices compared (US): https://dupple.com/blog/best-sunrise-alarm-clock-2026
 - Habity e-paper bedside clock: https://newatlas.com/around-the-home/habity-epaper-bedside-clock/

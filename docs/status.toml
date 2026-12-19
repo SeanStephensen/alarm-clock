@@ -13,8 +13,8 @@ text = "Benchmark report (DIY + COTS costs)"
 done = true
 
 [[criteria]]
-text = "Budget tiers proposed (owner picks one)"
-done = false
+text = "Budget tiers proposed, owner picked Tier B"
+done = true
 
 [[criteria]]
 text = "Repo set up"

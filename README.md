@@ -10,7 +10,7 @@ A family of identical e-ink alarm clocks for bedside, kitchen and desk, with a b
 Kickoff checklist:
 - [x] Goal set (personal v1, product likely later)
 - [x] Benchmark report: [docs/benchmark.md](docs/benchmark.md)
-- [ ] Budget tiers proposed (Tier B recommended), owner picks one
+- [x] Budget tiers proposed, Tier B picked
 - [x] Repo set up
 - [ ] Owner approves kickoff
 

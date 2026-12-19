@@ -13,3 +13,4 @@
 | 2026-12-18 | No vibration | Pillow puck or wearable | Not needed. |
 | 2026-12-18 | v1 is personal, designed as if it could become a product | Pure one-off | A product is fairly likely: pre-certified radio, tracked unit cost. |
 | 2026-12-18 | Public repo | Private while it might be a product | Owner's call; studio default. |
+| 2026-12-18 | Budget Tier B (CAD 900–1,400), built in steps: printed clock 1, printed clock 2, then wood housings | A dev-board prototype, C full set in wood | The value is the multi-clock system and a product-ready PCB; printed cases prove the design before paying for wood |

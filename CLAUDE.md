@@ -10,8 +10,8 @@ A system of identical e-ink alarm clocks (bedside, kitchen, desk) with a built-i
 ## Status
 - Stage: 0 Kickoff
 - Last gate passed: none
-- Next step: owner picks a budget tier from `docs/benchmark.md` and approves kickoff
-- Budget: not chosen yet
+- Next step: owner approves kickoff
+- Budget: Tier B, CAD 900–1,400, in steps (see docs/benchmark.md section 5): two printed clocks first, wood housings later
 
 ## Key decisions (details in docs/decisions.md)
 - 2026-12-18: Settings through a web page served by the clock; no native app for now.
@@ -25,7 +25,6 @@ A system of identical e-ink alarm clocks (bedside, kitchen, desk) with a built-i
 - Calendar and notification data: the keyboard needs the same. Build one shared approach (ICS links, device web page), not two.
 
 ## Open questions for the owner
-- Budget tier (see `docs/benchmark.md`).
 - Wi-Fi-down plan: needed, details at requirements.
 
 ## Related ideas (studio issues)

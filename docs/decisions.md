@@ -14,3 +14,5 @@
 | 2026-12-18 | v1 is personal, designed as if it could become a product | Pure one-off | A product is fairly likely: pre-certified radio, tracked unit cost. |
 | 2026-12-18 | Public repo | Private while it might be a product | Owner's call; studio default. |
 | 2026-12-18 | Budget Tier B (CAD 900–1,400), built in steps: printed clock 1, printed clock 2, then wood housings | A dev-board prototype, C full set in wood | The value is the multi-clock system and a product-ready PCB; printed cases prove the design before paying for wood |
+| 2026-12-19 | No custom PCB for personal v1; clocks built from off-the-shelf boards (2–3 units) | Custom KiCad PCB with one re-spin | Only 2–3 personal units; a dev-board clock costs about CAD 130–200 against 430–870 for the first custom-PCB clock. Custom PCB revisited only if this becomes a product. |
+| 2026-12-19 | Controller board: ESP32 vs Raspberry Pi Zero 2 W, to be picked | ESP32-S3 board, Pi Zero 2 W | Owner prefers a Pi; ESP32 is instant-on, has no SD card and keeps time without Wi-Fi. Side-by-side given to the owner. |

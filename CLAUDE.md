@@ -28,7 +28,8 @@ A system of identical e-ink alarm clocks (bedside, kitchen, desk) with a built-i
 ## Open questions for the owner
 - Wi-Fi-down plan: needed, details at requirements.
 - Screen type: owner wants custom messages and animations. Prototype one 2.7 in memory LCD clock and one 2.7 in e-paper clock, otherwise identical, then pick. Size revisited at render stage.
-- Leanings (not final): physical buttons rather than touch; side-lit screen.
+- Controls: no touchscreen. Everything else is open, to explore creatively at requirements and concept: buttons, dials, rotary controls, switches, touch-sensing through the casing (the ESP32-S3 has capacitive touch pins).
+- Leaning (not final): side-lit screen.
 
 ## Related ideas (studio issues)
 - studio#9 Pocket alarm: e-ink pocket watch in the same family.

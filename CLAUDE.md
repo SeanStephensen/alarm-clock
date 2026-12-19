@@ -20,13 +20,14 @@ A system of identical e-ink alarm clocks (bedside, kitchen, desk) with a built-i
 - 2026-12-18: Sunrise light built in; room-light control (Hue or similar) in v2.
 - 2026-12-18: Sleep-phase wake and vibration are out of v1.
 - 2026-12-18: Repo is public.
-- 2026-12-19: No custom PCB for personal v1; off-the-shelf boards. ESP32 vs Pi Zero 2 W still open.
+- 2026-12-19: No custom PCB for personal v1; off-the-shelf boards, ESP32-S3 in every clock.
 
 ## Lessons: candidates for studio
 - Calendar and notification data: the keyboard needs the same. Build one shared approach (ICS links, device web page), not two.
 
 ## Open questions for the owner
 - Wi-Fi-down plan: needed, details at requirements.
+- Screen type: owner wants custom messages and animations. E-paper cannot animate smoothly; compare e-paper, memory LCD and LCD/OLED at requirements.
 
 ## Related ideas (studio issues)
 - studio#9 Pocket alarm: e-ink pocket watch in the same family.

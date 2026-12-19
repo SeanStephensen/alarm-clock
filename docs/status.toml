@@ -5,21 +5,33 @@ stage = 1
 skip = []   # optional stages to hide, e.g. [3] for no risk-reduction prototypes
 
 [[criteria]]
-text = "Inspiration board and feel words the owner says yes to"
+text = "Inspiration board started"
+done = true
+
+[[criteria]]
+text = "Feel words and moments the owner says \"yes, that's it\" to"
 done = false
 
 [[criteria]]
-text = "Moments written"
+text = "Numbered requirements drafted with priorities"
+done = true
+
+[[criteria]]
+text = "Alarm system behaviour and Wi-Fi-down plan defined"
 done = false
 
 [[criteria]]
-text = "Numbered requirements with priorities, including feel requirements"
+text = "Owner reviewed requirements"
 done = false
 
 [[criteria]]
-text = "Wi-Fi-down plan defined"
+text = "Every must requirement has a way to test it (feel ones: owner tries a sample)"
 done = false
 
 [[criteria]]
-text = "Owner approves SRR (brief review)"
+text = "Two-way check: features earn their form, form earns its function"
+done = false
+
+[[criteria]]
+text = "Owner approves SRR"
 done = false

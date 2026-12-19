@@ -21,6 +21,7 @@ A system of identical e-ink alarm clocks (bedside, kitchen, desk) with a built-i
 - 2026-12-18: Sleep-phase wake and vibration are out of v1.
 - 2026-12-18: Repo is public.
 - 2026-12-19: No custom PCB for personal v1; off-the-shelf boards, ESP32-S3 in every clock.
+- 2026-12-19: Battery powered, charged by USB-C and Qi; works while charging, USB-C port not on the bottom.
 
 ## Lessons: candidates for studio
 - Calendar and notification data: the keyboard needs the same. Build one shared approach (ICS links, device web page), not two.
@@ -30,6 +31,7 @@ A system of identical e-ink alarm clocks (bedside, kitchen, desk) with a built-i
 - Screen type: owner wants custom messages and animations. Prototype one 2.7 in memory LCD clock and one 2.7 in e-paper clock, otherwise identical, then pick. Size revisited at render stage.
 - Controls: no touchscreen. Everything else is open, to explore creatively at requirements and concept: buttons, dials, rotary controls, switches, touch-sensing through the casing (the ESP32-S3 has capacitive touch pins).
 - Leaning (not final): side-lit screen.
+- Soft requirement: works offline away from home (e.g. camping): keeps time without Wi-Fi (RTC), copes with cold. Li-ion must not charge below 0 °C, so the charger needs a temperature cut-off.
 
 ## Related ideas (studio issues)
 - studio#9 Pocket alarm: e-ink pocket watch in the same family.

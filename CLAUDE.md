@@ -8,7 +8,7 @@ Personal use for v1; becoming a product later is fairly likely, so design v1 as 
 A system of identical e-ink alarm clocks (bedside, kitchen, desk) with a built-in sunrise light. The clocks are controllers for one software alarm system that reads shared calendars.
 
 ## Status
-- Stage: 1 Requirements
+- Stage: 1 Brief (inspiration + requirements, studio PROCESS.md)
 - Last gate passed: Kickoff (approved 2026-12-18, docs/reviews/KICKOFF.md)
 - ON HOLD (owner, 2026-12-19): no work on controls, shape or material until inspiration and look-and-feel are discussed (blended inspiration + requirements stage).
 - Next step when resumed: inspiration and look-and-feel, then draft `docs/requirements.md` (incl. alarm system behaviour and Wi-Fi-down plan), owner reviews, then SRR

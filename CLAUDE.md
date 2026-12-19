@@ -11,7 +11,7 @@ A system of identical e-ink alarm clocks (bedside, kitchen, desk) with a built-i
 - Stage: 1 Requirements
 - Last gate passed: Kickoff (approved 2026-12-18, docs/reviews/KICKOFF.md)
 - Next step: draft `docs/requirements.md` (incl. alarm system behaviour and Wi-Fi-down plan), owner reviews, then SRR
-- Budget: Tier B, CAD 900–1,400, in steps (see docs/benchmark.md section 5): two printed clocks first, wood housings later
+- Budget: Tier B picked, then cut: no custom PCB for personal v1. Off-the-shelf boards, about CAD 130–200 per clock, printed cases first, wood later.
 
 ## Key decisions (details in docs/decisions.md)
 - 2026-12-18: Settings through a web page served by the clock; no native app for now.
@@ -20,6 +20,7 @@ A system of identical e-ink alarm clocks (bedside, kitchen, desk) with a built-i
 - 2026-12-18: Sunrise light built in; room-light control (Hue or similar) in v2.
 - 2026-12-18: Sleep-phase wake and vibration are out of v1.
 - 2026-12-18: Repo is public.
+- 2026-12-19: No custom PCB for personal v1; off-the-shelf boards. ESP32 vs Pi Zero 2 W still open.
 
 ## Lessons: candidates for studio
 - Calendar and notification data: the keyboard needs the same. Build one shared approach (ICS links, device web page), not two.

@@ -22,6 +22,8 @@ Brief checklist:
 |---|---|
 | [docs/benchmark.md](docs/benchmark.md) | What comparable clocks and DIY builds cost, budget tiers |
 | [docs/inspiration.md](docs/inspiration.md) | Inspiration board, feel words and moments (the soft half of the brief) |
+| [docs/inspiration.md](docs/inspiration.md) | Feel words, moments, inspiration board |
+| [docs/requirements.md](docs/requirements.md) | Numbered requirements (brainstorm draft) |
 | [docs/decisions.md](docs/decisions.md) | Decision log |
 | [docs/style.md](docs/style.md) | Style direction (not chosen yet) |
 | [docs/reviews/](docs/reviews/) | Gate review records |

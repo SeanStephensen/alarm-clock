@@ -6,7 +6,7 @@ skip = []   # optional stages to hide, e.g. [3] for no risk-reduction prototypes
 
 [[criteria]]
 text = "Inspiration board started"
-done = false
+done = true
 
 [[criteria]]
 text = "Feel words and moments the owner says \"yes, that's it\" to"
@@ -14,7 +14,7 @@ done = false
 
 [[criteria]]
 text = "Numbered requirements drafted with priorities"
-done = false
+done = true
 
 [[criteria]]
 text = "Alarm system behaviour and Wi-Fi-down plan defined"

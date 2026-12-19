@@ -5,14 +5,14 @@ A family of identical e-ink alarm clocks for bedside, kitchen and desk, with a b
 ![Project timeline](docs/timeline.svg)
 
 ## Where we are
-**Stage 0: Kickoff.** Next gate: SRR (System Requirements Review), which signs off the numbered requirements.
+**Stage 1: Requirements.** Next gate: SRR (System Requirements Review), which signs off the numbered requirements. Kickoff approved 2026-12-18 ([review](docs/reviews/KICKOFF.md)).
 
-Kickoff checklist:
-- [x] Goal set (personal v1, product likely later)
-- [x] Benchmark report: [docs/benchmark.md](docs/benchmark.md)
-- [x] Budget tiers proposed, Tier B picked
-- [x] Repo set up
-- [ ] Owner approves kickoff
+Requirements checklist:
+- [ ] Numbered requirements drafted with priorities
+- [ ] Alarm system behaviour and Wi-Fi-down plan defined
+- [ ] Owner reviewed requirements
+- [ ] Every must requirement has a way to test it
+- [ ] Owner approves SRR
 
 ## Documents
 | File | What |

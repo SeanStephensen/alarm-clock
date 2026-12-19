@@ -22,6 +22,7 @@ A system of identical e-ink alarm clocks (bedside, kitchen, desk) with a built-i
 - 2026-12-18: Repo is public.
 - 2026-12-19: No custom PCB for personal v1; off-the-shelf boards, ESP32-S3 in every clock.
 - 2026-12-19: Battery powered, charged by USB-C and Qi; works while charging, USB-C port not on the bottom.
+- 2026-12-19: Sleep-and-wake device. All sounds, light colours, curves, timings and sequences are user-configurable software, not requirements. Hardware requirements: ~80 dB SPL at 1 m, clean at low volume; ~250 lux at pillow; RGB + warm/cool white; flicker-free dimming to near zero; storage for user sounds. Screen layouts also defined in software, changeable after build.
 
 ## Lessons: candidates for studio
 - Calendar and notification data: the keyboard needs the same. Build one shared approach (ICS links, device web page), not two.

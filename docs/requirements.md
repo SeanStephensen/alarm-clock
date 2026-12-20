@@ -66,9 +66,9 @@ Requirements name the clock's **inputs** only. What each input does (silence, sn
 |---|---|---|---|
 | R-40 | M | No touchscreen. *decided* | US-6 |
 | R-41 | M | Every input can be mapped in software to any action, per clock; at least one input is findable in the dark without looking. *decided* | US-6, US-8, US-14 |
-| R-42 | N | **Tip to toggle** (owner's idea): a symmetric L-shaped body with generously rounded corners and an accelerometer. Tipping the whole clock onto its other face is an input (e.g. arm or disarm); the screen rotates to match. | US-6, US-7 |
+| R-42 | S | **Tip to toggle** (owner's idea; used together with touch, R-44): an orientation sensor (accelerometer) makes tipping the clock an input; the screen re-lays itself out to match. Two forms to show at concept: (a) a perfectly symmetric L with equal legs and generously rounded corners, which looks the same after a tip; (b) a plain rectangle, upright for night and lying flat for day. | US-6, US-7 |
 | R-43 | N | Rotary control (knob or a turning ring/top) as an input (e.g. volume, brightness or time). | US-6 |
-| R-44 | N | Touch-sensing through the casing (wood or a hidden metal plate). | US-6 |
+| R-44 | S | **Buttonless block** (owner's favourite so far; used together with tip sensing, R-42, since both are invisible): no visible buttons; touch zones sensed through the casing (wood or plastic), with tap, double tap and short or long hold as separate inputs. Show feasibility and real examples at concept. | US-6, US-8 |
 | R-45 | N | Tap or knock on the case as an input (same accelerometer as R-42). | US-6 |
 | R-46 | N | A physical switch or flag that shows at a glance whether an alarm is armed. | US-7 |
 | R-47 | N | Turning the clock face-down as an input (e.g. silence). | US-6 |

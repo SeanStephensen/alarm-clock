@@ -51,13 +51,15 @@ Every requirement traces to at least one story (the Story column). A story with 
 | R-27 | N | Microphone for a clap or voice snooze. Brainstorm item. | US-6 |
 
 ## Screen
+What the screen shows and which lights are on, in any state or at any time, is fully user-configurable in software (owner, 2026-12-20). Requirements here are capability only; any behaviour named is an example or preset.
+
 | ID | Pri | Requirement | Story |
 |---|---|---|---|
 | R-30 | M | Reflective, paper-like screen; layouts and content defined in software and changeable after the build. *decided* | US-8, US-11 |
 | R-31 | M | Prototype one 2.7 in memory LCD clock and one 2.7 in e-paper clock, otherwise identical, then choose. *decided* | US-7 |
-| R-32 | S | Side-lit screen, readable in the dark without lighting the room. *leaning* | US-7 |
-| R-33 | S | Ambient light sensor so the screen and side light dim on their own at night. | US-1, US-7 |
-| R-34 | N | Screen content rotates with the clock's orientation (see R-42). | US-6 |
+| R-32 | S | Side-lit screen, able to be readable in the dark without lighting the room; when and how bright it lights is user-configurable. *leaning* | US-7 |
+| R-33 | S | Ambient light sensor, available to software as an input (e.g. a user rule that dims the screen and side light at night). | US-1, US-7 |
+| R-34 | S | Screen can be drawn in any orientation, so software can follow the clock's position (see R-42) if the user wants. | US-6 |
 
 ## Controls (no touchscreen; everything else open)
 Requirements name the clock's **inputs** only. What each input does (silence, snooze, dismiss, lamp, volume and so on) is assigned by the owner in software, any input to any action (owner, 2026-12-20). Actions below are examples, not fixed behaviour.

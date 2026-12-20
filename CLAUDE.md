@@ -31,7 +31,8 @@ Search `docs/decisions.md` before asking the owner anything, and log every answe
 ## Open questions for the owner
 - Wi-Fi-down plan: needed, details at requirements.
 - Screen type: owner wants custom messages and animations. Prototype one 2.7 in memory LCD clock and one 2.7 in e-paper clock, otherwise identical, then pick. Size revisited at render stage.
-- Controls: no touchscreen. Everything else is open, to explore creatively at requirements and concept: buttons, dials, rotary controls, switches, touch-sensing through the casing (the ESP32-S3 has capacitive touch pins).
+- Controls: no touchscreen. Requirements name inputs only; software maps any input to any action. Owner prefers invisible inputs: touch through the casing plus tip sensing, together (R-42, R-44). Ideal form: one standalone block, upright or flat, no base (R-48).
+- Screen content and which lights are on: fully user-configurable; requirements are capability only.
 - Leaning (not final): side-lit screen.
 
 ## Related ideas (studio issues)

@@ -14,6 +14,7 @@ A system of identical e-ink alarm clocks (bedside, kitchen, desk) with a built-i
 - Budget: Tier B picked, then cut: no custom PCB for personal v1. Off-the-shelf boards, about CAD 130–200 per clock, printed cases first, wood later.
 
 ## Key decisions (details in docs/decisions.md)
+Search `docs/decisions.md` before asking the owner anything, and log every answer there the same day (studio RULES.md section 13).
 - 2026-12-18: Settings through a web page served by the clock; no native app for now.
 - 2026-12-18: Every room gets the same device; each unit has its own ID and settings.
 - 2026-12-18: Clocks are controllers for one software alarm system. Alarm behaviour details at requirements.

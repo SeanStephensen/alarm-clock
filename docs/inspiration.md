@@ -6,13 +6,16 @@ Links or own photos (in `inspiration/`), not copied images. Inspiration, not imi
 ## Feel words
 How it should feel to use, look at and live with.
 - **Is:** calm, warm, quiet (owner, 2026-12-20; calm ranks above soft for a sleep product)
-- **Is not:** *(candidates, not yet confirmed)* gadget, glowing, busy
+- **Is not:** harsh, cluttered, cheap (owner, 2026-12-20)
+
+"Quiet" means how the clock looks and behaves at rest, not a cap on volume: the same clock can be a loud backup alarm when configured that way.
 
 ## Moments
 Short scenes of the product in daily life. Drafts for the owner to rewrite.
 1. Bedtime: the light has been dimming for an hour; the sleep sound fades out as you drift off; the screen is barely visible.
 2. Wake-up: the room slowly warms to amber and then soft white; a melody starts quietly; one tip of the clock and it's off on every clock in the house.
 3. Kitchen, first coffee: the kitchen clock already shows the day's first calendar event.
+4. Backup alarm: the bedside clock wakes gently; if that doesn't work, the kitchen clock goes off loud and annoying, and the only way to stop it is to get up and walk to the kitchen.
 
 ## Board
 Newest first. "Outside" marks Claude's suggestions from beyond the owner's usual taste.

@@ -22,11 +22,12 @@ Every requirement traces to at least one story (the Story column). A story with 
 | US-11 | **Kitchen** | As the owner, with my first coffee, I want the kitchen clock to already show the day. |
 | US-12 | **Grows** | As the owner, I want new features and fixes to arrive over Wi-Fi, and the design to stay ready to become a product. |
 | US-13 | **Backup** | As the owner, if the gentle bedside alarm fails to get me up, I want a loud, annoying backup alarm in the kitchen that I have to walk to, so I actually get out of bed. |
+| US-14 | **Any rooms** | As the owner, I want to use one, two, three, four or more clocks together (bedroom, kitchen, exercise room, wherever), and give each one whatever role I like in software. |
 
 ## System
 | ID | Pri | Requirement | Story |
 |---|---|---|---|
-| R-01 | M | Identical clocks for any room; each has its own ID and settings. *decided* | US-11 |
+| R-01 | M | Identical clocks for any room; each has its own ID and settings. One clock works on its own; any number (at least four) work together as one networked system. Flexibility is a core value: no room or role is fixed in hardware. *decided* | US-11, US-14 |
 | R-02 | M | Clocks are controllers for one alarm system: snooze or dismiss on any clock acts on the alarm event everywhere it plays. *decided* | US-4, US-13 |
 | R-03 | M | An alarm still rings on time with Wi-Fi or the other clocks down (Wi-Fi-down plan to be written). *decided, details open* | US-10 |
 | R-04 | M | Reads Outlook and iCloud shared calendars (ICS links). *decided* | US-5, US-11 |
@@ -45,7 +46,7 @@ Every requirement traces to at least one story (the Story column). A story with 
 | R-22 | M | Light colour: RGB plus warm and cool white, with user-defined colour and brightness transitions. *decided* | US-1, US-2 |
 | R-23 | M | Flicker-free dimming down to near zero (night levels under 1 lux). *decided* | US-1, US-7 |
 | R-24 | S | Light aimable at one side of a bed, so a second sleeper isn't woken. | US-3 |
-| R-25 | M | Wide volume range from the same hardware: whisper-quiet and clean by default, properly loud when configured as a backup alarm (at least 80 dB SPL at 1 m *decided*; aim for 85 dB or more so it carries from the kitchen to the bedroom, confirm at concept). Same product everywhere; the role (gentle or loud backup) is set in software. | US-2, US-3, US-13 |
+| R-25 | M | Wide volume range from the same hardware, fully user-configurable: from whisper-quiet and clean to properly loud (at least 80 dB SPL at 1 m *decided*; aim for 85 dB or more so a backup alarm carries from the kitchen to the bedroom, confirm at concept). No fixed default: suggested presets (gentle, backup and others) may come later in software. | US-2, US-3, US-13, US-14 |
 | R-26 | M | Stores user-loaded sounds in 16 MB flash; no SD slot. *decided* | US-1, US-8 |
 | R-27 | N | Microphone for a clap or voice snooze. Brainstorm item. | US-6 |
 

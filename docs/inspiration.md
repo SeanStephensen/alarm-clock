@@ -10,6 +10,8 @@ How it should feel to use, look at and live with.
 
 "Quiet" means how the clock looks and behaves at rest, not a cap on volume: the same clock can be a loud backup alarm when configured that way.
 
+**Flexibility** is a core value (owner, 2026-12-20): one clock or four or more working together, in any rooms, each doing whatever the owner sets in software. Nothing about a clock's role or behaviour is fixed by default; suggested presets may come later.
+
 ## Moments
 Short scenes of the product in daily life. Drafts for the owner to rewrite.
 1. Bedtime: the light has been dimming for an hour; the sleep sound fades out as you drift off; the screen is barely visible.

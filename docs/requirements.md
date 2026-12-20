@@ -21,12 +21,13 @@ Every requirement traces to at least one story (the Story column). A story with 
 | US-10 | **Never miss** | As the owner, I want the alarm to ring on time even if the Wi-Fi or the power is out. |
 | US-11 | **Kitchen** | As the owner, with my first coffee, I want the kitchen clock to already show the day. |
 | US-12 | **Grows** | As the owner, I want new features and fixes to arrive over Wi-Fi, and the design to stay ready to become a product. |
+| US-13 | **Backup** | As the owner, if the gentle bedside alarm fails to get me up, I want a loud, annoying backup alarm in the kitchen that I have to walk to, so I actually get out of bed. |
 
 ## System
 | ID | Pri | Requirement | Story |
 |---|---|---|---|
 | R-01 | M | Identical clocks for any room; each has its own ID and settings. *decided* | US-11 |
-| R-02 | M | Clocks are controllers for one alarm system: snooze or dismiss on any clock acts on the alarm event everywhere it plays. *decided* | US-4 |
+| R-02 | M | Clocks are controllers for one alarm system: snooze or dismiss on any clock acts on the alarm event everywhere it plays. *decided* | US-4, US-13 |
 | R-03 | M | An alarm still rings on time with Wi-Fi or the other clocks down (Wi-Fi-down plan to be written). *decided, details open* | US-10 |
 | R-04 | M | Reads Outlook and iCloud shared calendars (ICS links). *decided* | US-5, US-11 |
 | R-05 | M | Settings from a web page served by the clock, usable on an iPhone; no app install. *decided* | US-8 |
@@ -44,7 +45,7 @@ Every requirement traces to at least one story (the Story column). A story with 
 | R-22 | M | Light colour: RGB plus warm and cool white, with user-defined colour and brightness transitions. *decided* | US-1, US-2 |
 | R-23 | M | Flicker-free dimming down to near zero (night levels under 1 lux). *decided* | US-1, US-7 |
 | R-24 | S | Light aimable at one side of a bed, so a second sleeper isn't woken. | US-3 |
-| R-25 | M | Speaker reaches about 80 dB SPL at 1 m and sounds clean at very low volume. *decided* | US-2, US-3 |
+| R-25 | M | Wide volume range from the same hardware: whisper-quiet and clean by default, properly loud when configured as a backup alarm (at least 80 dB SPL at 1 m *decided*; aim for 85 dB or more so it carries from the kitchen to the bedroom, confirm at concept). Same product everywhere; the role (gentle or loud backup) is set in software. | US-2, US-3, US-13 |
 | R-26 | M | Stores user-loaded sounds in 16 MB flash; no SD slot. *decided* | US-1, US-8 |
 | R-27 | N | Microphone for a clap or voice snooze. Brainstorm item. | US-6 |
 
@@ -62,7 +63,7 @@ Every requirement traces to at least one story (the Story column). A story with 
 |---|---|---|---|
 | R-40 | M | No touchscreen. *decided* | US-6 |
 | R-41 | M | Snooze and dismiss findable in the dark without looking. | US-6 |
-| R-42 | N | **Tip to toggle** (owner's idea): an L-shaped body with an accelerometer. Tipping the whole clock onto its other face changes the alarm state (e.g. armed or off) and the screen rotates to match. | US-6, US-7 |
+| R-42 | N | **Tip to toggle** (owner's idea): a symmetric L-shaped body with generously rounded corners and an accelerometer. Tipping the whole clock onto its other face changes the alarm state (e.g. armed or off) and the screen rotates to match. | US-6, US-7 |
 | R-43 | N | Rotary control (knob or a turning ring/top) for volume, brightness or time. | US-6 |
 | R-44 | N | Touch-sensing through the casing (wood or a hidden metal plate). | US-6 |
 | R-45 | N | Tap or knock on the case to snooze (same accelerometer as R-42). | US-6 |

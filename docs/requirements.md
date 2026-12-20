@@ -72,6 +72,7 @@ Requirements name the clock's **inputs** only. What each input does (silence, sn
 | R-45 | N | Tap or knock on the case as an input (same accelerometer as R-42). | US-6 |
 | R-46 | N | A physical switch or flag that shows at a glance whether an alarm is armed. | US-7 |
 | R-47 | N | Turning the clock face-down as an input (e.g. silence). | US-6 |
+| R-48 | S | **One block, the ideal** (owner's ultimate vision): a single standalone block with no base and no spring that sits either upright or flat. A half-asleep tip should feel controlled, not a slap (e.g. large rounded tipping edge, low centre of weight, soft resting faces). A truly damped fall needs a pivot, so a base is the fallback. Prove with a printed dummy block early. | US-6, US-7 |
 
 ## Power and build
 | ID | Pri | Requirement | Story |

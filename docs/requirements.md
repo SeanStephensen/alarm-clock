@@ -42,8 +42,8 @@ Every requirement traces to at least one story (the Story column). A story with 
 | ID | Pri | Requirement | Story |
 |---|---|---|---|
 | R-20 | M | Sleep-and-wake device: sleep sounds, evening light, sunrise and alarm sound are all user-configurable (content, level, timing, order, colour). *decided* | US-1, US-2 |
-| R-21 | M | Light reaches about 250 lux at about 0.6 m. *decided* | US-2 |
-| R-22 | M | Light colour: RGB plus warm and cool white, with user-defined colour and brightness transitions. *decided* | US-1, US-2 |
+| R-21 | M | Personal bedside sunrise from the screen's own front light: bright enough to catch the owner's eye and wake them, not to light the room (owner, 2026-12-21; superseded the earlier ~250 lux at 0.6 m). No separate sunrise lamp. Room lighting on alarm events comes later through IoT integration (Hue or similar, already v2). *decided* | US-2 |
+| R-22 | M | Front light colour: warm and cool white at least, RGB if the light guide allows, with user-defined colour and brightness transitions. *decided* | US-1, US-2 |
 | R-23 | M | Flicker-free dimming down to near zero (night levels under 1 lux). *decided* | US-1, US-7 |
 | R-24 | S | Light aimable at one side of a bed, so a second sleeper isn't woken. | US-3 |
 | R-25 | M | Wide volume range from the same hardware, fully user-configurable: from whisper-quiet and clean to properly loud (at least 80 dB SPL at 1 m *decided*; aim for 85 dB or more so a backup alarm carries from the kitchen to the bedroom, confirm at concept). No fixed default: suggested presets (gentle, backup and others) may come later in software. | US-2, US-3, US-13, US-14 |
@@ -95,7 +95,6 @@ Filled from the feel words and moments in `inspiration.md` once the owner says "
 | R-60 | | *(to come)* |  |
 
 ## Open questions
-- Sunrise from the screen's own front light (as Mudita Harmony 2)? Owner idea 2026-12-21. Estimate: about 5 lux at the pillow vs about 250 lux in R-21 (x50 short). Option: one shared LED system that side-lights the screen and adds hidden, stronger LEDs for the sunrise. Owner to choose.
 - (Superseded 2026-12-21: rectangle chosen, full screen area.) Screen shape for a square or round block: true square paper-like screens are small (1.54 in e-paper 200x200, 1.28 in memory LCD LS013B7DH03 128x128); a 4:3 screen behind a square window (4.2 in e-paper or 4.4 in LS044Q7DH01) gives about 64 to 67 mm square; the 2.7 in screens can redraw wide or tall; no buyable round e-paper or memory LCD (round = colour LCD or LED dots). May revisit R-31 sizes.
 - Wi-Fi-down plan (R-03).
 - Which brainstorm items (R-27, R-33, R-42 to R-47, R-55) move up to must or should?

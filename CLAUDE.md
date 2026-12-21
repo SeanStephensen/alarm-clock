@@ -31,10 +31,10 @@ Search `docs/decisions.md` before asking the owner anything, and log every answe
 
 ## Open questions for the owner
 - Wi-Fi-down plan: needed, details at requirements.
-- Screen type: owner wants custom messages and animations. Prototype one 2.7 in memory LCD clock and one 2.7 in e-paper clock, otherwise identical, then pick. Size revisited at render stage.
+- Screen type: plan stays one e-paper and one memory LCD prototype, compared in person, only if the design stays otherwise identical and swappable. Owner now leans to the 4-inch class (4.2 in e-paper 91.0x77.0 mm vs 4.4 in Sharp LS044Q7DH01 94.8x75.2 mm); a shared case approach (one holder with ribs for both) is pending the owner's look at real products. The 2.7 in pair in R-31 is likely superseded.
 - Controls: no touchscreen. Requirements name inputs only; software maps any input to any action. Owner prefers invisible inputs: touch through the casing plus tip sensing, together (R-42, R-44). Ideal form: one standalone block, upright or flat, no base (R-48).
 - Screen content and which lights are on: fully user-configurable; requirements are capability only.
-- Leaning (not final): side-lit screen.
+- Screen light: tunable white front light (also the sunrise). Colour: hidden RGB glow through the case skin (R-36).
 
 ## Related ideas (studio issues)
 - studio#9 Pocket alarm: e-ink pocket watch in the same family.

@@ -24,7 +24,7 @@ Search `docs/decisions.md` before asking the owner anything, and log every answe
 - 2026-12-18: Repo is public.
 - 2026-12-19: No custom PCB for personal v1; off-the-shelf boards, ESP32-S3 in every clock.
 - 2026-12-19: Battery powered, charged by USB-C and Qi; works while charging, USB-C port not on the bottom.
-- 2026-12-19: Sleep-and-wake device. All sounds, light colours, curves, timings and sequences are user-configurable software, not requirements. Hardware requirements: ~80 dB SPL at 1 m, clean at low volume; front-light sunrise (2026-12-21 change); warm/cool white (+RGB if possible); flicker-free dimming to near zero; storage for user sounds (16 MB flash, no SD slot: about 10–50 min of audio depending on format). Screen layouts also defined in software, changeable after build.
+- 2026-12-19: Sleep-and-wake device. All sounds, light colours, curves, timings and sequences are user-configurable software, not requirements. Hardware requirements: ~80 dB SPL at 1 m, clean at low volume; front-light sunrise (2026-12-21 change); warm/cool white screen light; RGB colour glow hidden behind the case skin (R-36); flicker-free dimming to near zero; storage for user sounds (16 MB flash, no SD slot: about 10–50 min of audio depending on format). Screen layouts also defined in software, changeable after build.
 
 ## Lessons: candidates for studio
 - Calendar and notification data: the keyboard needs the same. Build one shared approach (ICS links, device web page), not two.

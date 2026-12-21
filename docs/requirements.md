@@ -94,5 +94,6 @@ Filled from the feel words and moments in `inspiration.md` once the owner says "
 | R-60 | | *(to come)* |  |
 
 ## Open questions
+- Screen shape for a square or round block (concept review): true square paper-like screens are small (1.54 in e-paper 200x200, 1.28 in memory LCD LS013B7DH03 128x128); a 4:3 screen behind a square window (4.2 in e-paper or 4.4 in LS044Q7DH01) gives about 64 to 67 mm square; the 2.7 in screens can redraw wide or tall; no buyable round e-paper or memory LCD (round = colour LCD or LED dots). May revisit R-31 sizes.
 - Wi-Fi-down plan (R-03).
 - Which brainstorm items (R-27, R-33, R-42 to R-47, R-55) move up to must or should?

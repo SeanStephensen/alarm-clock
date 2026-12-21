@@ -19,11 +19,12 @@ Search `docs/decisions.md` before asking the owner anything, and log every answe
 - 2026-12-18: Every room gets the same device; each unit has its own ID and settings.
 - 2026-12-18: Clocks are controllers for one software alarm system. Alarm behaviour details at requirements.
 - 2026-12-18: Sunrise light built in; room-light control (Hue or similar) in v2.
+- 2026-12-21: The sunrise is the screen's own front light, a personal bedside glow (as Mudita Harmony 2), not a room lamp. Rectangular block sized by the 4-inch-class screen, cover flush with the casing.
 - 2026-12-18: Sleep-phase wake and vibration are out of v1.
 - 2026-12-18: Repo is public.
 - 2026-12-19: No custom PCB for personal v1; off-the-shelf boards, ESP32-S3 in every clock.
 - 2026-12-19: Battery powered, charged by USB-C and Qi; works while charging, USB-C port not on the bottom.
-- 2026-12-19: Sleep-and-wake device. All sounds, light colours, curves, timings and sequences are user-configurable software, not requirements. Hardware requirements: ~80 dB SPL at 1 m, clean at low volume; ~250 lux at pillow; RGB + warm/cool white; flicker-free dimming to near zero; storage for user sounds (16 MB flash, no SD slot: about 10–50 min of audio depending on format). Screen layouts also defined in software, changeable after build.
+- 2026-12-19: Sleep-and-wake device. All sounds, light colours, curves, timings and sequences are user-configurable software, not requirements. Hardware requirements: ~80 dB SPL at 1 m, clean at low volume; front-light sunrise (2026-12-21 change); warm/cool white (+RGB if possible); flicker-free dimming to near zero; storage for user sounds (16 MB flash, no SD slot: about 10–50 min of audio depending on format). Screen layouts also defined in software, changeable after build.
 
 ## Lessons: candidates for studio
 - Calendar and notification data: the keyboard needs the same. Build one shared approach (ICS links, device web page), not two.

@@ -76,7 +76,7 @@ Requirements name the clock's **inputs** only. What each input does (silence, sn
 | R-46 | N | A physical switch or flag that shows at a glance whether an alarm is armed. | US-7 |
 | R-47 | N | Turning the clock face-down as an input (e.g. silence). | US-6 |
 | R-48 | S | **One block, the ideal** (owner's ultimate vision): a single standalone block with no base and no spring that sits either upright or flat. A half-asleep tip should feel controlled, not a slap (e.g. large rounded tipping edge, low centre of weight, soft resting faces). A truly damped fall needs a pivot, so a base is the fallback. Prove with a printed dummy block early. | US-6, US-7 |
-| R-49 | S | **Solid block, flush screen** (owner, 2026-12-21): block proportions follow the chosen off-the-shelf screen, using its full area (no square mask). The screen's cover sits perfectly flush with the casing, so the clock reads as one solid block of wood. A reflective screen still shows as a dark panel when idle: options are a tinted flush cover, or the LED-through-veneer display (R-35). | US-7 |
+| R-49 | S | **Solid block, flush screen** (owner, 2026-12-21): block proportions follow the chosen off-the-shelf screen, using its full area (no square mask). The screen's cover sits perfectly flush with the casing, so the clock reads as one solid block of wood. Flush means physical form (screen surface level with the wood, tight seam), not colour: the screen showing its own colour is fine. | US-7 |
 
 ## Power and build
 | ID | Pri | Requirement | Story |

@@ -69,13 +69,14 @@ Requirements name the clock's **inputs** only. What each input does (silence, sn
 |---|---|---|---|
 | R-40 | M | No touchscreen. *decided* | US-6 |
 | R-41 | M | Every input can be mapped in software to any action, per clock; at least one input is findable in the dark without looking. *decided* | US-6, US-8, US-14 |
-| R-42 | S | **Tip to toggle** (owner's idea; used together with touch, R-44): an orientation sensor (accelerometer) makes tipping the clock an input; the screen re-lays itself out to match. Forms to show at concept: (a) a perfectly symmetric L with equal legs and generously rounded corners, which looks the same after a tip; (b) a plain rectangle, upright for night and lying flat for day; (c) a square with rounded corners that rotates in quarter turns, the same in every position, four sides as four inputs (owner, 2026-12-21); (d) a round disc that rests in four set positions, using small flats on the rim (optionally magnets); internal ballast alone can't give four positions (owner idea, 2026-12-21). Must be more intuitive than the Lexon Flip. | US-6, US-7 |
+| R-42 | S | **Tip to toggle** (owner's idea; used together with touch, R-44): an orientation sensor (accelerometer) makes tipping the clock an input; the screen re-lays itself out to match. Form: a **rectangular block**, upright or flat (owner, 2026-12-21). L, disc and square forms dropped. Must be more intuitive than the Lexon Flip. | US-6, US-7 |
 | R-43 | N | Rotary control (knob or a turning ring/top) as an input (e.g. volume, brightness or time). | US-6 |
 | R-44 | S | **Buttonless block** (owner's favourite so far; used together with tip sensing, R-42, since both are invisible): no visible buttons; touch zones sensed through the casing (wood or plastic), with tap, double tap and short or long hold as separate inputs. Show feasibility and real examples at concept. | US-6, US-8 |
 | R-45 | N | Tap or knock on the case as an input (same accelerometer as R-42). | US-6 |
 | R-46 | N | A physical switch or flag that shows at a glance whether an alarm is armed. | US-7 |
 | R-47 | N | Turning the clock face-down as an input (e.g. silence). | US-6 |
 | R-48 | S | **One block, the ideal** (owner's ultimate vision): a single standalone block with no base and no spring that sits either upright or flat. A half-asleep tip should feel controlled, not a slap (e.g. large rounded tipping edge, low centre of weight, soft resting faces). A truly damped fall needs a pivot, so a base is the fallback. Prove with a printed dummy block early. | US-6, US-7 |
+| R-49 | S | **Solid block, flush screen** (owner, 2026-12-21): block proportions follow the chosen off-the-shelf screen, using its full area (no square mask). The screen's cover sits perfectly flush with the casing, so the clock reads as one solid block of wood. A reflective screen still shows as a dark panel when idle: options are a tinted flush cover, or the LED-through-veneer display (R-35). | US-7 |
 
 ## Power and build
 | ID | Pri | Requirement | Story |
@@ -94,6 +95,6 @@ Filled from the feel words and moments in `inspiration.md` once the owner says "
 | R-60 | | *(to come)* |  |
 
 ## Open questions
-- Screen shape for a square or round block (concept review): true square paper-like screens are small (1.54 in e-paper 200x200, 1.28 in memory LCD LS013B7DH03 128x128); a 4:3 screen behind a square window (4.2 in e-paper or 4.4 in LS044Q7DH01) gives about 64 to 67 mm square; the 2.7 in screens can redraw wide or tall; no buyable round e-paper or memory LCD (round = colour LCD or LED dots). May revisit R-31 sizes.
+- (Superseded 2026-12-21: rectangle chosen, full screen area.) Screen shape for a square or round block: true square paper-like screens are small (1.54 in e-paper 200x200, 1.28 in memory LCD LS013B7DH03 128x128); a 4:3 screen behind a square window (4.2 in e-paper or 4.4 in LS044Q7DH01) gives about 64 to 67 mm square; the 2.7 in screens can redraw wide or tall; no buyable round e-paper or memory LCD (round = colour LCD or LED dots). May revisit R-31 sizes.
 - Wi-Fi-down plan (R-03).
 - Which brainstorm items (R-27, R-33, R-42 to R-47, R-55) move up to must or should?

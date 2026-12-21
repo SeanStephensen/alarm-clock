@@ -60,6 +60,7 @@ What the screen shows and which lights are on, in any state or at any time, is f
 | R-32 | S | Side-lit screen, able to be readable in the dark without lighting the room; when and how bright it lights is user-configurable. *leaning* | US-7 |
 | R-33 | S | Ambient light sensor, available to software as an input (e.g. a user rule that dims the screen and side light at night). | US-1, US-7 |
 | R-34 | S | Screen can be drawn in any orientation, so software can follow the clock's position (see R-42) if the user wants. | US-6 |
+| R-35 | N | **Hidden display** (owner's interest, 2026-12-21): when off, the clock looks like plain wood. Option: an LED dot grid shining through thin veneer (as Mui Board), as a third screen candidate beside memory LCD and e-paper. Trade-offs: low resolution, more power than e-paper. Full touch over the display is optional, not needed. | US-7, US-11 |
 
 ## Controls (no touchscreen; everything else open)
 Requirements name the clock's **inputs** only. What each input does (silence, snooze, dismiss, lamp, volume and so on) is assigned by the owner in software, any input to any action (owner, 2026-12-20). Actions below are examples, not fixed behaviour.
@@ -68,7 +69,7 @@ Requirements name the clock's **inputs** only. What each input does (silence, sn
 |---|---|---|---|
 | R-40 | M | No touchscreen. *decided* | US-6 |
 | R-41 | M | Every input can be mapped in software to any action, per clock; at least one input is findable in the dark without looking. *decided* | US-6, US-8, US-14 |
-| R-42 | S | **Tip to toggle** (owner's idea; used together with touch, R-44): an orientation sensor (accelerometer) makes tipping the clock an input; the screen re-lays itself out to match. Two forms to show at concept: (a) a perfectly symmetric L with equal legs and generously rounded corners, which looks the same after a tip; (b) a plain rectangle, upright for night and lying flat for day. | US-6, US-7 |
+| R-42 | S | **Tip to toggle** (owner's idea; used together with touch, R-44): an orientation sensor (accelerometer) makes tipping the clock an input; the screen re-lays itself out to match. Forms to show at concept: (a) a perfectly symmetric L with equal legs and generously rounded corners, which looks the same after a tip; (b) a plain rectangle, upright for night and lying flat for day; (c) a square with rounded corners that rotates in quarter turns, the same in every position, four sides as four inputs (owner, 2026-12-21). Must be more intuitive than the Lexon Flip. | US-6, US-7 |
 | R-43 | N | Rotary control (knob or a turning ring/top) as an input (e.g. volume, brightness or time). | US-6 |
 | R-44 | S | **Buttonless block** (owner's favourite so far; used together with tip sensing, R-42, since both are invisible): no visible buttons; touch zones sensed through the casing (wood or plastic), with tap, double tap and short or long hold as separate inputs. Show feasibility and real examples at concept. | US-6, US-8 |
 | R-45 | N | Tap or knock on the case as an input (same accelerometer as R-42). | US-6 |

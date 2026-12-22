@@ -10,7 +10,7 @@ A system of identical e-ink alarm clocks (bedside, kitchen, desk) with a built-i
 ## Status
 - Stage: 1 Brief (inspiration + requirements, studio PROCESS.md)
 - Last gate passed: Kickoff (approved 2026-12-18, docs/reviews/KICKOFF.md)
-- Resumed 2026-12-19 after a pause for inspiration. Next step: owner reviews the brainstorm in `docs/requirements.md` and the feel words and moments in `docs/inspiration.md`; Wi-Fi-down plan; then SRR.
+- 2026-12-22: brief complete (owner's own stories and moments, tests on every requirement, design checks R-70 to R-76, feel R-60 to R-62). Next step: owner approves SRR.
 - Budget: Tier B picked, then cut: no custom PCB for personal v1. Off-the-shelf boards, about CAD 130–200 per clock, printed cases first, wood later.
 
 ## Key decisions (details in docs/decisions.md)

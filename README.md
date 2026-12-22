@@ -9,12 +9,12 @@ A family of identical e-ink alarm clocks for bedside, kitchen and desk, with a b
 
 Brief checklist:
 - [x] Inspiration board started
-- [ ] Feel words and moments the owner says "yes, that's it" to
+- [x] Feel words and moments the owner says "yes, that's it" to
 - [x] Numbered requirements drafted with priorities
-- [ ] Alarm system behaviour and Wi-Fi-down plan defined
+- [x] Alarm system behaviour and Wi-Fi-down plan defined
 - [ ] Owner reviewed requirements
-- [ ] Every must requirement has a way to test it (feel ones: owner tries a sample)
-- [ ] Two-way check: features earn their form, form earns its function
+- [x] Every must requirement has a way to test it (feel ones: owner tries a sample)
+- [x] Two-way check: features earn their form, form earns its function
 - [ ] Owner approves SRR
 
 ## Documents

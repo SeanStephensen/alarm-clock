@@ -57,7 +57,7 @@ What the screen shows and which lights are on, in any state or at any time, is f
 | ID | Pri | Requirement | Story |
 |---|---|---|---|
 | R-30 | M | Reflective, paper-like screen; layouts and content defined in software and changeable after the build. *decided* | US-8, US-11 |
-| R-31 | M | Prototype one 2.7 in memory LCD clock and one 2.7 in e-paper clock, otherwise identical, then choose. *decided* | US-7 |
+| R-31 | M | Prototype one clock with the 4.2 in e-paper (400x300, 91.0x77.0 mm, active 84.8x63.6) and one with the 4.4 in Sharp memory LCD LS044Q7DH01 (320x240, 94.8x75.2 mm, active 89.6x67.2), in one shared case: same flush cover and window, one hidden screen holder that locates either panel, so screens can be swapped. Then choose. *decided 2026-12-22, replaces the 2.7 in pair* | US-7 |
 | R-32 | S | Side-lit screen, able to be readable in the dark without lighting the room; when and how bright it lights is user-configurable. *leaning* | US-7 |
 | R-33 | N | ~~Ambient light sensor~~ Dropped by the owner, 2026-12-22. Night dimming is set by schedule or rules in software. | US-1, US-7 |
 | R-34 | S | Screen can be drawn in any orientation, so software can follow the clock's position (see R-42) if the user wants. | US-6 |
@@ -98,6 +98,5 @@ Filled from the feel words and moments in `inspiration.md` once the owner says "
 | R-60 | | *(to come)* |  |
 
 ## Open questions
-- (Superseded 2026-12-21: rectangle chosen, full screen area.) Screen shape for a square or round block: true square paper-like screens are small (1.54 in e-paper 200x200, 1.28 in memory LCD LS013B7DH03 128x128); a 4:3 screen behind a square window (4.2 in e-paper or 4.4 in LS044Q7DH01) gives about 64 to 67 mm square; the 2.7 in screens can redraw wide or tall; no buyable round e-paper or memory LCD (round = colour LCD or LED dots). May revisit R-31 sizes.
 - Wi-Fi-down plan (R-03).
-- Which brainstorm items (R-27, R-33, R-42 to R-47, R-55) move up to must or should?
+- Which brainstorm items (R-35, R-43, R-45 to R-47, R-55) move up to must or should?

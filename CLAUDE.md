@@ -31,7 +31,7 @@ Search `docs/decisions.md` before asking the owner anything, and log every answe
 
 ## Open questions for the owner
 - Wi-Fi-down plan: needed, details at requirements.
-- Screen type: plan stays one e-paper and one memory LCD prototype, compared in person, only if the design stays otherwise identical and swappable. Owner now leans to the 4-inch class (4.2 in e-paper 91.0x77.0 mm vs 4.4 in Sharp LS044Q7DH01 94.8x75.2 mm); a shared case approach (one holder with ribs for both) is pending the owner's look at real products. The 2.7 in pair in R-31 is likely superseded.
+- Screen type: decided 2026-12-22: one 4.2 in e-paper and one 4.4 in Sharp memory LCD prototype in one shared case (hidden holder for either panel, swappable), then choose in person (R-31).
 - Controls: no touchscreen. Requirements name inputs only; software maps any input to any action. Owner prefers invisible inputs: touch through the casing plus tip sensing, together (R-42, R-44). Ideal form: one standalone block, upright or flat, no base (R-48).
 - Screen content and which lights are on: fully user-configurable; requirements are capability only.
 - Screen light: tunable white front light (also the sunrise). Colour: hidden RGB glow through the case skin (R-36).

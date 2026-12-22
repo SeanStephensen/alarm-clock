@@ -29,7 +29,7 @@ Every requirement traces to at least one story (the Story column). A story with 
 |---|---|---|---|
 | R-01 | M | Identical clocks for any room; each has its own ID and settings. One clock works on its own; any number (at least four) work together as one networked system. Flexibility is a core value: no room or role is fixed in hardware. *decided* | US-11, US-14 |
 | R-02 | M | Clocks are controllers for one alarm system: snooze or dismiss on any clock acts on the alarm event everywhere it plays. *decided* | US-4, US-13 |
-| R-03 | M | An alarm still rings on time with Wi-Fi or the other clocks down (Wi-Fi-down plan to be written). *decided, details open* | US-10 |
+| R-03 | M | **Wi-Fi-down plan** (owner, 2026-12-22): if Wi-Fi is down, alarms still ring on time from the last sync; calendar and settings changes wait until Wi-Fi is back. *decided* | US-10 |
 | R-04 | M | Reads Outlook and iCloud shared calendars (ICS links). *decided* | US-5, US-11 |
 | R-05 | M | Settings from a web page served by the clock, usable on an iPhone; no app install. *decided* | US-8 |
 | R-06 | M | Firmware updates over Wi-Fi. | US-12 |
@@ -90,6 +90,7 @@ Requirements name the clock's **inputs** only. What each input does (silence, sn
 | R-55 | N | Clocks stack or dock together, magnetically or on a shared charging tray. | US-9 |
 | R-56 | S | **Small sensors** (owner, 2026-12-22): temperature and humidity only (thermally isolated, vented, away from board, battery and LEDs), plus the battery gauge (R-57). No microphone, no ambient light sensor. Options for a plugged-in clock: CO2, presence radar. Outdoor weather comes over Wi-Fi as optional software content, no hardware. | US-7, US-11 |
 | R-57 | M | **Battery level** (owner, 2026-12-22): a battery gauge so the clock can show its charge level and warn when it needs charging (how and where it shows is user-configurable). *decided* | US-9 |
+| R-58 | M | **Hidden power off and reboot** (owner, 2026-12-22): a power switch, a reboot button or both, extremely low profile and basically hidden, that work in hardware even if the firmware is frozen. Plus a firmware watchdog that restarts a frozen clock by itself. Concept: one hidden button on a hardware pushbutton power controller (long hold = power off, press = on, so a power cycle reboots), or a pinhole reset beside it. | US-10 |
 
 ## Feel
 Filled from the feel words and moments in `inspiration.md` once the owner says "yes, that's it". The owner trying a sample, print or mockup is the test.
@@ -98,5 +99,4 @@ Filled from the feel words and moments in `inspiration.md` once the owner says "
 | R-60 | | *(to come)* |  |
 
 ## Open questions
-- Wi-Fi-down plan (R-03).
 - Which brainstorm items (R-35, R-43, R-45 to R-47, R-55) move up to must or should?

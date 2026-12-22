@@ -11,9 +11,9 @@ Personal use for v1; becoming a product later is fairly likely, so design v1 as 
 A system of identical e-ink alarm clocks (bedside, kitchen, desk) with a built-in sunrise light. The clocks are controllers for one software alarm system that reads shared calendars.
 
 ## Status
-- Stage: 1 Brief (inspiration + requirements, studio PROCESS.md)
-- Last gate passed: Kickoff (approved 2026-12-18, docs/reviews/KICKOFF.md)
-- 2026-12-22: brief complete (owner's own stories and moments, tests on every requirement, design checks R-70 to R-76, feel R-60 to R-62). Next step: owner approves SRR.
+- Stage: 2 Concept (studio PROCESS.md)
+- Last gate passed: SRR (approved 2026-12-22, docs/reviews/SRR.md)
+- Next step: concept review (2–4 concepts with option pricing). Materials and slow-tip research first (docs/concept-research.md), then a printed dummy block. Keyboard comes first where the two compete.
 - Budget: Tier B picked, then cut: no custom PCB for personal v1. Off-the-shelf boards, about CAD 130–200 per clock, printed cases first, wood later.
 
 ## Key decisions (details in docs/decisions.md)
@@ -23,6 +23,7 @@ Search `docs/decisions.md` before asking the owner anything, and log every answe
 - 2026-12-18: Clocks are controllers for one software alarm system. Alarm behaviour details at requirements.
 - 2026-12-22: How each clock's part of an alarm turns off is set per device; stopping the bedside clock does NOT cancel the kitchen backup (supersedes "dismiss on one dismisses on all").
 - 2026-12-18: Sunrise light built in; room-light control (Hue or similar) in v2.
+- 2026-12-22: Tips one way only, upright down to flat, over the one rounded edge (a feature to protect: the shape tells you how to use it). Stood back up by hand.
 - 2026-12-21: The sunrise is the screen's own front light, a personal bedside glow (as Mudita Harmony 2), not a room lamp. Rectangular block sized by the 4-inch-class screen, cover flush with the casing.
 - 2026-12-18: Sleep-phase wake and vibration are out of v1.
 - 2026-12-18: Repo is public.

@@ -49,7 +49,7 @@ Every requirement traces to at least one story (the Story column). A story with 
 | R-24 | S | Light aimable at one side of a bed, so a second sleeper isn't woken. | US-3 |
 | R-25 | M | Wide volume range from the same hardware, fully user-configurable: from whisper-quiet and clean to properly loud (at least 80 dB SPL at 1 m *decided*; aim for 85 dB or more so a backup alarm carries from the kitchen to the bedroom, confirm at concept). No fixed default: suggested presets (gentle, backup and others) may come later in software. | US-2, US-3, US-13, US-14 |
 | R-26 | M | Stores user-loaded sounds in 16 MB flash; no SD slot. *decided* | US-1, US-8 |
-| R-27 | N | Microphone for a clap or voice snooze. Brainstorm item. | US-6 |
+| R-27 | N | ~~Microphone for a clap or voice snooze.~~ Dropped by the owner, 2026-12-22. | US-6 |
 
 ## Screen
 What the screen shows and which lights are on, in any state or at any time, is fully user-configurable in software (owner, 2026-12-20). Requirements here are capability only; any behaviour named is an example or preset.
@@ -88,7 +88,7 @@ Requirements name the clock's **inputs** only. What each input does (silence, sn
 | R-53 | M | Printed case first; a wood case later must fit the same electronics. *decided* | US-12 |
 | R-54 | S | Parts still in production and buyable in quantity, so a product version stays possible. | US-12 |
 | R-55 | N | Clocks stack or dock together, magnetically or on a shared charging tray. | US-9 |
-| R-56 | S | **Small sensors** (owner idea, 2026-12-21; minimal cost and footprint): temperature and humidity (thermally isolated, vented, away from board, battery and LEDs), ambient light (see R-33), digital microphone (see R-27), battery gauge. About CAD 20 to 25 in total. Options for a plugged-in clock: CO2, presence radar. Readings available to software for display and rules. | US-7, US-11 |
+| R-56 | S | **Small sensors** (owner idea, 2026-12-21; minimal cost and footprint): temperature and humidity (thermally isolated, vented, away from board, battery and LEDs), ambient light (see R-33), battery gauge. No microphone (owner, 2026-12-22). About CAD 20 to 25 in total. Options for a plugged-in clock: CO2, presence radar. Readings available to software for display and rules. | US-7, US-11 |
 
 ## Feel
 Filled from the feel words and moments in `inspiration.md` once the owner says "yes, that's it". The owner trying a sample, print or mockup is the test.

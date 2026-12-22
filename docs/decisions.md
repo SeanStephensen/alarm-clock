@@ -53,3 +53,4 @@
 | 2026-12-22 | R-58 layout: one hidden recessed button near USB-C on a hardware pushbutton power controller (long hold off, press on = reboot), about CAD 5-12; test with firmware frozen on battery and USB-C | Slide switch plus pinhole reset | Owner left it to Claude ("whatever works, your call"), prefers one button |
 | 2026-12-22 | Brainstorm trim: drop rotary knob (R-43), armed flag (R-46), docking/stacking (R-55), LED-dot display (R-35); keep tap/knock (R-45) and face-down (R-47) as optional inputs on the tip sensor. Colour glow (R-36) unaffected | Keep all as Could | Owner ("Yes") |
 | 2026-12-22 | Home Assistant (R-09) stays a later software option; R-24 (aim light at one side) dropped as moot | | Claude's call, not the owner's |
+| 2026-12-22 | No CO2 sensor and no presence radar in this version (cost, battery drain) | CO2 (~CAD 50) and radar on a plugged-in clock | Owner ("Yes kill both", R-56) |

@@ -13,11 +13,11 @@ How it should feel to use, look at and live with.
 **Flexibility** is a core value (owner, 2026-12-20): one clock or four or more working together, in any rooms, each doing whatever the owner sets in software. Nothing about a clock's role or behaviour is fixed by default; suggested presets may come later.
 
 ## Moments
-Short scenes of the product in daily life. Drafts for the owner to rewrite.
-1. Bedtime: the light has been dimming for an hour; the sleep sound fades out as you drift off; the screen is barely visible.
-2. Wake-up: the room slowly warms to amber and then soft white; a melody starts quietly; one tip of the clock and it's off on every clock in the house.
-3. Kitchen, first coffee: the kitchen clock already shows the day's first calendar event.
-4. Backup alarm: the bedside clock wakes gently; if that doesn't work, the kitchen clock goes off loud and annoying, and the only way to stop it is to get up and walk to the kitchen.
+Short scenes of the product in daily life, in the owner's words (2026-12-22). Timings are examples; all are set in software.
+1. **Morning routine (most important):** over about 30 minutes the bedside clock gently raises its light and a soft sound, a calm, slow wake-up. If I drift back to sleep, the kitchen clock, part of the same alarm but set about 15 minutes later, goes off loud and annoying unless I've got up and turned it off first.
+2. **Wind-down:** in the evening the light gradually dims toward a target bedtime, and a soft chime says it's time for lights out.
+3. **Bedtime mode:** rainforest or other sleep sounds play and fade out over about an hour.
+4. Kitchen, first coffee: the kitchen clock already shows the day's first calendar event. (Claude draft, not yet confirmed.)
 
 ## Board
 Newest first. "Outside" marks Claude's suggestions from beyond the owner's usual taste.

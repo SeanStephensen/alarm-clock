@@ -26,6 +26,7 @@ Search `docs/decisions.md` before asking the owner anything, and log every answe
 - 2026-12-21: The sunrise is the screen's own front light, a personal bedside glow (as Mudita Harmony 2), not a room lamp. Rectangular block sized by the 4-inch-class screen, cover flush with the casing.
 - 2026-12-18: Sleep-phase wake and vibration are out of v1.
 - 2026-12-18: Repo is public.
+- 2026-12-22: Licence lean (same as keyboard): design files personal use only, CC BY-NC-SA 4.0 proposed; firmware/software separate, still open. No LICENSE file until the design review confirms.
 - 2026-12-19: No custom PCB for personal v1; off-the-shelf boards, ESP32-S3 in every clock.
 - 2026-12-19: Battery powered, charged by USB-C and Qi; works while charging, USB-C port not on the bottom.
 - 2026-12-19: Sleep-and-wake device. All sounds, light colours, curves, timings and sequences are user-configurable software, not requirements. Hardware requirements: ~80 dB SPL at 1 m, clean at low volume; front-light sunrise (2026-12-21 change); warm/cool white screen light; RGB colour glow hidden behind the case skin (R-36); flicker-free dimming to near zero; storage for user sounds (16 MB flash, no SD slot: about 10–50 min of audio depending on format). Screen layouts also defined in software, changeable after build.

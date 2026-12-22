@@ -30,7 +30,8 @@ Search `docs/decisions.md` before asking the owner anything, and log every answe
 - Calendar and notification data: the keyboard needs the same. Build one shared approach (ICS links, device web page), not two.
 
 ## Open questions for the owner
-- Wi-Fi-down plan: needed, details at requirements.
+- Wi-Fi-down plan: decided 2026-12-22 (R-03): ring from last sync; changes wait for Wi-Fi.
+- Hidden hardware power-off/reboot that works with frozen firmware, plus watchdog (R-58).
 - Screen type: decided 2026-12-22: one 4.2 in e-paper and one 4.4 in Sharp memory LCD prototype in one shared case (hidden holder for either panel, swappable), then choose in person (R-31).
 - Controls: no touchscreen. Requirements name inputs only; software maps any input to any action. Owner prefers invisible inputs: touch through the casing plus tip sensing, together (R-42, R-44). Ideal form: one standalone block, upright or flat, no base (R-48).
 - Screen content and which lights are on: fully user-configurable; requirements are capability only.

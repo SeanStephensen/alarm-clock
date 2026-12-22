@@ -12,7 +12,7 @@ Every requirement traces to at least one story (the Story column). A story with 
 | US-1 | **Wind-down and bedtime** | As the owner, in the evening, I want the light to dim gradually toward a target bedtime with a soft chime for lights out, and then sleep sounds (e.g. rainforest) that fade out over about an hour, so I fall asleep without touching anything. |
 | US-2 | **Morning routine (most important)** | As the owner, I want my bedside clock to wake me gradually over about 30 minutes with gently rising light and sound, so I wake calmly without a jolt. |
 | US-3 | **Shared bed** | As someone who shares a bed, I want my wake light and sound to reach me and not the person next to me. |
-| US-4 | **Stop once, or keep a backup** | As the owner, when an alarm plays on several clocks, I want to choose per alarm whether stopping it on one clock stops it everywhere, or leaves a later backup on another clock armed. |
+| US-4 | **Each clock stops its own way** | As the owner, when an alarm plays on several clocks, I want to set per clock how its part is turned off: e.g. turning off the bedside clock must not cancel the kitchen backup, which I have to walk to and turn off there. |
 | US-5 | **Calendar** | As the owner, I want alarms to follow my shared calendars, so an early meeting wakes me earlier without me setting anything. |
 | US-6 | **In the dark** | As the owner, half asleep in the dark, I want to snooze or stop the alarm without looking or fumbling. |
 | US-7 | **Glance** | As the owner, from bed, I want to see at a glance whether an alarm is set, without the clock lighting the room. |
@@ -28,7 +28,7 @@ Every requirement traces to at least one story (the Story column). A story with 
 | ID | Pri | Requirement | Story |
 |---|---|---|---|
 | R-01 | M | Identical clocks for any room; each has its own ID and settings. One clock works on its own; any number (at least four) work together as one networked system. Flexibility is a core value: no room or role is fixed in hardware. *decided* | US-11, US-14 |
-| R-02 | M | Clocks are controllers for one alarm system. Each alarm can play on several clocks, each with its own offset and behaviour (e.g. bedside gentle at 6:30, kitchen loud at 6:45). Per alarm, the user sets whether snooze or stop on one clock acts everywhere, or leaves later backups armed until stopped on that clock. *decided 2026-12-22, refines 2026-12-18* | US-4, US-13 |
+| R-02 | M | Clocks are controllers for one alarm system. Each alarm can play on several clocks, each with its own offset and behaviour (e.g. bedside gentle at 6:30, kitchen loud at 6:45). How each device's part of an alarm is turned on and off is user-configurable per device: e.g. stopping the bedside clock leaves the kitchen backup armed, and the kitchen one must be turned off at the kitchen. *decided 2026-12-22, supersedes the 2026-12-18 "dismiss on one dismisses on all"* | US-4, US-13 |
 | R-03 | M | **Wi-Fi-down plan** (owner, 2026-12-22): if Wi-Fi is down, alarms still ring on time from the last sync; calendar and settings changes wait until Wi-Fi is back. *decided* | US-10 |
 | R-04 | M | Reads Outlook and iCloud shared calendars (ICS links). *decided* | US-5, US-11 |
 | R-05 | M | Settings from a web page served by the clock, usable on an iPhone; no app install. *decided* | US-8 |

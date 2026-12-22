@@ -18,6 +18,7 @@ Search `docs/decisions.md` before asking the owner anything, and log every answe
 - 2026-12-18: Settings through a web page served by the clock; no native app for now.
 - 2026-12-18: Every room gets the same device; each unit has its own ID and settings.
 - 2026-12-18: Clocks are controllers for one software alarm system. Alarm behaviour details at requirements.
+- 2026-12-22: How each clock's part of an alarm turns off is set per device; stopping the bedside clock does NOT cancel the kitchen backup (supersedes "dismiss on one dismisses on all").
 - 2026-12-18: Sunrise light built in; room-light control (Hue or similar) in v2.
 - 2026-12-21: The sunrise is the screen's own front light, a personal bedside glow (as Mudita Harmony 2), not a room lamp. Rectangular block sized by the 4-inch-class screen, cover flush with the casing.
 - 2026-12-18: Sleep-phase wake and vibration are out of v1.

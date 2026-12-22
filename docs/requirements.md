@@ -78,7 +78,8 @@ Requirements name the clock's **inputs** only. What each input does (silence, sn
 | R-45 | S | Tap or knock on the case as an input (same accelerometer as R-42). Kept as an optional input (owner, 2026-12-22), uses the tip sensor, no extra parts. | US-6 | D: knock read over 50 tries; no false triggers from setting it down. |
 | R-46 | N | ~~A physical switch or flag that shows at a glance whether an alarm is armed.~~ Dropped by the owner, 2026-12-22: works against the simple solid block. | US-7 | — |
 | R-47 | S | Turning the clock face-down as an input (e.g. silence). Kept as an optional input (owner, 2026-12-22), uses the tip sensor, no extra parts. | US-6 | D: face-down read every time. |
-| R-48 | S | **One block, the ideal** (owner's ultimate vision): a single standalone block with no base and no spring that sits either upright or flat. A half-asleep tip should feel controlled, not a slap (e.g. large rounded tipping edge, low centre of weight, soft resting faces). A truly damped fall needs a pivot, so a base is the fallback. Prove with a printed dummy block early. | US-6, US-7 | D: printed dummy block tipped half asleep (owner); feels controlled, no slap. |
+| R-48 | S | **One block, the ideal** (owner's ultimate vision): a single standalone block with no base and no spring that sits either upright or flat. A half-asleep tip should feel controlled, not a slap (e.g. large rounded tipping edge, low centre of weight, soft resting faces). **Controlled tip** (owner, 2026-12-22): something inside slows the move between upright and flat so it is gentle, with no base (e.g. a sliding ballast braked by a magnet in a metal tube; options in `concept-research.md`). A base with a damped pivot stays the fallback. Prove with a printed dummy block early. | US-6, US-7 | D: printed dummy block tipped half asleep (owner); feels controlled, no slap. |
+| R-48a | S | **One rounded tipping edge** (owner, 2026-12-22, preferred direction): only the edge the clock tips on is generously rounded; the other edges are tighter (small radius, not sharp). The shape tells you how to use it. Radius tuned on the printed dummy. | US-6, US-7 | D: on the printed dummy, the owner tips it the right way first time without being told; tip feels controlled. |
 | R-49 | S | **Solid block, flush screen** (owner, 2026-12-21): block proportions follow the chosen off-the-shelf screen, using its full area (no square mask). The screen's cover sits perfectly flush with the casing, so the clock reads as one solid block of wood. Flush means physical form (screen surface level with the wood, tight seam), not colour: the screen showing its own colour is fine. | US-7 | I: cover flush with the casing to 0.2 mm, tight even seam. |
 
 ## Power and build
@@ -106,6 +107,7 @@ Proposed as musts, as on the keyboard. Goal is personal but a product is fairly 
 | R-74 | M | **No lock-in**: no vendor account, cloud service or app needed to use or set up the clocks; calendars by plain ICS links. | US-5, US-8, US-10 | I, D: full setup with the internet blocked except the ICS hosts. |
 | R-75 | S | **Still made, second source where it counts**: no NRND or EOL parts; the Sharp memory LCD is single-vendor, accepted for the prototype and weighed when the screen is chosen (R-31). | US-12 | I: lifecycle column in the BOM at PDR. |
 | R-76 | M | **Materials**: printed parts one material each, no PVC, plastics marked; wood case from a light, local or certified species (R-36). *[enviro]* | US-12 | I: print spec and BOM. |
+| R-77 | M | **Low-impact case material** (owner, 2026-12-22): eco-friendly and reduces waste where it can. The long-term case compares wood and recycled plastics on a screening life cycle analysis, cost and Vernon sourcing; prefer recycled or renewable. It must still pass the glow (R-36) and touch (R-44). Prototypes print in recycled filament where a light colour exists. *[enviro]* | US-12 | A: comparison in `concept-research.md`, choice at concept. I: BOM. |
 
 ## Feel
 From the feel words and moments in `inspiration.md`, all in the owner's words. The owner trying a sample, print or mockup is the test.
@@ -116,7 +118,8 @@ From the feel words and moments in `inspiration.md`, all in the owner's words. T
 | R-62 | M | **Gentle, then unmissable**: the same system can make the bedside wake feel calm and the kitchen backup impossible to ignore. | US-2, US-13 | Owner runs the morning routine for a week on Rev A. |
 
 ## Two-way check
-- R-48 (one block, no base) against R-42 (tip to toggle): a block that tips must not slap; proven with a printed dummy before anything else.
+- R-48 (one block, no base) against R-42 (tip to toggle): a block that tips must not slap; damping inside the block (R-48), proven with a printed dummy before anything else.
+- R-48a (one rounded edge) both ways: the form comes from the function (it shows where to tip) and the function from the form (the rocker radius sets how the tip feels). A feature to protect through every stage (owner, 2026-12-22).
 - R-49 (flush screen, solid block) against R-31 (two swappable panels): one hidden holder for both, so the swap costs nothing visible.
 - R-36 (hidden glow) and R-44 (touch through the casing) against R-70 (opens with screws): screws go on the base or back only, so show faces stay clean.
 - R-25 (loud backup) against "quiet": quiet is how it looks and behaves at rest, not a volume cap.

@@ -47,3 +47,4 @@
 | 2026-12-22 | Temperature and humidity sensor stays in for the concept (about CAD 8, own vented corner). Ambient light and battery gauge not yet confirmed | Drop it | Owner, voice (R-56) |
 | 2026-12-22 | Battery gauge is a must: show battery level, or at least warn when charging is needed | No gauge | Owner (R-57) |
 | 2026-12-22 | No ambient light sensor (R-33 dropped). Confirmed sensors: temperature/humidity + battery gauge. Outdoor weather is optional software content over Wi-Fi | VEML7700 light sensor | Owner (R-33, R-56) |
+| 2026-12-22 | Two-screen plan confirmed at 4-inch class: one 4.2 in e-paper and one 4.4 in Sharp memory LCD prototype, one shared case with the same flush cover and a hidden holder that locates either panel (swappable). Replaces the 2.7 in pair | Single screen type; separate case designs | Owner ("Yes let's try it", R-31) |

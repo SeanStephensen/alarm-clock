@@ -10,6 +10,8 @@ How it should feel to use, look at and live with.
 
 "Quiet" means how the clock looks and behaves at rest, not a cap on volume: the same clock can be a loud backup alarm when configured that way.
 
+**Feature to protect: the single rounded tipping edge** (owner, 2026-12-22). Only the edge it tips on is rounded; the others are tighter. "We've come up with this form because it governs user function. I love that." The shape is the instruction.
+
 **Flexibility** is a core value (owner, 2026-12-20): one clock or four or more working together, in any rooms, each doing whatever the owner sets in software. Nothing about a clock's role or behaviour is fixed by default; suggested presets may come later.
 
 ## Moments

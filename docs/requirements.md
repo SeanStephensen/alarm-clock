@@ -59,7 +59,7 @@ What the screen shows and which lights are on, in any state or at any time, is f
 | R-30 | M | Reflective, paper-like screen; layouts and content defined in software and changeable after the build. *decided* | US-8, US-11 |
 | R-31 | M | Prototype one 2.7 in memory LCD clock and one 2.7 in e-paper clock, otherwise identical, then choose. *decided* | US-7 |
 | R-32 | S | Side-lit screen, able to be readable in the dark without lighting the room; when and how bright it lights is user-configurable. *leaning* | US-7 |
-| R-33 | S | Ambient light sensor, available to software as an input (e.g. a user rule that dims the screen and side light at night). | US-1, US-7 |
+| R-33 | N | ~~Ambient light sensor~~ Dropped by the owner, 2026-12-22. Night dimming is set by schedule or rules in software. | US-1, US-7 |
 | R-34 | S | Screen can be drawn in any orientation, so software can follow the clock's position (see R-42) if the user wants. | US-6 |
 | R-35 | N | **Hidden display** (owner's interest, 2026-12-21): when off, the clock looks like plain wood. Option: an LED dot grid shining through thin veneer (as Mui Board), as a third screen candidate beside memory LCD and e-paper. Trade-offs: low resolution, more power than e-paper. Full touch over the display is optional, not needed. | US-7, US-11 |
 
@@ -88,7 +88,7 @@ Requirements name the clock's **inputs** only. What each input does (silence, sn
 | R-53 | M | Printed case first; a wood case later must fit the same electronics. *decided* | US-12 |
 | R-54 | S | Parts still in production and buyable in quantity, so a product version stays possible. | US-12 |
 | R-55 | N | Clocks stack or dock together, magnetically or on a shared charging tray. | US-9 |
-| R-56 | S | **Small sensors** (owner idea, 2026-12-21; minimal cost and footprint): temperature and humidity (thermally isolated, vented, away from board, battery and LEDs; kept in for concept by the owner, 2026-12-22), ambient light (see R-33), battery gauge (now R-57). No microphone (owner, 2026-12-22). About CAD 20 to 25 in total. Options for a plugged-in clock: CO2, presence radar. Readings available to software for display and rules. | US-7, US-11 |
+| R-56 | S | **Small sensors** (owner, 2026-12-22): temperature and humidity only (thermally isolated, vented, away from board, battery and LEDs), plus the battery gauge (R-57). No microphone, no ambient light sensor. Options for a plugged-in clock: CO2, presence radar. Outdoor weather comes over Wi-Fi as optional software content, no hardware. | US-7, US-11 |
 | R-57 | M | **Battery level** (owner, 2026-12-22): a battery gauge so the clock can show its charge level and warn when it needs charging (how and where it shows is user-configurable). *decided* | US-9 |
 
 ## Feel

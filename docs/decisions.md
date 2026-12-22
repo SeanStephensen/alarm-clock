@@ -46,3 +46,4 @@
 | 2026-12-22 | No microphone (R-27 dropped, removed from the R-56 sensor set). Rest of the set still open | Digital mic for clap input and noise log | Owner, voice |
 | 2026-12-22 | Temperature and humidity sensor stays in for the concept (about CAD 8, own vented corner). Ambient light and battery gauge not yet confirmed | Drop it | Owner, voice (R-56) |
 | 2026-12-22 | Battery gauge is a must: show battery level, or at least warn when charging is needed | No gauge | Owner (R-57) |
+| 2026-12-22 | No ambient light sensor (R-33 dropped). Confirmed sensors: temperature/humidity + battery gauge. Outdoor weather is optional software content over Wi-Fi | VEML7700 light sensor | Owner (R-33, R-56) |

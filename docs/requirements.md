@@ -35,7 +35,7 @@ Every requirement traces to at least one story (the Story column). A story with 
 | R-06 | M | Firmware updates over Wi-Fi. | US-12 |
 | R-07 | S | Keeps correct time through power cuts and battery swaps (backup RTC). | US-10 |
 | R-08 | N | Room-light control (Hue or similar). *decided for v2* | US-2 |
-| R-09 | N | Home Assistant integration. | US-8 |
+| R-09 | N | Home Assistant integration. Kept as a later software option (Claude's call, 2026-12-22, in line with the owner's smart-home plans). | US-8 |
 | R-10 | N | Sleep-phase wake from an external sensor (studio idea #10). *out of v1, option kept* | US-2 |
 
 ## Wake, sleep and light
@@ -46,7 +46,7 @@ Every requirement traces to at least one story (the Story column). A story with 
 | R-22 | M | Screen front light is white only: warm to cool tunable white with smooth brightening (sunrise and reading). No colour in the screen light (owner, 2026-12-21). *decided* | US-1, US-2 |
 | R-36 | M | **Hidden colour glow through the case** (owner, 2026-12-21, Mui Board style): RGB LEDs (one dot, a few dots, or a small matrix) shine through the case skin itself. Off, it looks like a normal case: no window, light pipe or transparent panel. Wood: pocket machined from inside leaving a skin of about 0.5 to 1 mm, light species (maple, birch); dark woods barely glow. Printed prototypes: a thin printed skin in a light colour. Colour, timing and patterns user-configurable. *decided* | US-2, US-7, US-13 |
 | R-23 | M | Flicker-free dimming down to near zero (night levels under 1 lux). *decided* | US-1, US-7 |
-| R-24 | S | Light aimable at one side of a bed, so a second sleeper isn't woken. | US-3 |
+| R-24 | S | ~~Light aimable at one side of a bed, so a second sleeper isn't woken.~~ Dropped 2026-12-22 (Claude's call): moot now the sunrise is the screen's own glow. | US-3 |
 | R-25 | M | Wide volume range from the same hardware, fully user-configurable: from whisper-quiet and clean to properly loud (at least 80 dB SPL at 1 m *decided*; aim for 85 dB or more so a backup alarm carries from the kitchen to the bedroom, confirm at concept). No fixed default: suggested presets (gentle, backup and others) may come later in software. | US-2, US-3, US-13, US-14 |
 | R-26 | M | Stores user-loaded sounds in 16 MB flash; no SD slot. *decided* | US-1, US-8 |
 | R-27 | N | ~~Microphone for a clap or voice snooze.~~ Dropped by the owner, 2026-12-22. | US-6 |
@@ -61,7 +61,7 @@ What the screen shows and which lights are on, in any state or at any time, is f
 | R-32 | S | Side-lit screen, able to be readable in the dark without lighting the room; when and how bright it lights is user-configurable. *leaning* | US-7 |
 | R-33 | N | ~~Ambient light sensor~~ Dropped by the owner, 2026-12-22. Night dimming is set by schedule or rules in software. | US-1, US-7 |
 | R-34 | S | Screen can be drawn in any orientation, so software can follow the clock's position (see R-42) if the user wants. | US-6 |
-| R-35 | N | **Hidden display** (owner's interest, 2026-12-21): when off, the clock looks like plain wood. Option: an LED dot grid shining through thin veneer (as Mui Board), as a third screen candidate beside memory LCD and e-paper. Trade-offs: low resolution, more power than e-paper. Full touch over the display is optional, not needed. | US-7, US-11 |
+| R-35 | N | ~~**Hidden display** (owner's interest, 2026-12-21): when off, the clock looks like plain wood. Option: an LED dot grid shining through thin veneer (as Mui Board), as a third screen candidate beside memory LCD and e-paper. Trade-offs: low resolution, more power than e-paper. Full touch over the display is optional, not needed.~~ Dropped by the owner, 2026-12-22: works against the simple solid block. | US-7, US-11 |
 
 ## Controls (no touchscreen; everything else open)
 Requirements name the clock's **inputs** only. What each input does (silence, snooze, dismiss, lamp, volume and so on) is assigned by the owner in software, any input to any action (owner, 2026-12-20). Actions below are examples, not fixed behaviour.
@@ -71,11 +71,11 @@ Requirements name the clock's **inputs** only. What each input does (silence, sn
 | R-40 | M | No touchscreen. *decided* | US-6 |
 | R-41 | M | Every input can be mapped in software to any action, per clock; at least one input is findable in the dark without looking. *decided* | US-6, US-8, US-14 |
 | R-42 | S | **Tip to toggle** (owner's idea; used together with touch, R-44): an orientation sensor (accelerometer) makes tipping the clock an input; the screen re-lays itself out to match. Form: a **rectangular block**, upright or flat (owner, 2026-12-21). L, disc and square forms dropped. Must be more intuitive than the Lexon Flip. | US-6, US-7 |
-| R-43 | N | Rotary control (knob or a turning ring/top) as an input (e.g. volume, brightness or time). | US-6 |
+| R-43 | N | ~~Rotary control (knob or a turning ring/top) as an input (e.g. volume, brightness or time).~~ Dropped by the owner, 2026-12-22: works against the simple solid block. | US-6 |
 | R-44 | S | **Buttonless block** (owner's favourite so far; used together with tip sensing, R-42, since both are invisible): no visible buttons; touch zones sensed through the casing (wood or plastic), with tap, double tap and short or long hold as separate inputs. Show feasibility and real examples at concept. | US-6, US-8 |
-| R-45 | N | Tap or knock on the case as an input (same accelerometer as R-42). | US-6 |
-| R-46 | N | A physical switch or flag that shows at a glance whether an alarm is armed. | US-7 |
-| R-47 | N | Turning the clock face-down as an input (e.g. silence). | US-6 |
+| R-45 | S | Tap or knock on the case as an input (same accelerometer as R-42). Kept as an optional input (owner, 2026-12-22), uses the tip sensor, no extra parts. | US-6 |
+| R-46 | N | ~~A physical switch or flag that shows at a glance whether an alarm is armed.~~ Dropped by the owner, 2026-12-22: works against the simple solid block. | US-7 |
+| R-47 | S | Turning the clock face-down as an input (e.g. silence). Kept as an optional input (owner, 2026-12-22), uses the tip sensor, no extra parts. | US-6 |
 | R-48 | S | **One block, the ideal** (owner's ultimate vision): a single standalone block with no base and no spring that sits either upright or flat. A half-asleep tip should feel controlled, not a slap (e.g. large rounded tipping edge, low centre of weight, soft resting faces). A truly damped fall needs a pivot, so a base is the fallback. Prove with a printed dummy block early. | US-6, US-7 |
 | R-49 | S | **Solid block, flush screen** (owner, 2026-12-21): block proportions follow the chosen off-the-shelf screen, using its full area (no square mask). The screen's cover sits perfectly flush with the casing, so the clock reads as one solid block of wood. Flush means physical form (screen surface level with the wood, tight seam), not colour: the screen showing its own colour is fine. | US-7 |
 
@@ -87,7 +87,7 @@ Requirements name the clock's **inputs** only. What each input does (silence, sn
 | R-52 | M | Off-the-shelf boards, ESP32-S3 with 16 MB flash and PSRAM; no custom PCB for personal v1. *decided* | US-12 |
 | R-53 | M | Printed case first; a wood case later must fit the same electronics. *decided* | US-12 |
 | R-54 | S | Parts still in production and buyable in quantity, so a product version stays possible. | US-12 |
-| R-55 | N | Clocks stack or dock together, magnetically or on a shared charging tray. | US-9 |
+| R-55 | N | ~~Clocks stack or dock together, magnetically or on a shared charging tray.~~ Dropped by the owner, 2026-12-22: works against the simple solid block. | US-9 |
 | R-56 | S | **Small sensors** (owner, 2026-12-22): temperature and humidity only (thermally isolated, vented, away from board, battery and LEDs), plus the battery gauge (R-57). No microphone, no ambient light sensor. Options for a plugged-in clock: CO2, presence radar. Outdoor weather comes over Wi-Fi as optional software content, no hardware. | US-7, US-11 |
 | R-57 | M | **Battery level** (owner, 2026-12-22): a battery gauge so the clock can show its charge level and warn when it needs charging (how and where it shows is user-configurable). *decided* | US-9 |
 | R-58 | M | **Hidden power off and reboot** (owner, 2026-12-22): one tiny recessed button (back, near the USB-C port) on a dedicated hardware pushbutton power controller: long hold cuts power, press turns it back on, so a power cycle is the reboot. The controller reads the button, not the firmware, so it works when the firmware is frozen. Plus a firmware watchdog that restarts a frozen clock by itself. Prototype test: freeze the firmware on purpose, then power off and back on with the button, on battery and on USB-C. *decided* | US-10 |
@@ -99,4 +99,3 @@ Filled from the feel words and moments in `inspiration.md` once the owner says "
 | R-60 | | *(to come)* |  |
 
 ## Open questions
-- Which brainstorm items (R-35, R-43, R-45 to R-47, R-55) move up to must or should?

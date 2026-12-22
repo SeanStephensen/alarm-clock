@@ -25,6 +25,7 @@ Takeaway: one good bedside clock costs CAD 200–300. Nothing on the market link
 |---|---|---|
 | Wi-Fi module (ESP32-S3, pre-certified) | 6–12 | Pre-certified module keeps a later product certification cheaper. |
 | E-paper display with front light, ~4.2 in | 40–80 | e.g. Good Display GDEY042T81-FL02. Bare panels without front light are 25–40. |
+| Memory LCD 4.4 in with bonded front light (Azumo 12561-06, Sharp LS044Q7DH01 inside) | ~305 (Digi-Key CA, qty 1; 265 at qty 10) | Checked 2026-12-22 for the concept review. Active part, but 0 in stock. One white LED, no colour temperature given, so not warm-to-cool tunable (fails R-22). 29 nits at 60 mA. Outline is only in a drawing; check fit in the shared case (R-31) if used. Verdict: not a fit for the sunrise clock; a custom light guide with warm and cool LEDs stays the plan. Possible quick fallback for a plain memory LCD test unit. |
 | Sunrise light: warm high-CRI LEDs, driver, heat spreader | 20–45 | Several watts needed for a real sunrise. Heat inside a wood case is a known risk. |
 | Audio: I2S amplifier + speaker | 15–35 | A better speaker costs most of this. |
 | Power: USB-C Power Delivery input, regulators | 10–20 | Needed for the light's wattage. |
@@ -78,5 +79,6 @@ The case is designed so the same electronics drop into a printed or a wood housi
 - Philips SmartSleep HF3650 (Canada): https://www.philips.ca/c-p/HF3650_60/smartsleep-sleep-and-wake-up-light
 - Canadian tariff 9105.19 (alarm clocks): https://open-gov.usebase.io/tariffs/ca/91/9105.19.00
 - E-paper with front light: https://buyepaper.com/products/gdey042t81-fl02
+- Azumo 12561-06: https://www.azumotech.com/products/4-4-monochrome-display-12561-06/ , Digi-Key CA listing 12561-06-A1 (19110331)
 - Dawn light and sleep inertia: https://pubmed.ncbi.nlm.nih.gov/20653451/
 - Exchange rate and tax basis: same as the keyboard benchmark (studio, 2026-12-18)

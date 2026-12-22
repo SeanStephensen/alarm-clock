@@ -9,10 +9,10 @@ Every requirement traces to at least one story (the Story column). A story with 
 
 | ID | Story | |
 |---|---|---|
-| US-1 | **Bedtime** | As the owner, at bedtime, I want the light to dim and sleep sounds to fade out on their own, so I fall asleep without touching anything. |
-| US-2 | **Wake** | As the owner, on a workday morning, I want a slow sunrise and a gentle sound, so I wake up without a jolt. |
+| US-1 | **Wind-down and bedtime** | As the owner, in the evening, I want the light to dim gradually toward a target bedtime with a soft chime for lights out, and then sleep sounds (e.g. rainforest) that fade out over about an hour, so I fall asleep without touching anything. |
+| US-2 | **Morning routine (most important)** | As the owner, I want my bedside clock to wake me gradually over about 30 minutes with gently rising light and sound, so I wake calmly without a jolt. |
 | US-3 | **Shared bed** | As someone who shares a bed, I want my wake light and sound to reach me and not the person next to me. |
-| US-4 | **Stop once** | As the owner, when an alarm rings on several clocks, I want to stop or snooze it once and have it stop everywhere. |
+| US-4 | **Stop once, or keep a backup** | As the owner, when an alarm plays on several clocks, I want to choose per alarm whether stopping it on one clock stops it everywhere, or leaves a later backup on another clock armed. |
 | US-5 | **Calendar** | As the owner, I want alarms to follow my shared calendars, so an early meeting wakes me earlier without me setting anything. |
 | US-6 | **In the dark** | As the owner, half asleep in the dark, I want to snooze or stop the alarm without looking or fumbling. |
 | US-7 | **Glance** | As the owner, from bed, I want to see at a glance whether an alarm is set, without the clock lighting the room. |
@@ -21,14 +21,14 @@ Every requirement traces to at least one story (the Story column). A story with 
 | US-10 | **Never miss** | As the owner, I want the alarm to ring on time even if the Wi-Fi or the power is out. |
 | US-11 | **Kitchen** | As the owner, with my first coffee, I want the kitchen clock to already show the day. |
 | US-12 | **Grows** | As the owner, I want new features and fixes to arrive over Wi-Fi, and the design to stay ready to become a product. |
-| US-13 | **Backup** | As the owner, if the gentle bedside alarm fails to get me up, I want a loud, annoying backup alarm in the kitchen that I have to walk to, so I actually get out of bed. |
+| US-13 | **Backup** | As the owner, if I fall back asleep after the gentle wake-up, I want the kitchen clock, tied to the same alarm but set a little later (e.g. 15 minutes), to go off loud and annoying unless I've got up and turned it off, so I actually get out of bed. |
 | US-14 | **Any rooms** | As the owner, I want to use one, two, three, four or more clocks together (bedroom, kitchen, exercise room, wherever), and give each one whatever role I like in software. |
 
 ## System
 | ID | Pri | Requirement | Story |
 |---|---|---|---|
 | R-01 | M | Identical clocks for any room; each has its own ID and settings. One clock works on its own; any number (at least four) work together as one networked system. Flexibility is a core value: no room or role is fixed in hardware. *decided* | US-11, US-14 |
-| R-02 | M | Clocks are controllers for one alarm system: snooze or dismiss on any clock acts on the alarm event everywhere it plays. *decided* | US-4, US-13 |
+| R-02 | M | Clocks are controllers for one alarm system. Each alarm can play on several clocks, each with its own offset and behaviour (e.g. bedside gentle at 6:30, kitchen loud at 6:45). Per alarm, the user sets whether snooze or stop on one clock acts everywhere, or leaves later backups armed until stopped on that clock. *decided 2026-12-22, refines 2026-12-18* | US-4, US-13 |
 | R-03 | M | **Wi-Fi-down plan** (owner, 2026-12-22): if Wi-Fi is down, alarms still ring on time from the last sync; calendar and settings changes wait until Wi-Fi is back. *decided* | US-10 |
 | R-04 | M | Reads Outlook and iCloud shared calendars (ICS links). *decided* | US-5, US-11 |
 | R-05 | M | Settings from a web page served by the clock, usable on an iPhone; no app install. *decided* | US-8 |

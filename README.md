@@ -5,17 +5,14 @@ Vak is a family of identical e-ink alarm clocks for bedside, kitchen and desk, w
 ![Project timeline](docs/timeline.svg)
 
 ## Where we are
-**Stage 1: Brief** (inspiration and requirements side by side). Next gate: SRR, which signs off the inspiration board, feel words and numbered requirements. Kickoff approved 2026-12-18 ([review](docs/reviews/KICKOFF.md)).
+**Stage 2: Concept.** Brief approved at SRR on 2026-12-22 ([review](docs/reviews/SRR.md)). Next: the concept review, where 2–4 alternate concepts are compared and one direction is picked, then PDR.
 
-Brief checklist:
-- [x] Inspiration board started
-- [x] Feel words and moments the owner says "yes, that's it" to
-- [x] Numbered requirements drafted with priorities
-- [x] Alarm system behaviour and Wi-Fi-down plan defined
-- [ ] Owner reviewed requirements
-- [x] Every must requirement has a way to test it (feel ones: owner tries a sample)
-- [x] Two-way check: features earn their form, form earns its function
-- [ ] Owner approves SRR
+Concept checklist:
+- [ ] Concept review: 2–4 alternate concepts with option pricing, owner picks a direction
+- [ ] Printed dummy block: controlled one-way tip and rounded-edge radius proven
+- [ ] Trade studies: screen (both prototypes), case material, tip damping, touch through the case; key parts selected
+- [ ] Risks listed, rough CAD and block diagram, cost estimate against CAD 130–200 per clock
+- [ ] Owner approves PDR
 
 ## Documents
 | File | What |

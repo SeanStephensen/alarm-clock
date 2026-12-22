@@ -23,6 +23,7 @@ Every requirement traces to at least one story (the Story column). A story with 
 | US-12 | **Grows** | As the owner, I want new features and fixes to arrive over Wi-Fi, and the design to stay ready to become a product. |
 | US-13 | **Backup** | As the owner, if I fall back asleep after the gentle wake-up, I want the kitchen clock, tied to the same alarm but set a little later (e.g. 15 minutes), to go off loud and annoying unless I've got up and turned it off, so I actually get out of bed. |
 | US-14 | **Any rooms** | As the owner, I want to use one, two, three, four or more clocks together (bedroom, kitchen, exercise room, wherever), and give each one whatever role I like in software. |
+| US-15 | **Morning checklist** | As the owner, when I turn off the kitchen alarm, I want that clock to show my own morning steps (e.g. 1. make coffee, 2. check emails, 3. do push-ups), so turning it off gets me moving instead of back to bed. The steps and the screen are mine to set. |
 
 ## System
 | ID | Pri | Requirement | Story |
@@ -57,6 +58,7 @@ What the screen shows and which lights are on, in any state or at any time, is f
 | ID | Pri | Requirement | Story |
 |---|---|---|---|
 | R-30 | M | Reflective, paper-like screen; layouts and content defined in software and changeable after the build. *decided* | US-8, US-11 |
+| R-30a | M | Screen content can change on system events (e.g. an alarm turned off on this clock) and show a fully user-designed screen, such as a user-written list. Events, rules and screens are set in software. *owner, 2026-12-22* | US-15 |
 | R-31 | M | Prototype one clock with the 4.2 in e-paper (400x300, 91.0x77.0 mm, active 84.8x63.6) and one with the 4.4 in Sharp memory LCD LS044Q7DH01 (320x240, 94.8x75.2 mm, active 89.6x67.2), in one shared case: same flush cover and window, one hidden screen holder that locates either panel, so screens can be swapped. Then choose. *decided 2026-12-22, replaces the 2.7 in pair* | US-7 |
 | R-32 | S | Side-lit screen, able to be readable in the dark without lighting the room; when and how bright it lights is user-configurable. *leaning* | US-7 |
 | R-33 | N | ~~Ambient light sensor~~ Dropped by the owner, 2026-12-22. Night dimming is set by schedule or rules in software. | US-1, US-7 |

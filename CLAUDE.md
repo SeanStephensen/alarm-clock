@@ -3,6 +3,9 @@
 Follow `~/Documents/Projects/studio/RULES.md` before working here (it covers reading other projects and studio lessons).
 No personal info in this repo: it is public.
 
+## Name
+Vak (product code A1; decided 2026-12-22, studio brand/BRAND.md). The repo keeps its name. Trademark caution: a trademark agent's search is needed before any sale.
+
 ## Goal
 Personal use for v1; becoming a product later is fairly likely, so design v1 as if it could be one.
 A system of identical e-ink alarm clocks (bedside, kitchen, desk) with a built-in sunrise light. The clocks are controllers for one software alarm system that reads shared calendars.

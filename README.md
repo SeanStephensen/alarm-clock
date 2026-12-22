@@ -1,6 +1,6 @@
-# Alarm clock
+# Vak (A1)
 
-A family of identical e-ink alarm clocks for bedside, kitchen and desk, with a built-in sunrise light, all run by one alarm system that reads shared calendars. Personal project, built in the open.
+Vak is a family of identical e-ink alarm clocks for bedside, kitchen and desk, with a built-in sunrise light, all run by one alarm system that reads shared calendars. Personal project, built in the open.
 
 ![Project timeline](docs/timeline.svg)
 

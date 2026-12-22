@@ -20,6 +20,8 @@ A screening life cycle look (cradle to grave, mainly climate impact). It is not 
 
 ## 2. Controlling the tip
 
+**Decided (owner, 2026-12-22):** it tips one way only, upright down to flat, over the rounded edge. Standing it back up is done by hand, so only that one motion needs damping. This suits the magnet-in-tube option: the slug only has to brake one way, and it slides back while the clock is lifted.
+
 The owner's idea is a heavy ballast in one corner with something that slows the tip, such as a damped ball bearing. A ball bearing on its own makes things turn more freely, not more slowly: what slows a tip is a damper, which turns motion into heat. With no base or pivot (R-48), the damping has to come from inside the block.
 
 | Option | How it works | Slows the tip? | Cost | Noise, risk |
@@ -39,7 +41,7 @@ Owner's preferred direction (2026-12-22): only the edge the clock tips on is gen
 - The rocker radius sets how the tip feels. Start near 15–25 mm and tune it on the printed dummy.
 - Other edges: small but not sharp, about 1.5–3 mm. Wood chips and printed parts snag at a true point, and a small radius still reads as crisp.
 - The ballast sits near the rounded edge, so the centre of weight is low in both resting positions.
-- It tips one way only, which is intended: one obvious motion.
+- It tips one way only, upright down to flat (decided, owner 2026-12-22): one obvious motion. Flat to upright is by hand.
 
 ## Sources
 - Prusament PETG and PLA recycled LCA: https://blog.prusa3d.com/introducing-prusament-petg-recycled-with-calculated-life-cycle-assessment_65806/

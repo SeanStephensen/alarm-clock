@@ -14,7 +14,7 @@ How it should feel to use, look at and live with.
 
 ## Moments
 Short scenes of the product in daily life, in the owner's words (2026-12-22). Timings are examples; all are set in software.
-1. **Morning routine (most important):** over about 30 minutes the bedside clock gently raises its light and a soft sound, a calm, slow wake-up. If I drift back to sleep, the kitchen clock, part of the same alarm but set about 15 minutes later, goes off loud and annoying unless I've got up and turned it off first.
+1. **Morning routine (most important):** over about 30 minutes the bedside clock gently raises its light and a soft sound, a calm, slow wake-up. If I drift back to sleep, the kitchen clock, part of the same alarm but set about 15 minutes later, goes off loud and annoying unless I've got up and turned it off first. Turning off the kitchen clock brings up my own morning checklist (e.g. make coffee, check emails, do push-ups), so I don't go back to bed.
 2. **Wind-down:** in the evening the light gradually dims toward a target bedtime, and a soft chime says it's time for lights out.
 3. **Bedtime mode:** rainforest or other sleep sounds play and fade out over about an hour.
 4. Kitchen, first coffee: the kitchen clock already shows the day's first calendar event. (Claude draft, not yet confirmed.)

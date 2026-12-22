@@ -44,3 +44,4 @@
 | 2026-12-21 | Colour glow is hidden behind the case skin (Mui style): one dot, a few dots or a small RGB matrix shining through about 0.5 to 1 mm of light wood (or thin printed skin); looks like a normal case when off. No visible window or translucent case | Light pipe dot; whole translucent case | Owner, voice (R-36) |
 | 2026-12-21 | Explore small sensors (owner idea): recommended set temperature/humidity, ambient light, microphone, battery gauge (~CAD 20-25); CO2 and presence radar only for a plugged-in clock; no PIR (visible lens). Pending owner OK | | Claude recommendation, R-56 Should |
 | 2026-12-22 | No microphone (R-27 dropped, removed from the R-56 sensor set). Rest of the set still open | Digital mic for clap input and noise log | Owner, voice |
+| 2026-12-22 | Temperature and humidity sensor stays in for the concept (about CAD 8, own vented corner). Ambient light and battery gauge not yet confirmed | Drop it | Owner, voice (R-56) |

@@ -17,7 +17,7 @@ Every requirement traces to at least one story (the Story column). US-1, 2, 4, 1
 | US-6 | **In the dark** | As the owner, half asleep in the dark, I want to snooze or stop the alarm without looking or fumbling. |
 | US-7 | **Glance** | As the owner, from bed, I want to see at a glance whether an alarm is set, without the clock lighting the room. |
 | US-8 | **Set up** | As the owner, I want to change alarms, sounds, light and screen layouts from my phone, without installing an app. |
-| US-9 | **No cable** | As the owner, I want the bedside clock free of cables for weeks, and to charge it by setting it on a pad or swapping it with the kitchen clock. |
+| US-9 | **No cable** | As the owner, I want the bedside clock free of cables for weeks between USB-C charges, or to swap it with the kitchen clock. |
 | US-10 | **Never miss** | As the owner, I want the alarm to ring on time even if the Wi-Fi or the power is out. |
 | US-11 | **Daytime** | As the owner, during the day, I want each clock to show whatever I choose at any time: e.g. the time, maybe temperature and humidity, and a reminder about 30 minutes before a meeting on my synced calendar. |
 | US-12 | **Grows** | As the owner, I want new features and fixes to arrive over Wi-Fi, and the design to stay ready to become a product. |
@@ -85,7 +85,7 @@ Requirements name the clock's **inputs** only. What each input does (silence, sn
 ## Power and build
 | ID | Pri | Requirement | Story | Test |
 |---|---|---|---|---|
-| R-50 | M | Battery powered, charged by USB-C and Qi; works normally while charging. USB-C port not on the bottom. *decided* | US-9 | D: charges on USB-C and on a Qi pad and works normally while charging. I: port not on the bottom. |
+| R-50 | M | Battery powered, charged by USB-C only; no wireless (Qi or Qi2) charging (owner, 2026-12-23). Works normally while charging. USB-C port not on the bottom; port and cable must work in both rests (upright and 45°), placed above the rear curve so the cable is never pinched and never stops the clock moving between rests. *decided* | US-9 | D: charges on USB-C and works normally while charging, in both rests; move between rests with the cable plugged in. I: port not on the bottom or the rocker. |
 | R-51 | S | Bedside runtime of at least 3 weeks with a daily sunrise (estimate today: 4–5 weeks with two 18650 cells). | US-9 | A: power budget at PDR. T: bedside unit with a daily sunrise lasts 3 weeks. |
 | R-52 | M | Off-the-shelf boards, ESP32-S3 with 16 MB flash and PSRAM; no custom PCB for personal v1. *decided* | US-12 | I: BOM. |
 | R-53 | M | Printed case first; a wood case later must fit the same electronics. *decided* | US-12 | I: wood case CAD at CDR uses the same electronics and mounts. |
@@ -101,9 +101,9 @@ Proposed as musts, as on the keyboard. Goal is personal but a product is fairly 
 | ID | Pri | Requirement | Story | Test |
 |---|---|---|---|---|
 | R-70 | M | **Opens with screws**: case closed with screws (threaded inserts), no glue; boards, screen, speaker and cells come out without desoldering where a connector costs little. *[enviro]* | US-12 | I: CAD at CDR. D: Rev A taken apart and rebuilt with a screwdriver. |
-| R-71 | M | **Standard cells and charging**: replaceable standard cells (e.g. 18650 in a holder), USB-C charging from any standard charger, Qi standard. *[enviro]* | US-9, US-12 | I: BOM. D: cells swapped by hand; charges from a phone charger. |
+| R-71 | M | **Standard cells and charging**: replaceable standard cells (e.g. 18650 in a holder), USB-C charging from any standard charger. *[enviro]* | US-9, US-12 | I: BOM. D: cells swapped by hand; charges from a phone charger. |
 | R-72 | M | **Power budget**: always-on device, so a written budget (sleep, screen, sunrise, sound, Wi-Fi sync) at PDR that meets R-51. *[enviro]* | US-9 | A at PDR, T on Rev A. |
-| R-73 | M | **Buyable here**: every key part (ESP32-S3 board, both screens, front light, amp and speaker, cells, Qi receiver, power controller, SHT40, MAX17048) ships to an individual in BC at a sane landed cost. Lithium cells may not ship by air: buy in Canada. | US-12 | I: every BOM line has a Vernon-reachable source and lead time at CDR. |
+| R-73 | M | **Buyable here**: every key part (ESP32-S3 board, both screens, front light, amp and speaker, cells, power controller, SHT40, MAX17048) ships to an individual in BC at a sane landed cost. Lithium cells may not ship by air: buy in Canada. | US-12 | I: every BOM line has a Vernon-reachable source and lead time at CDR. |
 | R-74 | M | **No lock-in**: no vendor account, cloud service or app needed to use or set up the clocks; calendars by plain ICS links. | US-5, US-8, US-10 | I, D: full setup with the internet blocked except the ICS hosts. |
 | R-75 | S | **Still made, second source where it counts**: no NRND or EOL parts; the Sharp memory LCD is single-vendor, accepted for the prototype and weighed when the screen is chosen (R-31). | US-12 | I: lifecycle column in the BOM at PDR. |
 | R-76 | M | **Materials**: printed parts one material each, no PVC, plastics marked; wood case from a light, local or certified species (R-36). *[enviro]* | US-12 | I: print spec and BOM. |

@@ -29,6 +29,7 @@ Takeaway: one good bedside clock costs CAD 200–300. Nothing on the market link
 | Sunrise light: warm high-CRI LEDs, driver, heat spreader | 20–45 | Several watts needed for a real sunrise. Heat inside a wood case is a known risk. |
 | Audio: I2S amplifier + speaker | 15–35 | A better speaker costs most of this. |
 | Power: USB-C Power Delivery input, regulators | 10–20 | Needed for the light's wattage. |
+| Wireless (Qi) receiver and coil | 0 (was 10–20) | Dropped 2026-12-23: USB-C charging only. Saves about CAD 10–20 per clock and the coil's space and heat. |
 | Clock backup (RTC + coin cell or supercap) | 5–10 | Keeps time through power cuts. |
 | Knobs and buttons | 10–30 | Encoder is cheap; a turned wood knob costs most of this. |
 | USB-C power adapter | 15–25 | If no spare adapter is on hand. |

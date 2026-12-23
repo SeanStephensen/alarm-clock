@@ -22,7 +22,16 @@ A screening life cycle look (cradle to grave, mainly climate impact). It is not 
 
 **Correction (2026-12-23).** "Upright down to flat" was drawn as a tip backwards until the screen faces up (B). The owner meant a turn in the screen's own plane, with the screen always facing them. Diagrams of all three: https://claude.ai/artifact/3E2m3DhQaSYqpqAtUZKTTh
 
-Candidates for the concept review (owner choosing; no screen-up rest in either):
+**Lead direction: C, stand and rock** (owner's lean, 2026-12-23, not final): "the added function makes idea A feel gimmicky now". The 45° rest may be the everyday angle for a desk unit. Push back, pull forward and rocking are inputs that software maps to anything (example: rock to bring up the next meeting).
+
+Starting side profile for C (coordinator's rough numbers, a starting point to verify on the dummy): 105 wide x 87 high x 70 mm deep, 41 mm flat base, 50 mm rear radius, a 95 x 20 x 12 mm steel bar (about 180 g) as ballast centred 23 mm back and 11 mm up, about 580 g in total (the 400 g for everything except the steel is a guess). The crisp edge between the base and the curve can soften to about an 8 mm radius and still give both rests.
+
+Open questions for the concept review:
+- **Charging at 45°**: a desk unit may live leaning back, so charging must work there too. Options: a Qi coil behind the rocker (charges only at 45°), two coils, a shaped charging cradle, or USB-C only for the desk unit; the USB-C exit must not lift the block off either rest.
+- **Rest depth**: the humps between rests are small; how far the ballast can move before a bump flips it.
+- **Rock as an input**: tell a deliberate rock from a knock with the accelerometer.
+
+Candidates compared (no screen-up rest in either):
 - **A. Quarter turn in the screen's plane** (owner's original meaning): portrait to landscape, rolling over the one rounded corner, seen from the front. The layout redraws. Ballast near the rounded corner keeps both faces stable; a magnet sliding in a copper tube slows the quarter turn, one way only. The face is near square (about 110 x 95 mm), so the footprint barely changes. Qi charges on one face only.
 - **C. Two rests 45° apart** (owner's idea, 2026-12-23): 1. firm upright, screen facing you; 2. leaning back 45° on a rear rocker, where it can rock gently. Push back to rock, pull forward to set firm; either move can be an input. The 45° rest is low and hard to knock over. Check of a sample profile (87 mm high, 70 mm deep, centre of weight 30 mm back and 35 mm up, crisp base edge 40.7 mm back, then an arc of radius 50.3 mm centred at 19.4, 45.6): rests at 0° and 45°, hump near 17°, no rest at 90° because the centre of weight is below the arc centre. Humps are small (about 1.6 mm of lift going back, 1.3 mm returning), so it is sensitive to ballast position: move the ballast lower or further back to deepen them. Reading from bed at 45° is fine for a reflective screen. Qi only when upright unless the coil sits under the rocker. Needs little damping.
 - **B. Tip back to screen-up**: our misreading, dropped.

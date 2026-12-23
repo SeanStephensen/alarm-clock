@@ -12,7 +12,7 @@ Date: 2026-12-22. Result: **approved**, with the day's walk-through changes incl
 
 Owner approval (voice, 2026-12-22): "Yes, approve, push, merge, whatever you need to do. Let's move on to concept."
 
-Changes folded in during the walk-through: low-impact case material compared on a life cycle look and cost (R-77); controlled tip with no base (R-48); one rounded tipping edge, tipping one way only from upright to flat (R-48a, decided, a feature to protect). Research for these is in [concept-research.md](../concept-research.md).
+Changes folded in during the walk-through: low-impact case material compared on a life cycle look and cost (R-77); controlled tip with no base (R-48); one rounded edge that shows how to move it (R-48a, decided, a feature to protect; the motion was corrected on 2026-12-23, see decisions.md). Research for these is in [concept-research.md](../concept-research.md).
 
 ## Two-way check
 - The one rounded tipping edge works both ways: the shape shows where to tip, and its radius sets how the tip feels.

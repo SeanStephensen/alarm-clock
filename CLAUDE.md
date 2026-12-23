@@ -23,7 +23,7 @@ Search `docs/decisions.md` before asking the owner anything, and log every answe
 - 2026-12-18: Clocks are controllers for one software alarm system. Alarm behaviour details at requirements.
 - 2026-12-22: How each clock's part of an alarm turns off is set per device; stopping the bedside clock does NOT cancel the kitchen backup (supersedes "dismiss on one dismisses on all").
 - 2026-12-18: Sunrise light built in; room-light control (Hue or similar) in v2.
-- 2026-12-22: Tips one way only, upright down to flat, over the one rounded edge (a feature to protect: the shape tells you how to use it). Stood back up by hand.
+- 2026-12-22: One rounded edge that shows how to move it (feature to protect). 2026-12-23 correction: the screen always faces the user; motion A (quarter turn in the screen's plane) or C (upright plus 45° rear rocker) is being chosen. "Upright down to flat" was misread as a tip back to screen-up.
 - 2026-12-21: The sunrise is the screen's own front light, a personal bedside glow (as Mudita Harmony 2), not a room lamp. Rectangular block sized by the 4-inch-class screen, cover flush with the casing.
 - 2026-12-18: Sleep-phase wake and vibration are out of v1.
 - 2026-12-18: Repo is public.
@@ -39,7 +39,7 @@ Search `docs/decisions.md` before asking the owner anything, and log every answe
 - Wi-Fi-down plan: decided 2026-12-22 (R-03): ring from last sync; changes wait for Wi-Fi.
 - Hidden hardware power-off/reboot that works with frozen firmware, plus watchdog (R-58).
 - Screen type: decided 2026-12-22: one 4.2 in e-paper and one 4.4 in Sharp memory LCD prototype in one shared case (hidden holder for either panel, swappable), then choose in person (R-31).
-- Controls: no touchscreen. Requirements name inputs only; software maps any input to any action. Owner prefers invisible inputs: touch through the casing plus tip sensing, together (R-42, R-44). Ideal form: one standalone block, upright or flat, no base (R-48).
+- Controls: no touchscreen. Requirements name inputs only; software maps any input to any action. Owner prefers invisible inputs: touch through the casing plus tip sensing, together (R-42, R-44). Ideal form: one standalone block with two rests, no base (R-48, R-48a).
 - Screen content and which lights are on: fully user-configurable; requirements are capability only.
 - Screen light: tunable white front light (also the sunrise). Colour: hidden RGB glow through the case skin (R-36).
 

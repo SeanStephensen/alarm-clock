@@ -20,7 +20,14 @@ A screening life cycle look (cradle to grave, mainly climate impact). It is not 
 
 ## 2. Controlling the tip
 
-**Decided (owner, 2026-12-22):** it tips one way only, upright down to flat, over the rounded edge. Standing it back up is done by hand, so only that one motion needs damping. This suits the magnet-in-tube option: the slug only has to brake one way, and it slides back while the clock is lifted.
+**Correction (2026-12-23).** "Upright down to flat" was drawn as a tip backwards until the screen faces up (B). The owner meant a turn in the screen's own plane, with the screen always facing them. Diagrams of all three: https://claude.ai/artifact/3E2m3DhQaSYqpqAtUZKTTh
+
+Candidates for the concept review (owner choosing; no screen-up rest in either):
+- **A. Quarter turn in the screen's plane** (owner's original meaning): portrait to landscape, rolling over the one rounded corner, seen from the front. The layout redraws. Ballast near the rounded corner keeps both faces stable; a magnet sliding in a copper tube slows the quarter turn, one way only. The face is near square (about 110 x 95 mm), so the footprint barely changes. Qi charges on one face only.
+- **C. Two rests 45° apart** (owner's idea, 2026-12-23): 1. firm upright, screen facing you; 2. leaning back 45° on a rear rocker, where it can rock gently. Push back to rock, pull forward to set firm; either move can be an input. The 45° rest is low and hard to knock over. Check of a sample profile (87 mm high, 70 mm deep, centre of weight 30 mm back and 35 mm up, crisp base edge 40.7 mm back, then an arc of radius 50.3 mm centred at 19.4, 45.6): rests at 0° and 45°, hump near 17°, no rest at 90° because the centre of weight is below the arc centre. Humps are small (about 1.6 mm of lift going back, 1.3 mm returning), so it is sensitive to ballast position: move the ballast lower or further back to deepen them. Reading from bed at 45° is fine for a reflective screen. Qi only when upright unless the coil sits under the rocker. Needs little damping.
+- **B. Tip back to screen-up**: our misreading, dropped.
+
+Cheapest way to choose: a printed dummy of each, with weights.
 
 The owner's idea is a heavy ballast in one corner with something that slows the tip, such as a damped ball bearing. A ball bearing on its own makes things turn more freely, not more slowly: what slows a tip is a damper, which turns motion into heat. With no base or pivot (R-48), the damping has to come from inside the block.
 
@@ -36,12 +43,12 @@ The owner's idea is a heavy ballast in one corner with something that slows the 
 
 ## 3. One rounded tipping edge
 
-Owner's preferred direction (2026-12-22): only the edge the clock tips on is generously rounded; the others are tighter. Seen from the side this is one rounded corner; in 3D it is one whole rounded edge, the hinge between the upright and flat faces.
+Owner's preferred direction (2026-12-22): only the edge the clock moves over is generously rounded; the others are tighter. In A it is the corner seen from the front; in C it is the rear rocker seen from the side.
 - It shows how to use the clock without a word: the shape is the instruction (form follows function).
 - The rocker radius sets how the tip feels. Start near 15–25 mm and tune it on the printed dummy.
 - Other edges: small but not sharp, about 1.5–3 mm. Wood chips and printed parts snag at a true point, and a small radius still reads as crisp.
 - The ballast sits near the rounded edge, so the centre of weight is low in both resting positions.
-- It tips one way only, upright down to flat (decided, owner 2026-12-22): one obvious motion. Flat to upright is by hand.
+- One obvious motion either way: A turns one way and is turned back by hand; C is pushed back and pulled forward.
 
 ## Sources
 - Prusament PETG and PLA recycled LCA: https://blog.prusa3d.com/introducing-prusament-petg-recycled-with-calculated-life-cycle-assessment_65806/

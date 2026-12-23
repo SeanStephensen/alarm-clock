@@ -59,6 +59,15 @@ Owner's preferred direction (2026-12-22): only the edge the clock moves over is 
 - The ballast sits near the rounded edge, so the centre of weight is low in both resting positions.
 - One obvious motion either way: A turns one way and is turned back by hand; C is pushed back and pulled forward.
 
+## 4. Sleep-phase wake from a wearable (lookup, 2026-12-23)
+
+Sleep-phase wake stays out of v1 (decided 2026-12-18); this note only records what was checked.
+- Consumer sports watches generally don't give a live sleep-stage feed; stages appear only after the watch syncs to its app.
+- Many can broadcast heart rate over Bluetooth, which the ESP32-S3 could receive, but usually only in a manually started mode, and all-night use and battery drain are unconfirmed (e.g. https://support.coros.com/hc/en-us/articles/360040256991-Broadcast-heart-rate).
+- Heart rate alone separates sleep stages poorly; adding motion helps (https://pmc.ncbi.nlm.nih.gov/articles/PMC6930135).
+
+Lean: keep it a later software option with no extra hardware in v1. The under-mattress sensor idea (studio #10) is the better source, with wearable data as a rough comparison.
+
 ## Sources
 - Prusament PETG and PLA recycled LCA: https://blog.prusa3d.com/introducing-prusament-petg-recycled-with-calculated-life-cycle-assessment_65806/
 - Kimya recycled PETG LCA (35 % less CO2): https://3dprintingindustry.com/news/recycled-petg-3d-filament-can-cut-co2-emissions-by-35-according-to-kimya-life-cycle-analysis-221047/

@@ -17,10 +17,7 @@ def arc3(p0,pm,p1,n=30):
     return [(ux+r*math.cos(t0+(t1-t0)*i/n), uy+r*math.sin(t0+(t1-t0)*i/n)) for i in range(n+1)]
 def profile(top):
     v=vak; P=[(0,0),(v.b,0)]+arcpts(v.RC,v.R,v._a0,45-v._h)+arcpts(v.RC,v.R,45+v._h,90)
-    if top=='slope': P+=[v.SLOPE[0],v.SLOPE[1]]
-    else:
-        q0,q1=v.SLOPE_B; a=v._fillet((v.D,v.cy),q0,q1,v.RB_BACK); c=v._fillet(q0,q1,(0,v.H),v.RB_TOP)
-        P+=arc3(*a)+arc3(*c)
+    P+=[v.SLOPE[0],v.SLOPE[1]]
     return P+[(0,v.H)]
 def analyse(top,G,m):
     P=profile(top); W=m/1000*9.81; v=vak
@@ -49,5 +46,5 @@ def analyse(top,G,m):
     out['flat_offset_mm']=round((g[0]-(a[0]+b[0])/2),1)
     return out
 if __name__=='__main__':
-    for top,G,m in (('slope',(19.5,31.1),540),('blend',(19.6,31.2),540)):
+    for top,G,m in (('slope',(19.5,31.1),540),):
         print(top, analyse(top,G,m))

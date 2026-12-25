@@ -1,14 +1,25 @@
 from build123d import *
 import math
-L,H,D,b,R=101.0,86.0,60.0,30.0,60.0
-cy=math.sqrt(R*R-b*b)          # 51.96
+# Rocker (owner, 2026-12-25): curve reshaped to balance at 45 deg with the real parts
+# (centre of weight about 21.6 mm back, 37 mm up), plus a 20 mm flat at 45 deg so the
+# back rest catches firmly. Approved 60 mm curve centred (0, 51.96) is superseded.
+L,H,D=101.0,86.0,60.0
+RC=(18.6,40.0); R=41.4            # rocker arc centre (y, z) and radius; tangent to the back at z=40
+b=RC[0]+math.sqrt(R*R-RC[1]**2)   # flat base depth, about 29.3
+FLAT=20.0                          # flat on the rocker, centred on the 45 deg point
+cy=RC[1]                           # where the rocker meets the flat back
 ST=21.0; RF=25.4; EF=1.5
+def _arc(a):                       # point on the rocker at angle a (deg) from straight down
+    return (RC[0]+R*math.sin(math.radians(a)), RC[1]-R*math.cos(math.radians(a)))
+_a0=math.degrees(math.asin((b-RC[0])/R)); _h=math.degrees(FLAT/2/R)
 def outer(soft=True):
     with BuildPart() as p:
         with BuildSketch(Plane.YZ) as s:
             with BuildLine():
                 l1=Line((0,0),(b,0))
-                a1=RadiusArc((b,0),(D,cy),-R)
+                a1=ThreePointArc((b,0),_arc((_a0+45-_h)/2),_arc(45-_h))
+                lf=Line(_arc(45-_h),_arc(45+_h))
+                a1b=ThreePointArc(_arc(45+_h),_arc((45+_h+90)/2),(D,cy))
                 l2=Line((D,cy),(D,H-RF))
                 a2=RadiusArc((D,H-RF),(D-RF,H),-RF)
                 l3=Line((D-RF,H),(0,H))
@@ -45,16 +56,16 @@ def plane_pt(y,z,sg=1):
 def end_normal(sg=1):
     n=Vector(1,ST/D,ST*b/(D*H)).normalized()
     return Vector(sg*n.X,n.Y,n.Z)
-# USB-C on the back, centred on the 8.6 mm flat between the rocker and the 1 in round
+# USB-C on the back, centred, between the rocker and the 1 in round
 # (working plan, 2026-12-25). The plug's overmold seats in a 2 mm pocket so the case,
 # not the socket, takes a side load. Pocket size and depth get tuned on the first print.
-PORT_Z=(cy+(H-RF))/2      # about 56.3 mm up
+PORT_Z=56.3               # unchanged by the new rocker (back flat now z 40-60.6)
 POCKET_W,POCKET_H,POCKET_D=12.6,7.0,2.0
 def port_cut():
     back=Plane(origin=(0,D,PORT_Z),x_dir=(1,0,0),z_dir=(0,-1,0))
     pocket=extrude(back.offset(-1)*RectangleRounded(POCKET_W,POCKET_H,2.0),amount=POCKET_D+1)
     slot=extrude(back*SlotCenterToCenter(8.94-3.26,3.26),amount=9)
-    # hidden reset button: 2 mm pinhole 12 mm to the right of the port
+    # hidden power button (R-58): 2 mm pinhole 12 mm to the right of the port
     pin=extrude(Plane(origin=(12,D,PORT_Z),x_dir=(1,0,0),z_dir=(0,-1,0))*Circle(1.0),amount=9)
     return pocket+slot+pin
 def concept():

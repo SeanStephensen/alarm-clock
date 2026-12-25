@@ -7,7 +7,7 @@ Date: 2026-12-25. Result: **approved by the owner, 2026-12-25** ("Yes to everyth
 |---|---|---|
 | Motion | Stand and rock: firm upright rest plus a 45° rear rocker rest; push back, pull forward and rock are inputs (R-42, R-48, R-48a) | Owner's lean, 2026-12-23 |
 | Size | 101 x 86 x 60 mm, set by the 4-inch-class screens and the rocker | Engineering, 2026-12-25 |
-| Shape | **2A**: folded ends (one fold per end from the top front corner to the end of the base edge), top a true trapezoid with a 59 mm back edge; rocker one 60 mm radius curve; **1 in (25.4 mm) rounded top back edge** | Owner's lean, 2026-12-25 |
+| Shape | **2A**: folded ends (one fold per end from the top front corner to the end of the base edge), top a true trapezoid with a 59 mm back edge; rocker curve (updated 2026-12-25 after the packaging check: 41.4 mm radius with a 20 mm flat at 45° for a firm catch, see decisions.md); **1 in (25.4 mm) rounded top back edge** | Owner's lean, 2026-12-25 |
 | Feel | Very subtle fillets (start 1.5 mm) on every other edge, to soften how it feels in the hand (R-63) | Owner, 2026-12-25 |
 | Touch | **Three large pads in a row on the flat top** (10 to 28 mm back; centre 24 mm wide). One big button, a swipe across, or two or three buttons: what each does is set in software (R-41, R-44) | Owner, 2026-12-25 |
 | Glow | **7 hidden lights** on a line 19 mm back, 13 mm apart, under the pads; **no dividers**, so they blend into one sweep. A wall separates them from the screen. Wood version: one long thinned strip with a clear backing (R-36) | Owner, 2026-12-25 |

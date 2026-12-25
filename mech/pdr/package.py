@@ -5,11 +5,11 @@ balance target. Part sizes and weights are datasheet or typical values; the
 breadboard confirms them. Run: python3 package.py (needs build123d)."""
 import sys, itertools
 sys.path.insert(0, '../concept')
-from vak import outer, L, H, D
+from vak import outer, L, H, D, RC
 from build123d import Vector, CenterOf
 
 WALL = 2.0
-G_TARGET = (19.4, 32.6)          # y back from the front face, z up from the table
+G_TARGET = (21.6, 37.0)          # y, z: on the 45 deg line from the rocker centre RC (y + z = 58.6)
 SHELL_G = 100.0                   # printed PETG case, 2-2.4 mm walls, estimate
 
 # name: (x0, x1, y0, y1, z0, z1, grams)
@@ -63,9 +63,9 @@ def main():
     st = sum(p[6] for n, p in items if n.startswith('steel'))
     gy, gz = my/m, mz/m
     import math
-    lean = math.degrees(math.atan2(gy, 51.96 - gz))   # rest on the pure 60 mm arc
+    lean = math.degrees(math.atan2(gy - RC[0], RC[1] - gz))   # where the curve alone would settle
     print(f'total {m:.0f} g (steel {st} g), centre of weight y {gy:.1f} z {gz:.1f}; target y {G_TARGET[0]} z {G_TARGET[1]}')
-    print(f'on the pure arc the back rest would sit at {lean:.0f} deg, not 45')
+    print(f'the curve alone would settle at {lean:.0f} deg; the 20 mm flat catches it at 45 deg')
     print('fit OK' if ok else 'fit problems above')
 
 if __name__ == '__main__':

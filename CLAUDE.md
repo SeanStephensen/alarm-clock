@@ -13,7 +13,7 @@ A system of identical e-ink alarm clocks (bedside, kitchen, desk) with a built-i
 ## Status
 - Stage: 2 Concept (studio PROCESS.md)
 - Last gate passed: SRR (approved 2026-12-22, docs/reviews/SRR.md)
-- Next step: concept direction chosen (docs/reviews/CONCEPT.md, not approved yet): owner approves it, including the back USB-C port and 2 A charging (working plan), then PDR. No dummy or weighted test: the first clock is built with real parts and the steel fitted last. Keyboard comes first where the two compete.
+- Concept review approved 2026-12-25 (docs/reviews/CONCEPT.md). Next step: PDR work (docs/PDR-plan.md): block diagram and parts, packaging CAD with real parts, power budget, trade studies, cost, risks. Keyboard comes first where the two compete.
 - Budget: Tier B picked, then cut: no custom PCB for personal v1. Off-the-shelf boards, about CAD 130–200 per clock, printed cases first, wood later.
 
 ## Key decisions (details in docs/decisions.md)
@@ -24,7 +24,7 @@ Search `docs/decisions.md` before asking the owner anything, and log every answe
 - 2026-12-22: How each clock's part of an alarm turns off is set per device; stopping the bedside clock does NOT cancel the kitchen backup (supersedes "dismiss on one dismisses on all").
 - 2026-12-18: Sunrise light built in; room-light control (Hue or similar) in v2.
 - 2026-12-22: One rounded edge that shows how to move it (feature to protect). 2026-12-23 correction: the screen always faces the user; Concept direction (owner's lean, not final): C, stand and rock, firm upright plus 45° rear rocker; push back, pull forward and rock are inputs. A dropped as lead. "Upright down to flat" was misread as a tip back to screen-up.
-- 2026-12-25: Shape lean (not final): 2A, folded ends, top back edge 59 mm, 1 in rounded top back edge, case 101 x 86 x 60 mm; very subtle fillets on all other edges (R-63). Touch: three large top pads with 7 blended lights (no dividers); USB-C centred on the back, recessed (working plan, 2026-12-25).
+- 2026-12-25: Concept APPROVED: 2A, folded ends, top back edge 59 mm, 1 in rounded top back edge, case 101 x 86 x 60 mm; very subtle fillets on all other edges (R-63). Touch: three large top pads with 7 blended lights (no dividers); USB-C centred on the back, recessed; 2 A charging.
 - 2026-12-21: The sunrise is the screen's own front light, a personal bedside glow (as Mudita Harmony 2), not a room lamp. Rectangular block sized by the 4-inch-class screen, cover flush with the casing.
 - 2026-12-18: Sleep-phase wake and vibration are out of v1.
 - 2026-12-18: Repo is public.

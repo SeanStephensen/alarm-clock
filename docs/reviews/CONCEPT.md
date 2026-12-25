@@ -1,6 +1,6 @@
-# Concept review (draft, not approved)
+# Concept review: approved
 
-Date: 2026-12-25. Result: **direction chosen by the owner, still changeable; review not approved yet.** The owner is happy with the shape and wants no separate weighted test (2026-12-25): the first clock is built with its real electronics, and the steel goes in last, trimmed or slid until both rests feel right.
+Date: 2026-12-25. Result: **approved by the owner, 2026-12-25** ("Yes to everything in Vak, except why is usb on right side instead of back", then "Yea go 2a jack on back"). Nothing is locked until a built clock has been held; changes go through the PDR. The owner is happy with the shape and wants no separate weighted test (2026-12-25): the first clock is built with its real electronics, and the steel goes in last, trimmed or slid until both rests feel right.
 
 ## Direction
 | Area | Choice | Status |
@@ -11,8 +11,8 @@ Date: 2026-12-25. Result: **direction chosen by the owner, still changeable; rev
 | Feel | Very subtle fillets (start 1.5 mm) on every other edge, to soften how it feels in the hand (R-63) | Owner, 2026-12-25 |
 | Touch | **Three large pads in a row on the flat top** (10 to 28 mm back; centre 24 mm wide). One big button, a swipe across, or two or three buttons: what each does is set in software (R-41, R-44) | Owner, 2026-12-25 |
 | Glow | **7 hidden lights** on a line 19 mm back, 13 mm apart, under the pads; **no dividers**, so they blend into one sweep. A wall separates them from the screen. Wood version: one long thinned strip with a clear backing (R-36) | Owner, 2026-12-25 |
-| USB-C | **Back, centred**, on the flat between the rocker and the rounding (about 56 mm up), in a pocket about 2 mm deep so the plug's overmold seats and the case takes side loads; through-hole socket on a board screwed to the case; reset pinhole 12 mm to the right. Charge upright with any cable; a right-angle cable also works at 45°. [Comparison](https://claude.ai/artifact/Xaborh58AiWJaGhqvUqDcN) (R-50) | Working plan, owner to confirm |
-| Charging | **2 A** (about 4 hours for two cells in parallel, about 1 A per cell, well inside the cells' standard charge rate) through a switching charger, from a 10 W or larger USB-C charger. 4 A not worth it: more heat and battery wear for no gain overnight. The 7 lights get a power switch so they draw nothing when dark (R-50, R-51) | Working plan, owner to confirm |
+| USB-C | **Back, centred**, on the flat between the rocker and the rounding (about 56 mm up), in a pocket about 2 mm deep so the plug's overmold seats and the case takes side loads; through-hole socket on a board screwed to the case; reset pinhole 12 mm to the right. Charge upright with any cable; a right-angle cable also works at 45°. [Comparison](https://claude.ai/artifact/Xaborh58AiWJaGhqvUqDcN) (R-50) | Owner, 2026-12-25 |
+| Charging | **2 A** (about 4 hours for two cells in parallel, about 1 A per cell, well inside the cells' standard charge rate) through a switching charger, from a 10 W or larger USB-C charger. 4 A not worth it: more heat and battery wear for no gain overnight. The 7 lights get a power switch so they draw nothing when dark (R-50, R-51) | Owner, 2026-12-25 |
 | Screen | 4.2 in e-paper and 4.4 in memory LCD prototypes in one shared case (R-31) | Decided 2026-12-22 |
 | Material | Recycled PETG for prototypes; local maple or birch later (R-77) | Lean |
 
@@ -58,4 +58,4 @@ Block, slim and soft wireframes (105 x 87 x 70/52 mm); the smaller 101 x 86 x 60
 - IP: unchanged from the SRR (Mui Lab display-through-wood patent to check before any product; Vak needs a trademark search before sale).
 
 ## Next
-The owner approves the concept, including the back USB-C port and 2 A charging (asked 2026-12-25). Then detailed design (PDR). The first built clock runs the checks above.
+Work towards the PDR (rest of stage 2): see [docs/PDR-plan.md](../PDR-plan.md). The first built clock runs the checks above.

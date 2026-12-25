@@ -94,20 +94,25 @@ Lean: keep it a later software option with no extra hardware in v1. The under-ma
 
 Page: https://claude.ai/artifact/X8YNi7Y9tN7uvEKgGfS4Lj . Earlier wireframe cards (studio #79, #80) withdrawn while this is weighed.
 
-**Smallest case around the screen pocket: 101 x 86 x 60 mm** (was 105 x 87 x 70). Width = 4.4 in memory LCD 94.8 mm + 3 mm border each side; height = 4.2 in e-paper 77 mm + ribbon bend + border; depth set by the rocker (60 mm gives about 1.7 mm of lift for both rests; about 56 mm is the floor). Profile: flat base 30 mm deep, then one 60 mm radius arc centred on the front face 52 mm up, meeting the back face at 52 mm; centre of weight about 19 mm back, 33 mm up. Two 18650 cells stand upright at the ends behind the screen (untapered zone); boards between them; speaker low at the front; tapered back mostly air (possible speaker box).
+**Smallest case around the screen pocket: 101 x 86 x 60 mm** (was 105 x 87 x 70). Width = 4.4 in memory LCD 94.8 mm + 3 mm border each side; height = 4.2 in e-paper 77 mm + ribbon bend + border; depth set by the rocker (60 mm gives about 1.7 mm of lift for both rests; about 56 mm is the floor). Profile: flat base 30 mm deep, then one 60 mm radius arc centred on the front face 52 mm up, meeting the back face at 52 mm; centre of weight about 19 mm back, 33 mm up. Two 18650 cells stand upright at the ends behind the screen (z 17–83 mm, in printed cradles); steel bar on the floor under them; speaker between the cells above the steel; boards above it; tapered back mostly air (possible speaker box).
 
-**Reading of the taper** (stated for the owner to correct): the rocker's front edge (at the base) stays full length; the back edge (at the back face) is shortened, centred, from 10 mm off each end to a quarter of the length; ends run straight back from the base-edge line, so the flattened rocker is a trapezoid, the back face a narrow rectangle, the top a rectangle plus a trapezoid.
+**Correction (2026-12-25):** the first reading kept the top as a rectangle plus a trapezoid and said a pure trapezoid top must shorten the rocker's front edge. That is only true with straight ends. The owner asked why the top can't be a simple trapezoid; it can. Redrawn with a true trapezoid top (full width at the screen, narrowing straight to the back) two ways:
 
-| Taper | Back edge | Rests (leave / return) | Contact at 45° | Steel | Total | Parts fit |
-|---|---|---|---|---|---|---|
-| 1 | 81 mm (10 off each end) | 1.7 / 1.7 mm | 93 mm, sideways past 55° | 113 g | 421 g | yes |
-| 2 | 63 mm (19 off each end) | 1.7 / 1.7 mm | 85 mm, sideways past 53° | 109 g | 412 g | yes |
-| 3 | 45 mm (28 off each end) | 1.7 / 1.7 mm | 78 mm, sideways past 50° | 105 g | 404 g | yes |
-| 4 | 25 mm (38 off each end) | 1.7 / 1.7 mm | 70 mm, sideways past 47° | 102 g | 396 g | yes |
+- **A. Folded ends:** one fold line per end, from the top front corner down to the end of the base edge. In front of it the end stays flat and square; behind it one flat face slopes in. Front face stays a full rectangle; base and the rocker's front edge stay full length. The back face widens slightly towards the bottom: the rocker's back edge is shortened about 0.8 times as much as the top's.
+- **B. Straight ends:** ends run straight from front to back. Base and rocker front edge shorten by half the taper at each end.
 
-Calculated from estimated part weights; the steel bar (20 x 12 mm section) is resized and sits in the untapered front zone. All four work.
+Sizes run from the rocker's back edge losing at least 10 mm each end (size 1) to a top back edge of a quarter of the length (size 4). Rests are unchanged (about 1.7 / 1.7 mm) because the steel puts the centre of weight in the same place.
 
-**Touch and glow checks:** ESP32-S3 has 14 touch pins (GPIO 1–14), so 3–5 zones are free (avoid strapping GPIO 3). Zones need not be in a line: a row of three or a triangle (two front, one mid-depth back) both fit every taper. Espressif guide: 8–15 mm pads, 12 typical, at least 5 mm apart, overlay up to 3 mm (written for the older ESP32; a sound start for the S3); larger pads (a third of the top) to be tested on the dummy. Swipe works along a row (slider needs at least two neighbouring zones). Weaker on battery (no earth ground): test early. Tap vs push or rock: touch plus movement within about 0.2 s counts as a push or rock. One LED per zone works as virtual buttons with ring pads (copper blocks light). Whole-case even glow: not in wood; uneven and power-hungry even in a printed translucent case.
+| Size | Top back edge | A: rocker front / back | A: contact at 45° | A fits | B: rocker front / back | B: contact at 45° | B fits |
+|---|---|---|---|---|---|---|---|
+| 1 | 76 mm | 101 / 81 | 94 mm, sideways past 55° | yes | 88 / 76 | 83 mm, past 52° | yes |
+| 2 | 59 mm | 101 / 67 | 90 mm, past 54° | yes | 80 / 59 | 71 mm, past 48° | yes |
+| 3 | 42 mm | 101 / 54 | 86 mm, past 53° | yes | 72 / 42 | 59 mm, past 42° | no: steel bar needs ~73 mm of floor, 66 left |
+| 4 | 25 mm | 101 / 40 | 81 mm, past 51° | no: 21 mm left between the cells for boards (needs ~25) | 63 / 25 | 47 mm, past 36° | no: 20 mm for boards; steel needs ~71 mm, 58 left |
+
+Weight about 450–480 g (steel about 160–170 g, 18 x 16 mm section). The earlier 396–421 g let parts overlap in the quick model. Calculated from estimated part weights; CAD settles the layout.
+
+**Touch and glow checks:** ESP32-S3 has 14 touch pins (GPIO 1–14), so 3–5 zones are free (avoid strapping GPIO 3). Zones need not be in a line: a row of three or a triangle (two front, one mid-depth back) both fit every size of the trapezoid top; on the stronger tapers the outer pads move in slightly (row spacing about 28 mm on size 4). Espressif guide: 8–15 mm pads, 12 typical, at least 5 mm apart, overlay up to 3 mm (written for the older ESP32; a sound start for the S3); larger pads (a third of the top) to be tested on the dummy. Swipe works along a row (slider needs at least two neighbouring zones). Weaker on battery (no earth ground): test early. Tap vs push or rock: touch plus movement within about 0.2 s counts as a push or rock. One LED per zone works as virtual buttons with ring pads (copper blocks light). Whole-case even glow: not in wood; uneven and power-hungry even in a printed translucent case.
 
 ## Sources
 - Prusament PETG and PLA recycled LCA: https://blog.prusa3d.com/introducing-prusament-petg-recycled-with-calculated-life-cycle-assessment_65806/

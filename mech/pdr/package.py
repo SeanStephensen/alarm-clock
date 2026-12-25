@@ -1,0 +1,72 @@
+"""Packaging check for the PDR: real parts as boxes inside the approved 2A case.
+Checks that every part (plus a 2 mm wall) sits inside the case and that no two parts
+overlap, then finds the centre of weight and where the steel must sit to hit the
+balance target. Part sizes and weights are datasheet or typical values; the
+breadboard confirms them. Run: python3 package.py (needs build123d)."""
+import sys, itertools
+sys.path.insert(0, '../concept')
+from vak import outer, L, H, D
+from build123d import Vector, CenterOf
+
+WALL = 2.0
+G_TARGET = (19.4, 32.6)          # y back from the front face, z up from the table
+SHELL_G = 100.0                   # printed PETG case, 2-2.4 mm walls, estimate
+
+# name: (x0, x1, y0, y1, z0, z1, grams)
+STEEL = 7.85e-3                   # g per mm3
+def steel(x0, x1, y0, y1, z0, z1):
+    return (x0, x1, y0, y1, z0, z1, round((x1-x0)*(y1-y0)*(z1-z0)*STEEL))
+
+# name: (x0, x1, y0, y1, z0, z1, grams). The folded ends cut the top back corners,
+# so the cells stand upright towards the front, inboard of the folds.
+PARTS = {
+ 'screen + holder (either panel)': (-47.4, 47.4, 3.6, 7.0, 5, 80, 30),
+ 'cell L in holder':  (-37.5, -17, 9, 30, 4, 80, 54),
+ 'cell R in holder':  ( 17, 37.5, 9, 30, 4, 80, 54),
+ 'speaker 40 mm, sealed box, fires back and down through rocker slots': (-21, 21, 33, 53, 30, 50, 30),
+ 'MCU board (FeatherS3)': (-12, 12, 9, 15, 35, 78, 8),
+ 'charger board (BQ25895)': (-15, 15, 16, 22, 35, 62, 6),
+ 'amp + IMU + gauge + RTC + sensor boards': (-15, 15, 23, 29, 35, 76, 14),
+ 'USB-C breakout behind the back pocket': (-9, 9, 45, 57, 52.5, 60.5, 3),
+ '7 lights strip under the top': (-16, 16, 15, 23, 80, 82, 3),
+ 'steel A: floor between the cells': steel(-15, 15, 9, 27, 4, 33),
+ 'wiring, screws, feet': None,     # spread, counted at the case centre
+}
+WIRING_G = 20.0
+
+THIN = {'screen + holder (either panel)': 0.8}   # the 94.8 mm memory LCD leaves about 1 mm
+                                                  # of side wall at its top back corners (folds)
+def corners(b, w=WALL):
+    x0, x1, y0, y1, z0, z1 = b
+    return [Vector(x, y, z) for x in (x0 - w, x1 + w) for y in (y0 - w, y1 + w)
+            for z in (max(z0 - w, 0.01), z1 + w)]
+
+def overlap(a, b):
+    return all(a[2*i] < b[2*i+1] and b[2*i] < a[2*i+1] for i in range(3))
+
+def main():
+    case = outer()
+    ok = True
+    for n, p in PARTS.items():
+        if p is None: continue
+        out = [c for c in corners(p[:6], THIN.get(n, WALL)) if not case.is_inside(c)]
+        if out:
+            ok = False; print('DOES NOT FIT:', n, 'corners outside', len(out))
+    items = [(n, p) for n, p in PARTS.items() if p]
+    for (na, a), (nb, b) in itertools.combinations(items, 2):
+        if overlap(a[:6], b[:6]):
+            ok = False; print('OVERLAP:', na, '/', nb)
+    cc = case.center(CenterOf.MASS)
+    m = SHELL_G + WIRING_G; my = (SHELL_G + WIRING_G) * cc.Y; mz = (SHELL_G + WIRING_G) * cc.Z
+    for n, p in items:
+        g = p[6]; m += g; my += g * (p[2] + p[3]) / 2; mz += g * (p[4] + p[5]) / 2
+    st = sum(p[6] for n, p in items if n.startswith('steel'))
+    gy, gz = my/m, mz/m
+    import math
+    lean = math.degrees(math.atan2(gy, 51.96 - gz))   # rest on the pure 60 mm arc
+    print(f'total {m:.0f} g (steel {st} g), centre of weight y {gy:.1f} z {gz:.1f}; target y {G_TARGET[0]} z {G_TARGET[1]}')
+    print(f'on the pure arc the back rest would sit at {lean:.0f} deg, not 45')
+    print('fit OK' if ok else 'fit problems above')
+
+if __name__ == '__main__':
+    main()

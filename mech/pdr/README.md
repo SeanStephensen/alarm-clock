@@ -1,0 +1,5 @@
+# PDR packaging check
+
+`python3 package.py` places the real parts (as boxes, datasheet sizes and weights) inside the approved 2A case, checks a 2 mm wall and no overlaps, and reports the weight and centre of weight.
+
+Result 2026-12-25: everything fits (cells stand upright towards the front, inboard of the folds; boards between them; speaker in a sealed box behind; about 120 g of steel on the floor between the cells; the 94.8 mm memory LCD leaves about 1 mm of side wall at its top back corners). Total about 445 g. The centre of weight comes out about 21.6 mm back and 37 mm up, higher and further back than the dummy estimate, so on the pure rocker curve the back rest would sit at about 55°. Options are with the owner: https://claude.ai/artifact/F5yg1iMicF1v9eWDjSzrgQ

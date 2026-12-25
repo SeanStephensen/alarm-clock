@@ -30,7 +30,7 @@ flowchart LR
 ## Parts (first pick, second source)
 | Block | First pick | Second source | About USD | Notes |
 |---|---|---|---|---|
-| MCU board | Espressif ESP32-S3-DevKitC-1-N16R8 (16 MB flash, 8 MB PSRAM) | Unexpected Maker FeatherS3 (same memory, smaller, has a battery header) | 15–25 | Both meet R-52. Pre-certified module either way. Touch pins GPIO 1–14 on both. |
+| MCU board | Unexpected Maker FeatherS3 (16 MB flash, 8 MB PSRAM, designed for low deep-sleep current) | Espressif ESP32-S3-DevKitC-1-N16R8 (same memory, but its regulator and power LED idle at mA: fine for the breadboard, not for battery life) | 15–25 | Both meet R-52. Pre-certified module either way. Touch pins GPIO 1–14 on both. See docs/power-budget.md. |
 | Charger | TI BQ25895 board: 2 A+ switching charge, power path, 5 V boost built in, I2C | Adafruit BQ24074 board (power path, but linear, 1.5 A max) | 5–15 | **Risk 1**, see below. |
 | Fuel gauge | MAX17048 board (Adafruit 5580) | LC709203F board | 6 | Battery level for R-57. |
 | Cells | 2 x 18650, about 3,000 mAh each, from one batch, in a holder | Any brand-name 18650 | 10–15 | Swappable by hand (R-71). |
@@ -51,7 +51,7 @@ Rough electronics total: about USD 120–200 per clock with one screen, before t
 ## Power
 - One system rail from the charger's power path, so the clock runs normally while charging (R-50).
 - The 5 V boost and the lights' load switch are off whenever nothing is lit; ESP32-S3 sleeps between screen updates.
-- Power budget is the next PDR step (R-51: 3 weeks minimum, about a month expected).
+- Power budget: docs/power-budget.md (about 9 weeks with a daily sunrise; R-51 asks for 3).
 
 ## Risks found so far
 1. **2 A switching charger off the shelf.** The well-known maker boards (Adafruit BQ24074, MicroLipo) are linear and top out at 1–1.5 A. BQ25895 boards are cheap but come mostly from marketplace sellers of varying quality; TI's own evaluation board costs far more. Plan: breadboard a BQ25895 board early; fall back to the BQ24074 at 1.5 A (about 5 h) if it disappoints, and check its heat in the closed case.

@@ -5,8 +5,8 @@ import math
 # back rest catches firmly. Approved 60 mm curve centred (0, 51.96) is superseded.
 # 2026-12-25 (owner): slimmed to about 54 mm with a 6 mm steel floor plate lowering the
 # centre of weight (about 19.4 mm back, 31.1 mm up). Rocker re-centred on the 45 deg line
-# through it, still with the 20 mm flat at 45 deg. Top back: straight slope (PROVISIONAL,
-# replaces the 1 in round until the owner sees renders; TOP='blend' rounds its two ends).
+# through it, still with the 20 mm flat at 45 deg. Top back: straight slope (owner, 2026-12-25;
+# replaces the 1 in round; a rounded-ends version was drawn and dropped). Soft 1.5 mm edges as elsewhere.
 L,H=101.0,86.0
 RC=(17.43,33.06); R=36.13          # rocker arc centre (y, z) and radius; tangent to the back
 D=RC[0]+R                          # depth, about 53.6
@@ -14,9 +14,7 @@ b=32.0                             # flat base depth (behind the cells' corner)
 FLAT=20.0                          # flat on the rocker, centred on the 45 deg point
 cy=RC[1]                           # where the rocker meets the flat back (about 33 mm up)
 SLOPE=((D,52.0),(32.0,H))          # top back slope, from the back face up to the top
-TOP='slope'                        # 'slope', 'blend' (rounded ends) or 'round' (1 in fillet)
-SLOPE_B=((D,52.0),(36.0,H))       # blend version: slope ends a little further back...
-RB_BACK,RB_TOP=20.0,14.0           # ...so its rounded ends stay clear of the pads and USB-C
+TOP='slope'                        # 'slope' (chosen) or 'round' (the earlier 1 in fillet, for reference)
 ST=21.0; RF=25.4; EF=1.5
 FB,FD=30.0,60.0                    # fold planes kept as approved: through the top front corner,
                                    # the base 30 mm back, and 21 mm in at 60 mm back (the slimmer
@@ -46,10 +44,6 @@ def outer(soft=True):
                 (q0,q1)=SLOPE
                 if TOP=='round':
                     Line((D,cy),(D,H-RF)); RadiusArc((D,H-RF),(D-RF,H),-RF); Line((D-RF,H),(0,H))
-                elif TOP=='blend':
-                    (q0,q1)=SLOPE_B
-                    a0,am,a1=_fillet((D,cy),q0,q1,RB_BACK); c0,cm,c1=_fillet(q0,q1,(0,H),RB_TOP)
-                    Line((D,cy),a0); ThreePointArc(a0,am,a1); Line(a1,c0); ThreePointArc(c0,cm,c1); Line(c1,(0,H))
                 else:
                     Line((D,cy),q0); Line(q0,q1); Line(q1,(0,H))
                 Line((0,H),(0,0))
@@ -88,7 +82,7 @@ def end_normal(sg=1):
 # USB-C on the back, centred, between the rocker and the 1 in round
 # (working plan, 2026-12-25). The plug's overmold seats in a 2 mm pocket so the case,
 # not the socket, takes a side load. Pocket size and depth get tuned on the first print.
-PORT_Z=39.5               # low on the flat back (z 33-52), clear of the slope or its blend
+PORT_Z=39.5               # low on the flat back (z 33-52), behind the speaker
 POCKET_W,POCKET_H,POCKET_D=12.6,7.0,2.0
 def port_cut():
     back=Plane(origin=(0,D,PORT_Z),x_dir=(1,0,0),z_dir=(0,-1,0))

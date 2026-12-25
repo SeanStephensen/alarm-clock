@@ -2,6 +2,24 @@
 
 Notes for the concept review (owner's asks, 2026-12-22). Numbers are first estimates to steer choices, not final. Requirements: R-48, R-48a, R-77 in `requirements.md`.
 
+## 0. Concept review plan (started 2026-12-25)
+
+Studio PROCESS.md stage 2: 2–4 alternate wireframes built around stand and rock (R-48a), each with option pricing, then the owner picks a direction.
+
+**Choices for the owner** (checked against `decisions.md`; one card at a time):
+1. What the hidden glow is: one dot, a few dots or a small 8x8 matrix (R-36 left the form to concept). Asked 2026-12-25, studio #79. Recommended: a few dots.
+2. The direction itself, at the review: which wireframe (proportions, depth, how the rocker reads).
+
+**Settled already** (not re-asked): stand and rock with one rounded rear edge; screen always faces the user; landscape face about 105 x 87 mm from the screen; USB-C only; touch through the case plus the accelerometer; no visible buttons; hidden power button.
+
+**Engineering calls** (Claude's recommendations, shown in the wireframes; the owner can overrule at the review):
+- **Face size**: 105 x 87 mm fits both prototype panels (4.2 in e-paper 91.0 x 77.0 mm, 4.4 in memory LCD 94.8 x 75.2 mm) with about a 5 mm border, so one shared case works.
+- **Depth**: 70 mm gives rests that hold (R-48a); the wireframes also show a slimmer 52 mm option to weigh against stability.
+- **Battery**: two standard 18650 cells in a holder, laid low along the back above the rocker, so they double as ballast and the steel bar can shrink (R-71).
+- **Speaker exit**: hidden slots in the flat base; the table reflects the sound. Check 80 dB at 1 m on the breadboard (R-25).
+- **Touch zones**: top face (e.g. tap to snooze) and both side faces (e.g. slide for volume), thinned wall over each pad. Mapping stays software (R-41).
+- **Ports and vents**: USB-C and the hidden power button on the back face above the rocker; temperature and humidity vent on the back near the top, away from the board and LEDs.
+
 ## 1. Case materials: wood or recycled plastic
 
 The case must let the hidden glow through a thin skin (R-36) and sense touch through it (R-44). That rules out metal, and favours light, non-conductive materials. Case size assumed: about 110 x 95 x 45 mm, 3 mm walls, about 120 cm³ of material.

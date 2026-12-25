@@ -45,15 +45,18 @@ def plane_pt(y,z,sg=1):
 def end_normal(sg=1):
     n=Vector(1,ST/D,ST*b/(D*H)).normalized()
     return Vector(sg*n.X,n.Y,n.Z)
-PORT=(46.0,66.0)   # y, z on the right end's sloped face
+# USB-C on the back, centred on the 8.6 mm flat between the rocker and the 1 in round
+# (working plan, 2026-12-25). The plug's overmold seats in a 2 mm pocket so the case,
+# not the socket, takes a side load. Pocket size and depth get tuned on the first print.
+PORT_Z=(cy+(H-RF))/2      # about 56.3 mm up
+POCKET_W,POCKET_H,POCKET_D=12.6,7.0,2.0
 def port_cut():
-    p=plane_pt(*PORT); n=end_normal(1)
-    yd=Vector(0,1,0); xd=(yd-n*yd.dot(n)).normalized()   # along the face, towards the back
-    pl=Plane(origin=p+n*1.0,x_dir=xd,z_dir=-n)
-    slot=extrude(pl*SlotCenterToCenter(8.94-3.26,3.26),amount=9)
-    # hidden reset button: 2 mm pinhole 11 mm towards the front
-    pin=extrude(Plane(origin=p+n*1.0-xd*11,x_dir=xd,z_dir=-n)*Circle(1.0),amount=9)
-    return slot+pin
+    back=Plane(origin=(0,D,PORT_Z),x_dir=(1,0,0),z_dir=(0,-1,0))
+    pocket=extrude(back.offset(-1)*RectangleRounded(POCKET_W,POCKET_H,2.0),amount=POCKET_D+1)
+    slot=extrude(back*SlotCenterToCenter(8.94-3.26,3.26),amount=9)
+    # hidden reset button: 2 mm pinhole 12 mm to the right of the port
+    pin=extrude(Plane(origin=(12,D,PORT_Z),x_dir=(1,0,0),z_dir=(0,-1,0))*Circle(1.0),amount=9)
+    return pocket+slot+pin
 def concept():
     return outer()-port_cut()
 # dummy: steel flat-bar pocket, open at the base

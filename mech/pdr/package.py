@@ -9,7 +9,7 @@ from vak import outer, L, H, D, RC
 from build123d import Vector, CenterOf
 
 WALL = 2.0
-G_TARGET = (21.6, 37.0)          # y, z: on the 45 deg line from the rocker centre RC (y + z = 58.6)
+G_TARGET = (19.4, 31.1)          # y, z: on the 45 deg line from the rocker centre RC
 SHELL_G = 100.0                   # printed PETG case, 2-2.4 mm walls, estimate
 
 # name: (x0, x1, y0, y1, z0, z1, grams)
@@ -20,18 +20,20 @@ def steel(x0, x1, y0, y1, z0, z1):
 # name: (x0, x1, y0, y1, z0, z1, grams). The folded ends cut the top back corners,
 # so the cells stand upright towards the front, inboard of the folds.
 PARTS = {
- 'screen + holder (either panel)': (-47.4, 47.4, 3.6, 7.0, 5, 80, 30),
- 'cell L in holder':  (-37.5, -17, 9, 30, 4, 80, 54),
- 'cell R in holder':  ( 17, 37.5, 9, 30, 4, 80, 54),
- 'speaker 40 mm, sealed box, fires back and down through rocker slots': (-21, 21, 33, 53, 30, 50, 30),
- 'MCU board (FeatherS3)': (-12, 12, 9, 15, 35, 78, 8),
- 'charger board (BQ25895)': (-15, 15, 16, 22, 35, 62, 6),
- 'amp + IMU + gauge + RTC + sensor boards': (-15, 15, 23, 29, 35, 76, 14),
- 'USB-C breakout behind the back pocket': (-9, 9, 45, 57, 52.5, 60.5, 3),
+ 'screen + holder (either panel)': (-47.4, 47.4, 3.6, 7.0, 9, 80, 30),
+ 'cell L in holder':  (-37.5, -17, 9, 30, 8, 80, 54),
+ 'cell R in holder':  ( 17, 37.5, 9, 30, 8, 80, 54),
+ 'speaker 40 mm, facing back, shallow box': (-21, 21, 31, 44, 16, 56, 30),
+ 'MCU board (FeatherS3)': (-12, 12, 9, 15, 39, 78, 8),
+ 'charger board (BQ25895)': (-15, 15, 16, 22, 39, 62, 6),
+ 'amp + IMU + gauge + RTC + sensor boards': (-15, 15, 23, 29, 39, 76, 14),
+ 'USB-C breakout (mid-mount), behind the speaker': (-9, 9, 45.5, 51.5, 35.5, 43.5, 3),
  '7 lights strip under the top': (-16, 16, 15, 23, 80, 82, 3),
- 'steel A: floor between the cells': steel(-15, 15, 9, 27, 4, 33),
+ 'steel between the cells': steel(-15, 15, 9, 27, 8, 33),
+ 'steel floor plate, 6 mm (replaces the printed floor)': steel(-44, 44, 2, 29, 2, 8),
  'wiring, screws, feet': None,     # spread, counted at the case centre
 }
+THIN_EXTRA = {'steel floor plate, 6 mm (replaces the printed floor)': 0.0}
 WIRING_G = 20.0
 
 THIN = {'screen + holder (either panel)': 0.8}   # the 94.8 mm memory LCD leaves about 1 mm
@@ -49,7 +51,7 @@ def main():
     ok = True
     for n, p in PARTS.items():
         if p is None: continue
-        out = [c for c in corners(p[:6], THIN.get(n, WALL)) if not case.is_inside(c)]
+        out = [c for c in corners(p[:6], THIN.get(n, THIN_EXTRA.get(n, WALL))) if not case.is_inside(c)]
         if out:
             ok = False; print('DOES NOT FIT:', n, 'corners outside', len(out))
     items = [(n, p) for n, p in PARTS.items() if p]

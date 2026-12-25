@@ -6,11 +6,11 @@ skip = []   # optional stages to hide, e.g. [3] for no risk-reduction prototypes
 
 [[criteria]]
 text = "Concept review: 2–4 alternate concepts with option pricing, owner picks a direction"
-done = false
+done = true
 
 [[criteria]]
-text = "Printed dummy block: controlled one-way tip and rounded-edge radius proven"
-done = false
+text = "Stand-and-rock balance and USB-C clearance checked by calculation (no dummy, owner 2026-12-25; proven on the first built clock)"
+done = true
 
 [[criteria]]
 text = "Trade studies: screen (both prototypes), case material, tip damping, touch through the case; key parts selected"

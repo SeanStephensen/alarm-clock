@@ -30,10 +30,10 @@ PARTS = {
  'USB-C breakout (mid-mount), behind the speaker': (-9, 9, 45.5, 51.5, 35.5, 43.5, 3),
  '7 lights strip under the top': (-16, 16, 15, 23, 80, 82, 3),
  'steel between the cells': steel(-15, 15, 9, 27, 8, 33),
- 'steel floor plate, 6 mm (replaces the printed floor)': steel(-44, 44, 2, 29, 2, 8),
+ 'steel floor plate, 6 mm, enclosed on a 2 mm printed floor': steel(-44, 44, 2, 29, 2, 8),
  'wiring, screws, feet': None,     # spread, counted at the case centre
 }
-THIN_EXTRA = {'steel floor plate, 6 mm (replaces the printed floor)': 0.0}
+THIN_EXTRA = {'steel floor plate, 6 mm, enclosed on a 2 mm printed floor': 1.2}   # plate sits on the printed floor (z 0-2), hidden
 WIRING_G = 20.0
 
 THIN = {'screen + holder (either panel)': 0.8}   # the 94.8 mm memory LCD leaves about 1 mm

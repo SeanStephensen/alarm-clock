@@ -8,7 +8,11 @@ Studio PROCESS.md stage 2: 2–4 alternate wireframes built around stand and roc
 
 **Choices for the owner** (checked against `decisions.md`; one card at a time):
 1. What the hidden glow is: one dot, a few dots or a small 8x8 matrix (R-36 left the form to concept). Asked 2026-12-25, studio #79. Recommended: a few dots.
-2. The direction itself, at the review: which wireframe (proportions, depth, how the rocker reads).
+2. The direction itself, at the review: which wireframe. Review page (2026-12-25): https://claude.ai/artifact/8NVjohW3xwf2dapaCUAa1K
+   - **A. Block** (recommended): 105 x 87 x 70 mm, crisp edges, about 580 g; rests about 1.5 / 1.3 mm of lift.
+   - **B. Slim**: 105 x 87 x 52 mm, rear radius 38 mm, base 32 mm, about 450 g (estimate); rests about 1.3 / 0.9 mm.
+   - **C. Soft block**: as A with about 6 mm edges and an 8 mm base fillet; gentler, but the rocker says less about where to push.
+   - Unit cost, printed case: about CAD 150–250 for all three (target 130–200).
 
 **Settled already** (not re-asked): stand and rock with one rounded rear edge; screen always faces the user; landscape face about 105 x 87 mm from the screen; USB-C only; touch through the case plus the accelerometer; no visible buttons; hidden power button.
 

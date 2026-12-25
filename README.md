@@ -1,15 +1,15 @@
 # Vak
 
-Vak is a family of identical e-ink alarm clocks for bedside, kitchen and desk, with a built-in sunrise light, all run by one alarm system that reads shared calendars. Personal project, built in the open.
+Vak is a family of identical alarm clocks for bedside, kitchen and desk, each with a paper-like screen whose own front light brightens gently as a sunrise, all run by one alarm system that reads shared calendars. Personal project, built in the open.
 
 ![Project timeline](docs/timeline.svg)
 
 ## Where we are
-**Stage 2: Concept.** Brief approved at SRR on 2026-12-22 ([review](docs/reviews/SRR.md)). Next: the concept review, where 2–4 alternate concepts are compared and one direction is picked, then PDR.
+**Stage 2: Concept.** Brief approved at SRR on 2026-12-22 ([review](docs/reviews/SRR.md)). Concept review approved on 2026-12-25 ([review](docs/reviews/CONCEPT.md)). Next: PDR ([plan](docs/PDR-plan.md)).
 
 Concept checklist:
-- [ ] Concept review: 2–4 alternate concepts with option pricing, owner picks a direction
-- [ ] Printed dummy block: controlled one-way tip and rounded-edge radius proven
+- [x] Concept review: 2–4 alternate concepts with option pricing, owner picks a direction
+- [x] Stand-and-rock balance and USB-C clearance checked by calculation (no dummy; proven on the first built clock)
 - [ ] Trade studies: screen (both prototypes), case material, tip damping, touch through the case; key parts selected
 - [ ] Risks listed, rough CAD and block diagram, cost estimate against CAD 130–200 per clock
 - [ ] Owner approves PDR

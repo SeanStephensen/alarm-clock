@@ -116,6 +116,7 @@ From the feel words and moments in `inspiration.md`, all in the owner's words. T
 | R-60 | M | **Calm, warm, quiet** at rest: a solid block with nothing on the outside but the screen and the hidden button. | US-2, US-7 | Owner lives with a printed dummy, then Rev A, for a few days and says yes. |
 | R-61 | M | **Not harsh, cluttered or cheap**: no visible buttons, seams or fasteners on show faces; light and sound can ramp smoothly from near nothing. | US-1, US-2 | Owner tries the sample and the morning routine on Rev A. |
 | R-62 | M | **Gentle, then unmissable**: the same system can make the bedside wake feel calm and the kitchen backup impossible to ignore. | US-2, US-13 | Owner runs the morning routine for a week on Rev A. |
+| R-63 | M | **Soft to hold**: apart from the rocker and the rounded top back edge, every edge has a very subtle fillet, so the clock feels softened in the hand, not sharp (owner, 2026-12-25). Starting radius about 1.5 mm, set on the printed dummy. | US-2, US-7 | Owner handles the printed dummy and says the edges feel soft but the block still reads crisp. |
 
 ## Two-way check
 - R-48 (one block, no base) against R-42 (tip to toggle): a block that tips must not slap; damping inside the block (R-48), proven with a printed dummy before anything else.

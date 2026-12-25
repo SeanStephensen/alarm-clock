@@ -3,32 +3,61 @@ import math
 # Rocker (owner, 2026-12-25): curve reshaped to balance at 45 deg with the real parts
 # (centre of weight about 21.6 mm back, 37 mm up), plus a 20 mm flat at 45 deg so the
 # back rest catches firmly. Approved 60 mm curve centred (0, 51.96) is superseded.
-L,H,D=101.0,86.0,60.0
-RC=(18.6,40.0); R=41.4            # rocker arc centre (y, z) and radius; tangent to the back at z=40
-b=RC[0]+math.sqrt(R*R-RC[1]**2)   # flat base depth, about 29.3
+# 2026-12-25 (owner): slimmed to about 54 mm with a 6 mm steel floor plate lowering the
+# centre of weight (about 19.4 mm back, 31.1 mm up). Rocker re-centred on the 45 deg line
+# through it, still with the 20 mm flat at 45 deg. Top back: straight slope (PROVISIONAL,
+# replaces the 1 in round until the owner sees renders; TOP='blend' rounds its two ends).
+L,H=101.0,86.0
+RC=(17.43,33.06); R=36.13          # rocker arc centre (y, z) and radius; tangent to the back
+D=RC[0]+R                          # depth, about 53.6
+b=32.0                             # flat base depth (behind the cells' corner)
 FLAT=20.0                          # flat on the rocker, centred on the 45 deg point
-cy=RC[1]                           # where the rocker meets the flat back
+cy=RC[1]                           # where the rocker meets the flat back (about 33 mm up)
+SLOPE=((D,52.0),(32.0,H))          # top back slope, from the back face up to the top
+TOP='slope'                        # 'slope', 'blend' (rounded ends) or 'round' (1 in fillet)
+SLOPE_B=((D,52.0),(36.0,H))       # blend version: slope ends a little further back...
+RB_BACK,RB_TOP=20.0,14.0           # ...so its rounded ends stay clear of the pads and USB-C
 ST=21.0; RF=25.4; EF=1.5
+FB,FD=30.0,60.0                    # fold planes kept as approved: through the top front corner,
+                                   # the base 30 mm back, and 21 mm in at 60 mm back (the slimmer
+                                   # case just ends sooner), so the ends look the same
 def _arc(a):                       # point on the rocker at angle a (deg) from straight down
     return (RC[0]+R*math.sin(math.radians(a)), RC[1]-R*math.cos(math.radians(a)))
 _a0=math.degrees(math.asin((b-RC[0])/R)); _h=math.degrees(FLAT/2/R)
+def _fillet(p0,v,p1,r):
+    """tangent arc of radius r at corner v between segments p0-v and v-p1: (start, mid, end)"""
+    import math as m
+    a=(p0[0]-v[0],p0[1]-v[1]); c=(p1[0]-v[0],p1[1]-v[1])
+    la=m.hypot(*a); lc=m.hypot(*c); a=(a[0]/la,a[1]/la); c=(c[0]/lc,c[1]/lc)
+    ang=m.acos(max(-1,min(1,a[0]*c[0]+a[1]*c[1]))); t=r/m.tan(ang/2)
+    s0=(v[0]+a[0]*t,v[1]+a[1]*t); s1=(v[0]+c[0]*t,v[1]+c[1]*t)
+    bis=(a[0]+c[0],a[1]+c[1]); lb=m.hypot(*bis); bis=(bis[0]/lb,bis[1]/lb)
+    dc=r/m.sin(ang/2); ctr=(v[0]+bis[0]*dc,v[1]+bis[1]*dc)
+    mid=(ctr[0]-bis[0]*r,ctr[1]-bis[1]*r)
+    return s0,mid,s1
 def outer(soft=True):
     with BuildPart() as p:
         with BuildSketch(Plane.YZ) as s:
             with BuildLine():
-                l1=Line((0,0),(b,0))
-                a1=ThreePointArc((b,0),_arc((_a0+45-_h)/2),_arc(45-_h))
-                lf=Line(_arc(45-_h),_arc(45+_h))
-                a1b=ThreePointArc(_arc(45+_h),_arc((45+_h+90)/2),(D,cy))
-                l2=Line((D,cy),(D,H-RF))
-                a2=RadiusArc((D,H-RF),(D-RF,H),-RF)
-                l3=Line((D-RF,H),(0,H))
-                l4=Line((0,H),(0,0))
+                Line((0,0),(b,0))
+                ThreePointArc((b,0),_arc((_a0+45-_h)/2),_arc(45-_h))
+                Line(_arc(45-_h),_arc(45+_h))
+                ThreePointArc(_arc(45+_h),_arc((45+_h+90)/2),(D,cy))
+                (q0,q1)=SLOPE
+                if TOP=='round':
+                    Line((D,cy),(D,H-RF)); RadiusArc((D,H-RF),(D-RF,H),-RF); Line((D-RF,H),(0,H))
+                elif TOP=='blend':
+                    (q0,q1)=SLOPE_B
+                    a0,am,a1=_fillet((D,cy),q0,q1,RB_BACK); c0,cm,c1=_fillet(q0,q1,(0,H),RB_TOP)
+                    Line((D,cy),a0); ThreePointArc(a0,am,a1); Line(a1,c0); ThreePointArc(c0,cm,c1); Line(c1,(0,H))
+                else:
+                    Line((D,cy),q0); Line(q0,q1); Line(q1,(0,H))
+                Line((0,H),(0,0))
             make_face()
         extrude(amount=L/2,both=True)
     body=p.part
     for sg in (1,-1):
-        p1=Vector(sg*L/2,0,H); p2=Vector(sg*L/2,b,0); p3=Vector(sg*(L/2-ST),D,H)
+        p1=Vector(sg*L/2,0,H); p2=Vector(sg*L/2,FB,0); p3=Vector(sg*(L/2-ST),FD,H)
         n=(p2-p1).cross(p3-p1).normalized()
         if n.X*sg<0: n=-n
         pl=Plane(origin=p1,z_dir=n)
@@ -51,15 +80,15 @@ if __name__=='__main__':
     export_step(o,'vak_outer.step'); export_stl(o,'vak_outer.stl')
 
 def plane_pt(y,z,sg=1):
-    cut=ST*(y/D+z*b/(D*H)-b/D)
+    cut=ST*(y/FD+z*FB/(FD*H)-FB/FD)
     return Vector(sg*(L/2-cut),y,z)
 def end_normal(sg=1):
-    n=Vector(1,ST/D,ST*b/(D*H)).normalized()
+    n=Vector(1,ST/FD,ST*FB/(FD*H)).normalized()
     return Vector(sg*n.X,n.Y,n.Z)
 # USB-C on the back, centred, between the rocker and the 1 in round
 # (working plan, 2026-12-25). The plug's overmold seats in a 2 mm pocket so the case,
 # not the socket, takes a side load. Pocket size and depth get tuned on the first print.
-PORT_Z=56.3               # unchanged by the new rocker (back flat now z 40-60.6)
+PORT_Z=39.5               # low on the flat back (z 33-52), clear of the slope or its blend
 POCKET_W,POCKET_H,POCKET_D=12.6,7.0,2.0
 def port_cut():
     back=Plane(origin=(0,D,PORT_Z),x_dir=(1,0,0),z_dir=(0,-1,0))

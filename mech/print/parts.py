@@ -10,6 +10,7 @@ from vak import outer, port_cut, grille_cut, H, D
 import package
 
 WALL = 2.0
+FLOOR = 1.65               # printed floor under the steel
 SKIN = 0.8                 # case skin over the hidden lights (R-36, R-36b)
 SEAM = 32.0                # front/back seam sits on the creases the shape already has
 PETG = 1.27e-3             # g per mm3
@@ -32,14 +33,15 @@ def build():
     f -= box(-38, 38, 3, 8, 16, 70)                 # open middle: weight, ribbon
     frame = f & room1
 
-    shell = body - room
+    shell = body - room - box(-44.1, 44.1, 1.95, 30.6, FLOOR, 3)   # seat for the steel floor plate
     half = box(-60, 60, -5, SEAM, -5, 95)
     front = shell & half
     front -= box(-45.3, 45.3, -1, 5, 8.9, 77.1)     # flush cover and light guide opening
     front -= box(-47.6, 47.6, 3.4, 7.2, 5, 85)  & room1  # 1 mm walls at the frame
     front -= box(-16.5, 16.5, 14.5, 23.5, 80, H-SKIN)
     for x in (-12, 12):                             # bosses for M2.5 threaded inserts
-        front += box(x-3.4, x+3.4, 29.3, SEAM, 1, 14.6) - rod(x, 11.2, 1.9, 29, 33)
+        b = box(x-3.4, x+3.4, 27.2, SEAM, 8.2, 14.6) + box(x-3.4, x+3.4, 30.7, SEAM, 1, 8.2)   # clears the steel
+        front += b - rod(x, 11.2, 1.9, 27, 33)
 
     back = shell - half
     back -= port_cut()
@@ -62,9 +64,9 @@ def build():
             c -= box(22.5, 32, 16, 31, z-0.4, z+0.4)
         return c if sx > 0 else mirror(c, about=Plane.YZ)
 
-    tray = box(-16.6, 16.6, 9, 29.2, 33.4, 35)
-    for s in (-1, 1): tray += box(min(s*15.2, s*16.6), max(s*15.2, s*16.6), 9, 29.2, 33.4, 78.6)
-    for y in (15.2, 22.2): tray += box(-16, 16, y, y+0.8, 35, 40) + box(-16, 16, y, y+0.8, 70, 74)
+    tray = box(-16.6, 16.6, 9, 29.2, 33.2, 34.8) - box(-13, 13, 8, 30, 33, 35)   # ledges on the steel; clock board between
+    for s in (-1, 1): tray += box(min(s*15.2, s*16.6), max(s*15.2, s*16.6), 9, 29.2, 33.2, 78.6)
+    for y in (15.2, 22.2): tray += box(-16, 16, y, y+0.8, 38.7, 43) + box(-16, 16, y, y+0.8, 70, 74)
 
     # Speaker box: sealed, its inside is the speaker's rear volume; the speaker mounts in the open ring
     sb = box(-21, 21, 31, 44, 21, 61) - box(-19.8, 19.8, 32.2, 42.8, 22.2, 59.8) - rod(0, 41, 18.5, 42, 46)
@@ -96,20 +98,14 @@ def main():
     for a, b in itertools.combinations(names, 2):
         v = vol(parts[a] & parts[b])
         if v > 1: ok = False; print(f'OVERLAP {a} / {b}: {v:.0f} mm3')
-    # Bought parts, from the packaging check. The floor weight is stepped to pass under the
-    # screen: 6 mm behind it, 3 mm under it. Same shape whichever metal is chosen.
-    bought = {n: q for n, q in package.PARTS.items() if q and 'screen' not in n and 'floor' not in n and 'speaker rear' not in n}
-    bought = {n: q for n, q in bought.items() if not n.startswith(('speaker', 'SHT45'))}   # placed here
+    # Bought parts, from the packaging check. The panels, speaker and sensor sit inside a printed part here.
+    bought = {n: q for n, q in package.PARTS.items() if q and not n.startswith(('screen', 'speaker', 'SHT45'))}
     bought['temperature sensor'] = (-31.5, -21.5, 45, 51.5, 34.5, 40.5)
-    for n in [n for n in bought if n.startswith('back glow')]:      # 1 mm higher, clear of the pocket wall
-        q = bought[n]; bought[n] = q[:4] + (q[4]+1, q[5]+1)
-    bought['floor weight, behind the screen'] = (-44, 44, 7.4, 29, 2, 8)
-    bought['floor weight, under the screen'] = (-44, 44, 2, 7.4, 2, 5)
     for n, q in bought.items():
         q = q[:6]
         c = box(*q)
         for a in names:
-            if ('cell' in n and 'cradle' in a) or (n.startswith('speaker') and a == 'speaker_box'): continue
+            if n.startswith('cell') and 'cradle' in a: continue
             v = vol(parts[a] & c)
             if v > 1: ok = False; print(f'OVERLAP {a} / {n}: {v:.0f} mm3')
     print('fit OK' if ok else 'overlaps above')

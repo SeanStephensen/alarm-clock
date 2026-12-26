@@ -9,15 +9,20 @@ DigiKey.ca,STEMMA QT / Qwiic cable 100 mm,Adafruit 4210,1528-4210-ND,3,1.43,4.29
 DigiKey.ca,Jumper wires male-male 6 in (pack),Adafruit 1957,see link,1,2.94,2.94,yes: 11372 in stock,https://www.digikey.ca/en/products/result?keywords=jumper%20wire%20male%20male%20adafruit,breadboard
 DigiKey.ca,Jumper wires male-female 6 in (pack),Adafruit 1954,see link,1,2.94,2.94,yes: 11308 in stock,https://www.digikey.ca/en/products/result?keywords=jumper%20wire%20male%20male%20adafruit,breadboard
 DigiKey.ca,Logic-level MOSFET TO-220 (front light warm and cool),Infineon IRLB3813PBF,see link,2,4.51,9.02,yes: 12968 in stock,https://www.digikey.ca/en/products/result?keywords=IRLB8721,front light PWM (R-22)
+DigiKey.ca,Logic-level MOSFET TO-220 (lights rail on/off; replaces the load switch board),Infineon IRLB3813PBF,see link,1,4.51,4.51,yes: 12968 in stock,https://www.digikey.ca/en/products/result?keywords=IRLB3813PBF,no idle draw from the LEDs
 DigiKey.ca,Full-size breadboard,Adafruit 239,see link,1,9.00,9.00,NO: price and stock not read,https://www.digikey.ca/en/products/result?keywords=Adafruit%20239,bring-up
 DigiKey.ca,Copper foil tape conductive adhesive 6 mm x 15 m,Adafruit 1128,see link,1,9.00,9.00,NO: price and stock not read,https://www.digikey.ca/en/products/result?keywords=Adafruit%201128,touch pads (risk 3)
 Good Display (buy-lcd.com),4.2 in e-paper 400x300 SSD1683 bare panel (no front light),GDEY042T81,,2,25.00,50.00,NO: price and stock not read,https://www.buy-lcd.com/products/42-inch-e-paper-display-morochrome-spi-e-ink-for-digital-price-tags-gdey042t91-578,screen plus a spare
-Good Display (buy-lcd.com),24-pin e-paper adapter board,DESPI-C02,,1,8.00,8.00,NO: price not read,https://openelab.io/products/24-pin-serial-e-paper-screen-hat-adapter-board,screen driver (add in the same Good Display order)
+Good Display (buy-lcd.com),24-pin e-paper adapter board,DESPI-C02,,2,8.00,16.00,NO: price not read,https://openelab.io/products/24-pin-serial-e-paper-screen-hat-adapter-board,screen driver; second one is clock 2s so it ships once
 Good Display (buy-lcd.com),Shipping from China,,,1,25.00,25.00,estimate,,
 AliExpress,BQ25895 charger board (2 A+ with 5 V boost),BQ25895 module,,2,9.00,18.00,NO: pick a listing,https://www.aliexpress.com/w/wholesale-bq25895-module.html,risk 1: buy two
 AliExpress,40 mm round speaker 4 ohm 3 W no deeper than 10 mm (two different listings),40 mm thin speaker,,2,4.00,8.00,NO: pick listings,https://www.aliexpress.com/w/wholesale-40mm-speaker-4-ohm-3w-thin.html,risk 2: loudness; the case box is 13 mm deep
 AliExpress,SK6812 mini-E RGB strip (cut to 7),SK6812 mini-E,,1,3.00,3.00,NO: pick a listing,https://www.aliexpress.com/w/wholesale-sk6812-mini-e-strip.html,top lights
 AliExpress,SK6812 RGBW 5050 LEDs on small boards,SK6812 RGBW,,1,3.00,3.00,NO: pick a listing,https://www.aliexpress.com/w/wholesale-sk6812-rgbw-5050-board.html,back glow
+AliExpress,SHT40 temperature and humidity board,generic SHT40,,1,3.00,3.00,NO: pick a listing,https://www.aliexpress.com/w/wholesale-sht40-module.html,clock 1 (Adafruit 4885 out of stock until March)
 Rotor Village,18650 cell about 3000 mAh,Samsung 30Q,,4,8.00,32.00,NO: price and stock not read,https://www.rotorvillage.ca/search?q=samsung+30q,cells for two clocks
 RobotShop.ca,Mini pushbutton power switch,Pololu 2808,,2,8.00,16.00,NO: price and stock not read,https://ca.robotshop.com/search?q=pololu+2808,hidden power off (R-58) for two clocks
 Local hardware store,Mild steel flat bar 1/4 x 1 in x 12 or 36 in,,,1,15.00,15.00,estimate,,block (3 stacked pieces 30 mm long) and floor plate (88 mm long); enough for two clocks
+Rotor Village,Shipping,,,1,12.00,12.00,estimate,,
+RobotShop.ca,Shipping,,,1,10.00,10.00,estimate,,
+Amazon.ca or local,Wires; JST connectors; M2.5 screws and heat-set inserts; grip strips,,,1,10.00,10.00,estimate,,clock 1 small parts

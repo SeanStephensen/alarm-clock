@@ -5,15 +5,15 @@ import math
 # back rest catches firmly. Approved 60 mm curve centred (0, 51.96) is superseded.
 # 2026-12-25 (owner): slimmed to about 54 mm with a 6 mm steel floor plate lowering the
 # centre of weight (about 19.4 mm back, 31.1 mm up). Rocker re-centred on the 45 deg line
-# through it, still with the 20 mm flat at 45 deg. Top back: straight slope (owner, 2026-12-25;
-# replaces the 1 in round; a rounded-ends version was drawn and dropped). Soft 1.5 mm edges as elsewhere.
+# through it, still with the 20 mm flat at 45 deg. Top back: straight slope at exactly 45 deg (owner, 2026-12-26;
+# stands vertical when rocked to 45 deg; replaces the steeper 52 mm slope of 2026-12-25). Soft 1.5 mm edges as elsewhere.
 L,H=101.0,86.0
 RC=(17.43,33.06); R=36.13          # rocker arc centre (y, z) and radius; tangent to the back
 D=RC[0]+R                          # depth, about 53.6
 b=32.0                             # flat base depth (behind the cells' corner)
 FLAT=20.0                          # flat on the rocker, centred on the 45 deg point
 cy=RC[1]                           # where the rocker meets the flat back (about 33 mm up)
-SLOPE=((D,52.0),(32.0,H))          # top back slope, from the back face up to the top
+SLOPE=((D,H-(D-32.0)),(32.0,H))     # 45 deg top back slope (owner, 2026-12-26): 32 mm back on the top to 64.4 mm up the back          # top back slope, from the back face up to the top
 TOP='slope'                        # 'slope' (chosen) or 'round' (the earlier 1 in fillet, for reference)
 ST=21.0; RF=25.4; EF=1.5
 FB,FD=30.0,60.0                    # fold planes kept as approved: through the top front corner,

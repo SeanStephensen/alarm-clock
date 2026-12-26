@@ -22,15 +22,15 @@ The target is CAD 130–200 per clock. The e-paper clock meets it with the savin
 Tools, the breadboard spares bought for risk reduction (second charger board, spare speaker), and shipping where an order falls under a free-shipping threshold.
 
 ## First order: breadboard (PDR, 2026-12-26)
-`A1-breadboard-order.csv`: the parts to prove the risky blocks on a breadboard before the case is printed. About **CAD 189** before shipping (DigiKey.ca 107, Good Display 34, AliExpress 24, Rotor Village 16, RobotShop.ca 8). Adafruit boards are used here for speed; the generic savings apply to later clocks. Shipping: Good Display ships from China (allow about CAD 15–25); check DigiKey.ca's free-shipping threshold. Not in this order: the separate RTC (dropped), steel, light-guide acrylic and the printed case, which come once the breadboard works (about CAD 50 more). Assumes the studio soldering iron and multimeter.
+`A1-breadboard-order.csv`: the parts to prove the risky blocks on a breadboard before the case is printed. About **CAD 232** before shipping (DigiKey.ca 184, AliExpress 24, Rotor Village 16, RobotShop.ca 8), with two e-paper panels (one spare). Screens come from DigiKey.ca (Adafruit 6381, a Good Display 4.2 in SSD1683 panel, same size and controller as the GDEY042T81), so nothing ships from China except the AliExpress parts. Fallbacks if the panel is out of stock: Good Display GDEY042T81 from buyepaper.com, or the Waveshare raw panel from RobotShop.ca (on demand). Adafruit boards are kept for this first build: consistent quality, so a fault points at the design. Not in this order: the separate RTC (dropped), steel, light-guide acrylic and the printed case, which come once the breadboard works (about CAD 50 more). Assumes the studio soldering iron and multimeter.
 
 ## First clock, real total (2026-12-26)
 | | CAD |
 |---|---|
-| Parts that stay in the clock (breadboard order 159 + steel, light guide, case, screws 56) | 216 |
-| Shipping | about 30–45 |
-| **First clock** | **about 250** |
-| Spares and reusable test gear (second charger and speaker, spare USB-C board, breadboard and wires) | 30 |
-| **Cash out** | **about 280** |
+| Parts that stay in the clock (breadboard order 168 + steel, light guide, case, screws 56) | 224 |
+| Shipping (DigiKey free over its threshold; Rotor Village, RobotShop) | about 15–25 |
+| **First clock** | **about 245** |
+| Spares and reusable test gear (spare screen, second charger and speaker, spare USB-C board, breadboard and wires) | 64 |
+| **Cash out** | **about 310** |
 
-Above the CAD 196 target because the first build uses Adafruit boards for speed (+20) and shipping was not in the target figure. Later clocks with generic boards and combined orders come back near 196.
+Above the CAD 196 target because the first build uses Adafruit boards (+20 to +30) and shipping was not in the target figure. Later clocks with generic boards and combined orders come back near 196.

@@ -22,9 +22,9 @@ The target is CAD 130–200 per clock. The e-paper clock meets it with the savin
 Tools, the breadboard spares bought for risk reduction (second charger board, spare speaker), and shipping where an order falls under a free-shipping threshold.
 
 ## First order: breadboard (checked 2026-12-26)
-`A1-breadboard-order.csv`: exact parts with product pages, and a `checked` column. Everything that would otherwise pay shipping twice is in this order (owner, 2026-12-26). About **CAD 336** with shipping: DigiKey.ca 131 (free shipping at CAD 100 or more, CAD 15 below), Good Display 75 (two GDEY042T81 panels with adapters, shipping), Rotor Village 44, AliExpress 35, RobotShop.ca 26, Metal Supermarkets Kelowna 15, small parts 10.
+`A1-breadboard-order.csv`: exact parts with product pages, and a `checked` column. Everything that would otherwise pay shipping twice is in this order (owner, 2026-12-26). About **CAD 347** with shipping: DigiKey.ca 150 (free shipping at CAD 100 or more, CAD 15 below), Good Display 75 (two GDEY042T81 panels with adapters, shipping), Rotor Village 44, AliExpress 27, RobotShop.ca 26, Metal Supermarkets Kelowna 15, small parts 10.
 
-Notes: the Good Display page address says "t91" but the product is GDEY042T81; choose "EPD with adapter board". The IRLB3813PBF is rated at a 4.5 V gate; with a 2.35 V worst-case threshold it fully carries the sub-amp LED currents at the ESP32's 3.3 V (use 100 ohm gate and 10 k pull-down resistors). Copper tape is the 5 m roll (3483): the 15 m roll is not stocked. The Keystone 1043 has PC pins: solder short wires to them.
+Notes: the Good Display page address says "t91" but the product is GDEY042T81; choose "EPD with adapter board". The IRLB3813PBF is rated at a 4.5 V gate; with a 2.35 V worst-case threshold it fully carries the sub-amp LED currents at the ESP32's 3.3 V (use 100 ohm gate and 10 k pull-down resistors). Copper tape is the 5 m roll (3483): the 15 m roll is not stocked. The Keystone 1043 has PC pins: solder short wires to them. Speaker: Same Sky CMS-4049-28S (8 ohm, 4.9 mm deep, 106 dB at 2 W/10 cm, about 86 dB at 1 m), with the 4 ohm CMS-40504N-L152A as a comparison; both meet 80 dB at 1 m on paper, to be measured (R-25). Keep the MAX98357A at or below 2 W in firmware. AliExpress lines give the specs to match.
 
 DigiKey bulk add (quantity, DigiKey part number):
 ```
@@ -40,6 +40,8 @@ DigiKey bulk add (quantity, DigiKey part number):
 3,IRLB3813PBF-ND
 1,1528-239-ND
 1,1528-3483-ND
+1,2223-CMS-4049-28S-ND
+1,2223-CMS-40504N-L152A-ND
 ```
 
 Steel: Metal Supermarkets Kelowna, hot-rolled mild steel flat bar 1/4 x 1 in, cut to 2 pieces 88 mm and 6 pieces 30 mm (floor plate and three-piece block for each clock).
@@ -47,10 +49,10 @@ Steel: Metal Supermarkets Kelowna, hot-rolled mild steel flat bar 1/4 x 1 in, cu
 ## Both clocks (2026-12-26)
 | Order | CAD |
 |---|---|
-| Today (everything that would ship twice) | about 336 |
+| Today (everything that would ship twice) | about 347 |
 | Clock 1 case and light guide (after the fit check) | about 43 |
-| Clock 2: DigiKey boards about 108 (ships free), case and light guide 43, small parts 10 | about 161 |
-| **Both clocks** | **about 540** (clock 1 about 260, clock 2 about 265, breadboard gear 15) |
+| Clock 2: DigiKey boards and speaker about 115 (ships free), case and light guide 43, small parts 10 | about 168 |
+| **Both clocks** | **about 558** (clock 1 about 260, clock 2 about 268, breadboard gear and backup speaker 26) |
 
 Clock 2's main board and other DigiKey boards wait until clock 1 works: they are the parts most likely to change, and that order is over CAD 100 so it ships free. Its case and light guide wait for clock 1's fit check.
 

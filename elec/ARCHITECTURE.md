@@ -30,7 +30,7 @@ flowchart LR
 ## Parts (first pick, second source)
 | Block | First pick | Second source | About USD | Notes |
 |---|---|---|---|---|
-| MCU board | Unexpected Maker FeatherS3 (16 MB flash, 8 MB PSRAM, designed for low deep-sleep current) | Espressif ESP32-S3-DevKitC-1-N16R8 (same memory, but its regulator and power LED idle at mA: fine for the breadboard, not for battery life) | 15–25 | Both meet R-52. Pre-certified module either way. Touch pins GPIO 1–14 on both. See docs/power-budget.md. |
+| MCU board | Unexpected Maker FeatherS3[D] (Adafruit 6399; the original 5399 is obsolete) (16 MB flash, 8 MB PSRAM, designed for low deep-sleep current) | Espressif ESP32-S3-DevKitC-1-N16R8 (same memory, but its regulator and power LED idle at mA: fine for the breadboard, not for battery life) | 15–25 | Both meet R-52. Pre-certified module either way. Touch pins GPIO 1–14 on both. See docs/power-budget.md. |
 | Charger | TI BQ25895 board: 2 A+ switching charge, power path, 5 V boost built in, I2C | Adafruit BQ24074 board (power path, but linear, 1.5 A max) | 5–15 | **Risk 1**, see below. |
 | Fuel gauge | MAX17048 board (Adafruit 5580) | LC709203F board | 6 | Battery level for R-57. |
 | Cells | 2 x 18650, about 3,000 mAh each, from one batch, in a holder | Any brand-name 18650 | 10–15 | Swappable by hand (R-71). |
@@ -39,7 +39,7 @@ flowchart LR
 | Load switch | TPS22918 or a small P-MOSFET board | Any logic-level P-MOSFET | 1–2 | Lights draw about 7 mA dark without it. |
 | Front-light driver | Two PWM channels at 20 kHz+ through logic-level MOSFETs, warm and cool LED strings | Constant-current driver board per channel | 3–8 | Flicker-free dimming to near zero (R-22). Depends on the screen trade study. |
 | Amplifier | MAX98357A I2S board (Adafruit 3006) | NS4168 / MAX98360 boards | 6 | 3 W class D. |
-| Speaker | 40 mm full-range, 3–4 W, sealed back box | Any 36–45 mm 4 ohm driver | 5–10 | 80 dB at 1 m to be measured (R-25). |
+| Speaker | 40 mm full-range, 3–4 W, no deeper than about 10 mm (the box is 13 mm deep), sealed back box | Any 36–45 mm 4 ohm driver | 5–10 | 80 dB at 1 m to be measured (R-25). |
 | Accelerometer | LIS3DH board (Adafruit 2809) | LIS2DH12 / BMA400 | 5 | Wake on motion; tells rock from knock. |
 | RTC | PCF8523 or DS3231 board with coin cell | ESP32 internal RTC plus NTP | 5–14 | Keeps time through a dead battery. |
 | Temp/humidity | SHT40 board | SHT31 | 6 | Vent on the back, away from heat. |

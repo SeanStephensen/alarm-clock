@@ -26,9 +26,9 @@ def build():
     room1 = offset(hard, amount=-1.0)
 
     # Screen frame: locates the 4.2 in e-paper (91 x 77) or the 4.4 in memory LCD (94.8 x 75.2)
-    f = box(-47.4, 47.4, 3.6, 7.0, 4, 82)
-    f -= box(-47.4, 47.4, 3.6, 5.3, 4.5, 81.7)      # panel sits in from the front
-    f += box(-47.4, -45.9, 3.6, 5.3, 4, 12) + box(45.9, 47.4, 3.6, 5.3, 4, 12)
+    f = box(-47.4, 47.4, 3.6, 7.0, 5.2, 84.9)
+    f -= box(-47.4, 47.4, 3.6, 5.3, 5.6, 85)         # panels: e-paper z 7.4-85, memory LCD z 5.6-81.4
+    f += box(-47.4, -45.9, 3.6, 5.3, 5.2, 12) + box(45.9, 47.4, 3.6, 5.3, 5.2, 12)
     f -= box(-38, 38, 3, 8, 16, 70)                 # open middle: weight, ribbon
     frame = f & room1
 
@@ -36,7 +36,7 @@ def build():
     half = box(-60, 60, -5, SEAM, -5, 95)
     front = shell & half
     front -= box(-45.3, 45.3, -1, 5, 8.9, 77.1)     # flush cover and light guide opening
-    front -= box(-47.6, 47.6, 3.4, 7.2, 3.8, 82.2)  # thinner side wall at the frame
+    front -= box(-47.6, 47.6, 3.4, 7.2, 5, 85)  & room1  # 1 mm walls at the frame
     front -= box(-16.5, 16.5, 14.5, 23.5, 80, H-SKIN)
     for x in (-12, 12):                             # bosses for M2.5 threaded inserts
         front += box(x-3.4, x+3.4, 29.3, SEAM, 1, 14.6) - rod(x, 11.2, 1.9, 29, 33)
@@ -97,11 +97,13 @@ def main():
     for a, b in itertools.combinations(names, 2):
         v = vol(parts[a] & parts[b])
         if v > 1: ok = False; print(f'OVERLAP {a} / {b}: {v:.0f} mm3')
-    # Bought parts, from the packaging check. The steel plate starts behind the screen frame here.
-    for n, q in package.PARTS.items():
-        if q is None or 'screen' in n: continue
-        q = list(q[:6])
-        if 'floor plate' in n: q[2] = 7.4
+    # Bought parts, from the packaging check. The floor weight is stepped to pass under the
+    # screen: 6 mm behind it, 3 mm under it. Same shape whichever metal is chosen.
+    bought = {n: q for n, q in package.PARTS.items() if q and 'screen' not in n and 'floor' not in n}
+    bought['floor weight, behind the screen'] = (-44, 44, 7.4, 29, 2, 8)
+    bought['floor weight, under the screen'] = (-44, 44, 2, 7.4, 2, 5)
+    for n, q in bought.items():
+        q = q[:6]
         c = box(*q)
         for a in names:
             if ('cell' in n and 'cradle' in a) or ('speaker' in n and a == 'speaker_box'): continue

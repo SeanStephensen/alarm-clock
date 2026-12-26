@@ -1,0 +1,20 @@
+shop,part,sku,qty,unit_cad,total_cad,why
+DigiKey.ca,FeatherS3 ESP32-S3 board (Unexpected Maker),Adafruit 5399,1,33.00,33.00,main board
+DigiKey.ca,MAX17048 battery gauge board,Adafruit 5580,1,8.20,8.20,battery level
+DigiKey.ca,LIS3DH accelerometer board,Adafruit 2809,1,6.80,6.80,rests push pull rock
+DigiKey.ca,SHT40 temperature and humidity board,Adafruit 4885,1,8.20,8.20,room sensor
+DigiKey.ca,MAX98357A I2S amplifier board,Adafruit 3006,1,8.20,8.20,sound
+DigiKey.ca,40 mm 3 W 4 ohm speaker (two different models),generic 40 mm,2,5.00,10.00,risk 2: loudness
+DigiKey.ca,2 x 18650 cell holder,Keystone 1048P or similar,1,3.00,3.00,cells
+DigiKey.ca,USB-C power breakout,Adafruit 4090,2,4.00,8.00,risk 6: fit; one spare
+DigiKey.ca,AO3400 MOSFETs and resistors for the front light,AO3400A,4,0.75,3.00,front light PWM
+DigiKey.ca,Copper foil tape,3M 1181 or similar,1,2.00,2.00,risk 3: touch pads
+DigiKey.ca,Breadboard and jumper wires,Adafruit 239 + 758,1,12.00,12.00,bring-up
+DigiKey.ca,JST-PH connectors and hook-up wire,mixed,1,5.00,5.00,wiring
+AliExpress,BQ25895 charger board (2 A+ with boost),generic,2,9.00,18.00,risk 1: buy two
+AliExpress,SK6812 mini RGB strip (cut to 7),generic,1,3.00,3.00,top lights
+AliExpress,SK6812 RGBW 5050 LEDs on boards (pack),generic,1,3.00,3.00,back glow
+buyepaper.com (Good Display),4.2 in e-paper panel 400x300,GDEY042T81,1,26.00,26.00,screen
+buyepaper.com (Good Display),E-paper SPI adapter board,DESPI-C02,1,8.00,8.00,screen driver
+Rotor Village,18650 cell about 3000 mAh,Samsung 30Q,2,8.00,16.00,cells
+RobotShop.ca,Pololu mini pushbutton power switch,Pololu 2808,1,8.00,8.00,hidden power off (R-58)

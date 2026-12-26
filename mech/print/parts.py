@@ -6,7 +6,7 @@ import os, sys, itertools, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, '../concept'), os.path.join(HERE, '../pdr')]
 from build123d import *
-from vak import outer, port_cut, H, D
+from vak import outer, port_cut, grille_cut, H, D
 import package
 
 WALL = 2.0
@@ -43,14 +43,12 @@ def build():
 
     back = shell - half
     back -= port_cut()
-    for i in range(-5, 6):                          # speaker grille
-        for k in range(6):
-            back -= rod(i*3.2, 46.5+k*3.0, 0.8, 45, 60)
+    for c in grille_cut(): back -= c                # speaker holes and temperature vent, from the approved shape
     for x in (-28, 28):                             # thin skin over the back glow lights
-        back -= box(x-6, x+6, 48, D-SKIN, 40, 52)
-    pocket = box(-33, -21, 45, 60, 33, 41) - box(-32, -22, 44, D-WALL, 34, 40)   # temperature sensor
-    back += pocket & hard
-    for x in (-29.5, -27, -24.5): back -= rod(x, 37, 0.8, 50, 60)                # its vent
+        back -= box(x-6, x+6, 48, D-SKIN, 42, 53)
+    # Temperature sensor pocket: covers the four vent holes, with a wall between it and the light above
+    pocket = box(-34, -19, 45, 60, 33, 42) - box(-33, -20, 44, D-WALL, 34, 41)
+    back += (pocket & hard) - box(-33, -20, 44, D+1, 34, 41)
     for x in (-12, 12):                             # screws, sunk below the resting flat
         back += (box(x-3.6, x+3.6, SEAM, 39, 5, 14.6) & body)
         back -= rod(x, 11.2, 1.4, 31, 60) + rod(x, 11.2, 2.6, 35, 60)
@@ -102,7 +100,9 @@ def main():
     # screen: 6 mm behind it, 3 mm under it. Same shape whichever metal is chosen.
     bought = {n: q for n, q in package.PARTS.items() if q and 'screen' not in n and 'floor' not in n and 'speaker rear' not in n}
     bought = {n: q for n, q in bought.items() if not n.startswith(('speaker', 'SHT45'))}   # placed here
-    bought['temperature sensor'] = (-32, -22, 45, 51.5, 34, 40)
+    bought['temperature sensor'] = (-31.5, -21.5, 45, 51.5, 34.5, 40.5)
+    for n in [n for n in bought if n.startswith('back glow')]:      # 1 mm higher, clear of the pocket wall
+        q = bought[n]; bought[n] = q[:4] + (q[4]+1, q[5]+1)
     bought['floor weight, behind the screen'] = (-44, 44, 7.4, 29, 2, 8)
     bought['floor weight, under the screen'] = (-44, 44, 2, 7.4, 2, 5)
     for n, q in bought.items():

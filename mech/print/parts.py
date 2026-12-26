@@ -1,0 +1,113 @@
+"""Proposed split of the approved Vak case into printed parts (scoping, not a print release).
+Builds each part inside the approved outer shape, checks that no two parts and no
+packaged component overlap, and prints each part's bounding box and weight.
+Run from this folder: python3 parts.py (needs build123d). STL files go to out/ (not tracked)."""
+import os, sys, itertools, json
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [os.path.join(HERE, '../concept'), os.path.join(HERE, '../pdr')]
+from build123d import *
+from vak import outer, port_cut, H, D
+import package
+
+WALL = 2.0
+SKIN = 0.8                 # case skin over the hidden lights (R-36, R-36b)
+SEAM = 32.0                # front/back seam sits on the creases the shape already has
+PETG = 1.27e-3             # g per mm3
+
+def box(x0, x1, y0, y1, z0, z1):
+    return Pos((x0+x1)/2, (y0+y1)/2, (z0+z1)/2) * Box(x1-x0, y1-y0, z1-z0)
+def rod(x, z, r, y0, y1):  # cylinder along y
+    return Pos(x, (y0+y1)/2, z) * Rot(90, 0, 0) * Cylinder(r, y1-y0)
+
+def build():
+    body = outer()
+    hard = outer(soft=False)
+    room = offset(hard, amount=-WALL)
+    room1 = offset(hard, amount=-1.0)
+
+    # Screen frame: locates the 4.2 in e-paper (91 x 77) or the 4.4 in memory LCD (94.8 x 75.2)
+    f = box(-47.4, 47.4, 3.6, 7.0, 4, 82)
+    f -= box(-47.4, 47.4, 3.6, 5.3, 4.5, 81.7)      # panel sits in from the front
+    f += box(-47.4, -45.9, 3.6, 5.3, 4, 12) + box(45.9, 47.4, 3.6, 5.3, 4, 12)
+    f -= box(-38, 38, 3, 8, 16, 70)                 # open middle: weight, ribbon
+    frame = f & room1
+
+    shell = body - room
+    half = box(-60, 60, -5, SEAM, -5, 95)
+    front = shell & half
+    front -= box(-45.3, 45.3, -1, 5, 8.9, 77.1)     # flush cover and light guide opening
+    front -= box(-47.6, 47.6, 3.4, 7.2, 3.8, 82.2)  # thinner side wall at the frame
+    front -= box(-16.5, 16.5, 14.5, 23.5, 80, H-SKIN)
+    for x in (-12, 12):                             # bosses for M2.5 threaded inserts
+        front += box(x-3.4, x+3.4, 29.3, SEAM, 1, 14.6) - rod(x, 11.2, 1.9, 29, 33)
+
+    back = shell - half
+    back -= port_cut()
+    for i in range(-5, 6):                          # speaker grille
+        for k in range(6):
+            back -= rod(i*3.2, 46.5+k*3.0, 0.8, 45, 60)
+    for x in (-28, 28):                             # thin skin over the back glow lights
+        back -= box(x-6, x+6, 48, D-SKIN, 40, 52)
+    for x in (-12, 12):                             # screws, sunk below the resting flat
+        back += (box(x-3.6, x+3.6, SEAM, 39, 5, 14.6) & body)
+        back -= rod(x, 11.2, 1.4, 31, 60) + rod(x, 11.2, 2.6, 35, 60)
+    for x in (-27, 27):                             # tabs that hook under the front's top wall
+        back += box(x-6, x+6, 26, 36, 81.2, 82.9) & body
+
+    def cradle(sx):
+        c = box(17.2, 37.3, 9, 29.8, 8.2, 79.8)
+        c -= Pos(27.25, 20.2, 44) * Cylinder(9.4, 68.4) + box(17.85, 36.65, 20.2, 31, 9.8, 78.2)
+        for z in (9.2, 78.8):                       # slots for bought metal contacts
+            c -= box(22.5, 32, 16, 31, z-0.4, z+0.4)
+        return c if sx > 0 else mirror(c, about=Plane.YZ)
+
+    tray = box(-16.6, 16.6, 9, 29.2, 33.4, 35)
+    for s in (-1, 1): tray += box(min(s*15.2, s*16.6), max(s*15.2, s*16.6), 9, 29.2, 33.4, 78.6)
+    for y in (15.2, 22.2): tray += box(-16, 16, y, y+0.8, 35, 40) + box(-16, 16, y, y+0.8, 70, 74)
+
+    sb = box(-22.8, 22.8, 30.2, 44.4, 15, 57.6) + box(-22.8, 22.8, 44.4, 49.3, 45, 63) 
+    sb += box(-22.8, 22.8, 36, 44.4, 57.6, 63)
+    sb -= box(-21.2, 21.2, 31.8, 42.8, 16.6, 56) + box(-21.2, 21.2, 42, 51, 46.6, 61.4) + box(-21.2, 21.2, 37.6, 44, 55, 61.4)
+    sb -= rod(0, 36.3, 18.5, 42, 46)
+
+    bar = box(-17.0, 17.0, 13, 25, 78.8, 83.9) - box(-16.1, 16.1, 14.6, 23.4, 80, 85)
+
+    # Small flat sample to test touch and the light glow before the whole case is printed
+    test = box(-40, 40, 0, 40, 0, 2) - box(-34, -2, 8, 32, SKIN, 3) + (box(-40, 40, 0, 40, 0, 12) - box(-38, 38, 2, 38, 0, 13))
+    return {
+        'front': front, 'back': back, 'frame': frame, 'cradle_R': cradle(1), 'cradle_L': cradle(-1),
+        'tray': tray, 'speaker_box': sb, 'light_bar': bar, 'test_sample': test}
+
+def vol(s):
+    if s is None: return 0
+    try: return s.volume
+    except AttributeError: return sum(x.volume for x in s)
+
+def main():
+    parts = build(); info = {}
+    os.makedirs(os.path.join(HERE, 'out'), exist_ok=True)
+    for n, p in parts.items():
+        b = p.bounding_box().size
+        info[n] = dict(size=[round(b.X, 1), round(b.Y, 1), round(b.Z, 1)], grams=round(p.volume*PETG, 1), solids=len(p.solids()))
+        print(f"{n:12} {b.X:6.1f} x {b.Y:5.1f} x {b.Z:5.1f} mm  {p.volume*PETG:5.1f} g  solids {len(p.solids())}")
+        export_stl(p, os.path.join(HERE, 'out', n + '.stl'), tolerance=0.05, angular_tolerance=0.15)
+    json.dump(info, open(os.path.join(HERE, 'out', 'sizes.json'), 'w'), indent=1)
+    print('all parts of one clock', round(sum(v['grams'] for k, v in info.items() if k != 'test_sample')), 'g')
+    names = [n for n in parts if n != 'test_sample']; ok = True
+    for a, b in itertools.combinations(names, 2):
+        v = vol(parts[a] & parts[b])
+        if v > 1: ok = False; print(f'OVERLAP {a} / {b}: {v:.0f} mm3')
+    # Bought parts, from the packaging check. The steel plate starts behind the screen frame here.
+    for n, q in package.PARTS.items():
+        if q is None or 'screen' in n: continue
+        q = list(q[:6])
+        if 'floor plate' in n: q[2] = 7.4
+        c = box(*q)
+        for a in names:
+            if ('cell' in n and 'cradle' in a) or ('speaker' in n and a == 'speaker_box'): continue
+            v = vol(parts[a] & c)
+            if v > 1: ok = False; print(f'OVERLAP {a} / {n}: {v:.0f} mm3')
+    print('fit OK' if ok else 'overlaps above')
+
+if __name__ == '__main__':
+    main()

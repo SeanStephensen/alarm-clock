@@ -5,7 +5,8 @@
 |---|---|---|
 | Clock firmware | Each clock (ESP32-S3, Arduino-ESP32 or ESP-IDF) | Screen, lights, sound, touch, motion, power; rings alarms on its own from its last sync (R-03) |
 | Alarm system | Shared by all clocks: one clock acts as leader, or a small home server later | Holds alarm events, reads calendars, sends each clock its part of each alarm |
-| Settings web page | Served by each clock (R-05) | Alarms, calendars, sounds, lights, screen layouts, input mapping; no app, no .exe |
+| iPhone app | Owner's phone (R-05, decided 2026-12-26) | Alarms, calendars, sounds, lights, screen layouts, input mapping, pairing; no account, no .exe |
+| Basic setup page (proposal) | Served by each clock | Wi-Fi, pairing and alarms in any browser, so a clock works without the app |
 | Calendar reader | Alarm system | ICS links (Outlook, iCloud shared); same approach as Lim (shared lesson) |
 
 ## Clock firmware blocks
@@ -37,13 +38,13 @@ Raised so these choices don't surprise the owner later. Each still needs the own
 - Mixed versions: each clock reports its firmware version and a features list. The settings page hides or flags anything an older clock can't do. The format of synced alarm data carries a version number. A clock that gets a format newer than it understands keeps ringing from its last good copy (as R-03) and asks for an update.
 - Release files are signed, and a clock only accepts files signed with the studio's key.
 
-**Serial number** (*decided 2026-12-26*): each clock has a unique serial in firmware, shown on a settings page and in the app. A physical label on the base is not decided; options are being set out.
+**Serial number** (*decided 2026-12-26*): each clock has a unique serial in firmware, shown on a settings page and in the app. A hand-made hexagon sticker on the base carries it too (`docs/decisions.md`, 2026-12-26).
 
 **Other topics to plan for** (Wi-Fi outage details parked by the owner, 2026-12-26; R-03 already covers ringing from the last sync)
 1. **First Wi-Fi setup:** a new clock opens its own setup network, and the phone joins it to enter the home Wi-Fi. If the router or password changes, the clocks keep ringing from their last sync (R-03) and reopen the setup network after a while.
 2. **Time:** NTP when online. Time zone and daylight saving rules are stored on the clock, so the change happens even with Wi-Fi down. The RTC board (ELEC015) keeps time while the cells are out (R-07). Without it, a battery swap loses the time until Wi-Fi returns.
 3. **Backup and swap:** each clock's settings can be exported as a plain file. Every clock also keeps a copy of the shared alarm data, so a replacement clock can take over a room by name.
-4. **Who can change things, and security:** one settings password per home to start, no accounts (R-74). Changes are only accepted from the home network. Signed updates as above.
+4. **Who can change things, and security:** pairing is decided (R-78); how it works is a proposal. A new or reset clock shows a short code on its screen, and you type it into the app, so you have to be at the clock to pair it. The app and the clock then share a group key, kept on the phone and in each clock, with no cloud (R-74). Each group has its own alarm system leader (Pieces above). Messages without the key are ignored, so a second group on the same Wi-Fi can't see or stop your alarms. A factory reset removes the pairing. This replaces the one-password-per-home idea. Changes are only accepted from the home network. Signed updates as above. Shared clock (decided 2026-12-26, later, not v1): design v1 so one clock can hold more than one group key, and every alarm stored on a clock records which group it came from. Each group's alarms stay separate on it, and a stop only reaches its own group's alarm. What happens when two groups' alarms overlap is open.
 5. **Low battery:** warning on the screen and in the app at about 20 %. Below about 10 % the lights and sunrise turn off first, and the alarm sound is kept to the end. A clock that is about to go dark says so on its last screen.
 6. **Away from home:** with no cloud (R-74), the app only reaches the clocks on the home network. Options for later: a VPN into the home network, or an optional relay that the owner hosts. Alarm changes made while away wait until the owner is home.
 7. **First-time setup:** from opening the box to the first alarm. Setup network, naming the room, joining the alarm system, a first test sound.

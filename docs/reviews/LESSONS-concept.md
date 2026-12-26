@@ -15,6 +15,7 @@ Gate that closed it: PDR, approved 2026-12-26. Status: **draft**; nothing under 
 - Dropping steps that proved little: no printed dummy, no weighted empty case.
 
 ## What didn't (time lost, rework, surprises)
+- **Components were not shown to the owner when they were picked** (the owner's biggest point). The case was drawn around a 40 mm speaker nobody had chosen yet, and the screen's price and overseas source only came up at ordering.
 - **The order list was called final too early.** It changed eight times after the first version. Some of that was new scope (a second screen, parts for two clocks). The rest was lines that were only search links or had not been checked.
 - **Parts were not checked before the PDR.** The approved parts list showed the main board as active; the order check found that version obsolete, and several other parts out of stock.
 - **The shape was approved on estimated weights.** The real parts moved the balance, so the rocker was redrawn and the case then made slimmer, after the concept approval.
@@ -25,16 +26,18 @@ Gate that closed it: PDR, approved 2026-12-26. Status: **draft**; nothing under 
 ## What to change
 | # | Problem | Change | Where it goes | Agreed |
 |---|---|---|---|---|
-| 1 | Order list called final too early | Final only when every line has an exact part number, source, price and checked fit; DigiKey.ca or Amazon.ca before AliExpress | Studio process and rules | Yes, owner 2026-12-26 |
-| 2 | Parts not checked before the PDR | Check stock and lifecycle of every key part on the supplier's page before the PDR, and quote the cost with shipping | Studio process, PDR criteria | |
-| 3 | Shape approved on estimated weights | Real part sizes and weights in the CAD before the shape is approved, wherever balance or fit matters | Studio process, concept review | |
-| 4 | Motion misread from voice | Send back a small sketch of any shape or motion heard by voice before logging it as decided | Studio rules | |
-| 5 | Stage stood still | Start the next stage's first piece of work the day a gate passes | Studio rules | |
-| 6 | Decision without a reason | Every row in the decision log says why | Studio rules | |
-| 7 | No dates to compare against | Set target months for the remaining gates | Vak `docs/status.toml` | |
+| 1 | Components not reviewed when picked | The owner reviews each one when it is chosen (exact part, price, shop, stock, size, anything from outside North America flagged), and the case is designed around the real part. Cheap parts DigiKey has in stock with fast shipping skip it; the price line is open | Studio process | Yes, owner 2026-12-26 |
+| 2 | Order list called final too early | Final only when every line has an exact part number, source, price and checked fit; DigiKey.ca or Amazon.ca before AliExpress | Studio process and rules | Yes, owner 2026-12-26 |
+| 3 | Parts not checked before the PDR | Check stock and lifecycle of every key part on the supplier's page before the PDR, and quote the cost with shipping | Studio process, PDR criteria | |
+| 4 | Shape approved on estimated weights | Real part sizes and weights in the CAD before the shape is approved, wherever balance or fit matters | Studio process, concept review | |
+| 5 | Motion misread from voice | Send back a small sketch of any shape or motion heard by voice before logging it as decided | Studio rules | |
+| 6 | Stage stood still | Start the next stage's first piece of work the day a gate passes | Studio rules | |
+| 7 | Decision without a reason | Every row in the decision log says why | Studio rules | |
+| 8 | No dates to compare against | Set target months for the remaining gates | Vak `docs/status.toml` | |
 
 ## Where it helps next
-Lim (the keyboard) reaches its PDR in January. Points 1 and 2 matter most there: most lines of its draft parts list are still estimates. Point 3 applies to its case and thumb keys.
+Lim (the keyboard) orders parts in January. Points 1 and 2 are already on its list: its switch, pointing-stick module, keycaps and knob encoder get reviewed before the case is drawn, and most lines of its draft parts list are still estimates. If agreed, points 3 and 4 apply there too.
 
 ## Owner's notes
-- To add after the discussion.
+- 2026-12-26: "I think that we should review components as soon as we pick them ... so that I'm not caught with any surprises at the ordering stage."
+- 2026-12-26: "if things are cheap and available on DigiKey with fast shipping to Canada, then we don't need to review every little detail of it."

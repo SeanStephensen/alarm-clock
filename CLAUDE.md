@@ -11,9 +11,9 @@ Personal use for v1; becoming a product later is fairly likely, so design v1 as 
 A system of identical e-ink alarm clocks (bedside, kitchen, desk) with a built-in sunrise light. The clocks are controllers for one software alarm system that reads shared calendars.
 
 ## Status
-- Stage: 2 Concept (studio PROCESS.md)
-- Last gate passed: SRR (approved 2026-12-22, docs/reviews/SRR.md)
-- Concept review approved 2026-12-25 (docs/reviews/CONCEPT.md). Next step: PDR work (docs/PDR-plan.md): block diagram and parts, packaging CAD with real parts, power budget, trade studies, cost, risks. Keyboard comes first where the two compete.
+- Stage: 3 Risk-reduction prototypes (studio PROCESS.md)
+- Last gate passed: PDR (approved 2026-12-26, docs/reviews/PDR.md): e-paper clock first, memory LCD clock once it works.
+- Next step: buy the breadboard parts for the e-paper clock plus risk-reduction spares (docs/risks.md), bring up the breadboard, then print the case. Licence still to confirm (studio #69). Keyboard comes first where the two compete.
 - Budget: Tier B picked, then cut: no custom PCB for personal v1. Off-the-shelf boards, about CAD 130–200 per clock, printed cases first, wood later.
 
 ## Key decisions (details in docs/decisions.md)

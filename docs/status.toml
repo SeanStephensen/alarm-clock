@@ -1,25 +1,25 @@
 # Drives docs/timeline.svg. Render with: python3 ~/Documents/Projects/studio/tools/timeline.py docs/status.toml docs/timeline.svg
 # Stages and gates: studio/PROCESS.md. goal = "personal" hides stage 9 (Launch).
 goal = "personal"
-stage = 2
+stage = 3
 skip = []   # optional stages to hide, e.g. [3] for no risk-reduction prototypes
 
 [[criteria]]
-text = "Concept review: 2–4 alternate concepts with option pricing, owner picks a direction"
-done = true
-
-[[criteria]]
-text = "Stand-and-rock balance and USB-C clearance checked by calculation (no dummy, owner 2026-12-25; proven on the first built clock)"
-done = true
-
-[[criteria]]
-text = "Trade studies: screen (both prototypes), case material, tip damping, touch through the case; key parts selected"
+text = "Breadboard parts and risk-reduction spares bought (owner orders)"
 done = false
 
 [[criteria]]
-text = "Risks listed, rough CAD and block diagram, cost estimate against CAD 130–200 per clock"
+text = "Charger at 2 A, touch through 2 mm PETG on battery, accelerometer rests: working on the breadboard"
 done = false
 
 [[criteria]]
-text = "Owner approves PDR"
+text = "Speaker measured at about 80 dB at 1 m in a printed box"
+done = false
+
+[[criteria]]
+text = "Front light guide even on the e-paper panel"
+done = false
+
+[[criteria]]
+text = "Ready for detailed design: risks closed or a fallback chosen"
 done = false

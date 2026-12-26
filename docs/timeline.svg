@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="166" viewBox="0 0 960 166" font-family="Helvetica, Arial, sans-serif">
 <rect width="960" height="166" fill="#F3F0E8"/>
-<text x="20" y="26" font-size="16" fill="#1E1F1D" font-weight="bold">Stage 3: Risk proto  ·  33% overall  ·  0 of 6 stage criteria met  ·  next gate CDR</text>
+<text x="20" y="26" font-size="16" fill="#1E1F1D" font-weight="bold">Stage 3: Risk proto  ·  35% overall  ·  1 of 6 stage criteria met  ·  next gate CDR</text>
 <rect x="20.0" y="80" width="98.2" height="14" fill="#D9D7D0"/>
 <rect x="20.0" y="80" width="98.2" height="14" fill="#2F5D4A"/>
 <text x="69.1" y="114" font-size="12" text-anchor="middle" fill="#1E1F1D" font-weight="normal">0</text>
@@ -14,6 +14,7 @@
 <text x="273.6" y="114" font-size="12" text-anchor="middle" fill="#1E1F1D" font-weight="normal">2</text>
 <text x="273.6" y="130" font-size="11" text-anchor="middle" fill="#1E1F1D" font-weight="normal">Concept</text>
 <rect x="326.7" y="80" width="98.2" height="14" fill="#D9D7D0"/>
+<rect x="326.7" y="80" width="16.4" height="14" fill="#2F5D4A"/>
 <rect x="326.7" y="80" width="98.2" height="14" fill="none" stroke="#1E1F1D" stroke-width="1.5"/>
 <text x="375.8" y="114" font-size="12" text-anchor="middle" fill="#1E1F1D" font-weight="bold">3</text>
 <text x="375.8" y="130" font-size="11" text-anchor="middle" fill="#1E1F1D" font-weight="bold">Risk proto</text>
@@ -38,10 +39,13 @@
 <text x="324.7" y="50" font-size="11" text-anchor="middle" fill="#1E1F1D" font-weight="bold">PDR</text>
 <polygon points="529.1,78.0 538.1,87.0 529.1,96.0 520.1,87.0" fill="#F3F0E8" stroke="#1E1F1D" stroke-width="1.5"/>
 <text x="529.1" y="50" font-size="11" text-anchor="middle" fill="#1E1F1D" font-weight="bold">CDR</text>
+<text x="529.1" y="64" font-size="11" text-anchor="middle" fill="#73736E">Apr 2027</text>
 <polygon points="631.3,78.0 640.3,87.0 631.3,96.0 622.3,87.0" fill="#F3F0E8" stroke="#1E1F1D" stroke-width="1.5"/>
 <text x="631.3" y="50" font-size="11" text-anchor="middle" fill="#1E1F1D" font-weight="bold">TRR</text>
+<text x="631.3" y="64" font-size="11" text-anchor="middle" fill="#73736E">Jun 2027</text>
 <polygon points="835.8,78.0 844.8,87.0 835.8,96.0 826.8,87.0" fill="#F3F0E8" stroke="#1E1F1D" stroke-width="1.5"/>
 <text x="835.8" y="50" font-size="11" text-anchor="middle" fill="#1E1F1D" font-weight="bold">MRR</text>
+<text x="835.8" y="64" font-size="11" text-anchor="middle" fill="#73736E">Aug 2027</text>
 <polygon points="25,146 30,151 25,156 20,151" fill="#F3F0E8" stroke="#1E1F1D"/>
 <text x="36" y="156" font-size="11" fill="#73736E">gate (filled when passed)</text>
 <rect x="190" y="146" width="18" height="10" fill="#2F5D4A"/>

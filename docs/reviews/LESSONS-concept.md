@@ -1,7 +1,7 @@
-# Lessons learned: Concept phase (draft to talk through)
+# Lessons learned: Concept phase
 
 Product: Vak · Phase: Concept (kickoff to PDR) · Date: 2026-12-26
-Gate that closed it: PDR, approved 2026-12-26. Status: **draft**; nothing under "What to change" is agreed unless marked.
+Gate that closed it: PDR, approved 2026-12-26. Status: **agreed by the owner, 2026-12-26**.
 
 ## What happened
 - **Dates:** kickoff 2026-12-18, brief approved 2026-12-22, concept approved 2026-12-25, PDR approved 2026-12-26. No target dates were set, so there is nothing to compare against.
@@ -28,18 +28,19 @@ Gate that closed it: PDR, approved 2026-12-26. Status: **draft**; nothing under 
 |---|---|---|---|---|
 | 1 | Components not reviewed when picked | Nothing is designed around a part until it's confirmed we can buy it. The owner sees each part when it is chosen, with a flag if it comes from China, has a shipping charge or is an oddball part, and an easier alternative. Cheap parts DigiKey has in stock with fast shipping skip it; the price line is open | Studio process | Yes, owner 2026-12-26 |
 | 2 | Order list called final too early | Final only when every line has an exact part number, source, price and checked fit; DigiKey.ca or Amazon.ca before AliExpress | Studio process and rules | Yes, owner 2026-12-26 |
-| 3 | Parts not checked before the PDR | Check stock and lifecycle of every key part on the supplier's page before the PDR, and quote the cost with shipping | Studio process, PDR criteria | |
-| 4 | Shape approved on estimated weights | Real part sizes and weights in the CAD before the shape is approved, wherever balance or fit matters | Studio process, concept review | |
-| 5 | Motion misread from voice | Send back a small sketch of any shape or motion heard by voice before logging it as decided | Studio rules | |
-| 6 | Stage stood still | Start the next stage's first piece of work the day a gate passes | Studio rules | |
-| 7 | Decision without a reason | Every row in the decision log says why | Studio rules | |
-| 8 | No dates to compare against | Set target months for the remaining gates | Vak `docs/status.toml` | |
+| 3 | Parts not checked before the PDR | Check stock and lifecycle of every key part on the supplier's page before the PDR, and quote the cost with shipping | Studio process, PDR criteria | Yes, owner 2026-12-26 |
+| 4 | Shape approved on estimated weights | Real part sizes and weights in the CAD before the shape is approved, wherever balance or fit matters | Studio process, concept review | Yes, owner 2026-12-26 |
+| 5 | Motion misread from voice | Send back a small sketch of any shape or motion heard by voice before logging it as decided | Studio rules | Yes, owner 2026-12-26 |
+| 6 | Stage stood still | Start the next stage's first piece of work the day a gate passes | Studio rules | Yes, owner 2026-12-26 |
+| 7 | Decision without a reason | Every row in the decision log says why | Studio rules | Yes, owner 2026-12-26 |
+| 8 | No dates to compare against | Set target months for the remaining gates | Vak `docs/status.toml` | Yes, owner 2026-12-26 |
 
 ## Where it helps next
-Lim (the keyboard) orders parts in January. Points 1 and 2 are already on its list: its key switch, keycaps, pointing-stick module and knob encoder get reviewed before the case and circuit board are drawn, and most lines of its draft parts list are still estimates. If agreed, points 3 and 4 apply there too.
+Lim (the keyboard) orders parts in January. Points 1 and 2 are already on its list: its key switch, keycaps, pointing-stick module and knob encoder get reviewed before the case and circuit board are drawn, and most lines of its draft parts list are still estimates. Points 3 and 4 are on its list too: recheck every key part before its PDR, and real part sizes before the case shape is approved.
 
 ## Owner's notes
 - 2026-12-26: "I think that we should review components as soon as we pick them ... so that I'm not caught with any surprises at the ordering stage."
 - 2026-12-26: "if things are cheap and available on DigiKey with fast shipping to Canada, then we don't need to review every little detail of it."
 - 2026-12-26: "I want you to flag things to me, like if it has to come from China, or if I have to pay shipping, or if it's an oddball part, and we should be looking for easier alternatives."
 - 2026-12-26: "I don't want us to design around a certain key switch just to find out 2 stages later that we can't procure that switch anywhere."
+- 2026-12-26: adopted points 3 to 8 on the decision card ("Yes, adopt all six").

@@ -48,6 +48,9 @@ def build():
             back -= rod(i*3.2, 46.5+k*3.0, 0.8, 45, 60)
     for x in (-28, 28):                             # thin skin over the back glow lights
         back -= box(x-6, x+6, 48, D-SKIN, 40, 52)
+    pocket = box(-33, -21, 45, 60, 33, 41) - box(-32, -22, 44, D-WALL, 34, 40)   # temperature sensor
+    back += pocket & hard
+    for x in (-29.5, -27, -24.5): back -= rod(x, 37, 0.8, 50, 60)                # its vent
     for x in (-12, 12):                             # screws, sunk below the resting flat
         back += (box(x-3.6, x+3.6, SEAM, 39, 5, 14.6) & body)
         back -= rod(x, 11.2, 1.4, 31, 60) + rod(x, 11.2, 2.6, 35, 60)
@@ -65,10 +68,8 @@ def build():
     for s in (-1, 1): tray += box(min(s*15.2, s*16.6), max(s*15.2, s*16.6), 9, 29.2, 33.4, 78.6)
     for y in (15.2, 22.2): tray += box(-16, 16, y, y+0.8, 35, 40) + box(-16, 16, y, y+0.8, 70, 74)
 
-    sb = box(-22.8, 22.8, 30.2, 44.4, 15, 57.6) + box(-22.8, 22.8, 44.4, 49.3, 45, 63) 
-    sb += box(-22.8, 22.8, 36, 44.4, 57.6, 63)
-    sb -= box(-21.2, 21.2, 31.8, 42.8, 16.6, 56) + box(-21.2, 21.2, 42, 51, 46.6, 61.4) + box(-21.2, 21.2, 37.6, 44, 55, 61.4)
-    sb -= rod(0, 36.3, 18.5, 42, 46)
+    # Speaker box: sealed, its inside is the speaker's rear volume; the speaker mounts in the open ring
+    sb = box(-21, 21, 31, 44, 21, 61) - box(-19.8, 19.8, 32.2, 42.8, 22.2, 59.8) - rod(0, 41, 18.5, 42, 46)
 
     bar = box(-17.0, 17.0, 13, 25, 78.8, 83.9) - box(-16.1, 16.1, 14.6, 23.4, 80, 85)
 
@@ -99,14 +100,16 @@ def main():
         if v > 1: ok = False; print(f'OVERLAP {a} / {b}: {v:.0f} mm3')
     # Bought parts, from the packaging check. The floor weight is stepped to pass under the
     # screen: 6 mm behind it, 3 mm under it. Same shape whichever metal is chosen.
-    bought = {n: q for n, q in package.PARTS.items() if q and 'screen' not in n and 'floor' not in n}
+    bought = {n: q for n, q in package.PARTS.items() if q and 'screen' not in n and 'floor' not in n and 'speaker rear' not in n}
+    bought = {n: q for n, q in bought.items() if not n.startswith(('speaker', 'SHT45'))}   # placed here
+    bought['temperature sensor'] = (-32, -22, 45, 51.5, 34, 40)
     bought['floor weight, behind the screen'] = (-44, 44, 7.4, 29, 2, 8)
     bought['floor weight, under the screen'] = (-44, 44, 2, 7.4, 2, 5)
     for n, q in bought.items():
         q = q[:6]
         c = box(*q)
         for a in names:
-            if ('cell' in n and 'cradle' in a) or ('speaker' in n and a == 'speaker_box'): continue
+            if ('cell' in n and 'cradle' in a) or (n.startswith('speaker') and a == 'speaker_box'): continue
             v = vol(parts[a] & c)
             if v > 1: ok = False; print(f'OVERLAP {a} / {n}: {v:.0f} mm3')
     print('fit OK' if ok else 'overlaps above')

@@ -21,35 +21,19 @@ The target is CAD 130–200 per clock. The e-paper clock meets it with the savin
 ## Not counted
 Tools, the breadboard spares bought for risk reduction (second charger board, spare speaker), and shipping where an order falls under a free-shipping threshold.
 
-## First order: breadboard (checked 2026-12-26)
-`A1-breadboard-order.csv`: exact parts with product pages, and a `checked` column. Everything that would otherwise pay shipping twice is in this order (owner, 2026-12-26). About **CAD 390** with shipping: DigiKey.ca 220 (free shipping at CAD 100 or more, CAD 15 below), Good Display 75 (two GDEY042T81 panels with adapters, shipping), Rotor Village 44, RobotShop.ca 26, Metal Supermarkets Kelowna 15, small parts 10.
+## First order: breadboard, staged (2026-12-26)
+`A1-breadboard-order.csv` has every part with its BOM number (`pn`), shop, exact part, product page, price, stock check and a `stage` column. Staging is the coordinator's proposal for the owner's budget; the owner has not yet agreed it.
 
-Notes: the Good Display page address says "t91" but the product is GDEY042T81; choose "EPD with adapter board". The IRLB3813PBF is rated at a 4.5 V gate; with a 2.35 V worst-case threshold it fully carries the sub-amp LED currents at the ESP32's 3.3 V (use 100 ohm gate and 10 k pull-down resistors). Copper tape is the 5 m roll (3483): the 15 m roll is not stocked. The Keystone 1043 has PC pins: solder short wires to them. Speaker: Same Sky CMS-40504N-L152A (40 mm, 5.0 mm deep, 4 ohm 2 W, about 80 dB at 1 m at 1 W and 83 at 2 W; to be measured, R-25); the firmware caps the amp at 2 W. Lights: Adafruit 2659 SK6812 3535 RGB for the top lights (7 x 3.5 mm fits the 32 mm space; 5050s would not) and Adafruit 2758 SK6812 RGBW neutral white for the back glow, both clocks. Temperature: Adafruit 5665 SHT45 for clock 1. Charger: Adafruit 4755 (BQ24074, linear, 1 A default, 1.5 A by jumper) with an Adafruit 4654 5 V boost, from DigiKey, instead of the AliExpress BQ25895 (2 A, switching). Cell protection: the cells are bare (no protection board) and the BQ24074 does not stop over-discharge, so the breadboard uses a 3 A PTC fuse in series with each cell (short and over-current) and the firmware switches everything off through the Pololu OFF pin below 3.3 V (gauge reading). That depends on the firmware, so the clock itself needs a hardware protection circuit (DW01-type with dual MOSFET) on its wiring board: see risks. Owner chose the charger on 2026-12-26 (1.5 A, about 5 h, runs warm); 2 A stays the target for the final design. No AliExpress parts remain.
+| Stage | What | CAD |
+|---|---|---|
+| 1 now | DigiKey: main board, motion sensor, amp, speaker, lights, tape, MOSFETs, resistors, level shifter, cables, breadboard gear (ships free, over CAD 100) | 146 |
+| 2 by 15 Jan | Good Display: two screens with adapters, before Chinese New Year; ships from China, plus GST and a possible courier fee | 75 |
+| 3 with clock 2's DigiKey order | Gauge, USB-C, holders, fuses, temperature sensor, charger, boost, two power switches (Adafruit 1400, back about 2 Feb). Alone this is CAD 97, under the free-shipping line, so it goes with clock 2's boards | 97 |
+| 4 later | Cells (the owner's own if they pass the checks), steel, screws and inserts | 57 |
 
-DigiKey bulk add (quantity, DigiKey part number):
-```
-1,1528-6399-ND
-1,1528-5580-ND
-1,1528-1516-ND
-1,1528-1696-ND
-2,1528-2873-ND
-2,36-1043-ND
-3,1528-4210-ND
-1,1528-1967-ND
-1,1528-1964-ND
-3,IRLB3813PBF-ND
-1,1528-239-ND
-1,1528-3483-ND
-1,2223-CMS-40504N-L152A-ND
-2,1528-2659-ND
-1,1528-1709-ND
-1,1528-5665-ND
-1,1528-4755-ND
-1,1528-4654-ND
-2,RXEF300HF-ND
-```
+DigiKey import files (Quantity, Part Number, Customer Reference = product + BOM number for traceability): `digikey-stage1.csv`, `digikey-stage3.csv`.
 
-Steel: Metal Supermarkets Kelowna, hot-rolled mild steel flat bar 1/4 x 1 in, cut to 2 pieces 88 mm and 6 pieces 30 mm (floor plate and three-piece block for each clock).
+Stage 1 runs from USB: the amp and lights use the main board's 5 V pin; the SN74AHCT125N lifts the LED data to 5 V. The charger heat test (risk 1) waits for stage 3. Headers on every board and wires on the loose LEDs need soldering.
 
 ## Both clocks (2026-12-26)
 | Order | CAD |

@@ -22,9 +22,9 @@ The target is CAD 130–200 per clock. The e-paper clock meets it with the savin
 Tools, the breadboard spares bought for risk reduction (second charger board, spare speaker), and shipping where an order falls under a free-shipping threshold.
 
 ## First order: breadboard (checked 2026-12-26)
-`A1-breadboard-order.csv`: exact parts with product pages, and a `checked` column. Everything that would otherwise pay shipping twice is in this order (owner, 2026-12-26). About **CAD 368** with shipping: DigiKey.ca 180 (free shipping at CAD 100 or more, CAD 15 below), Good Display 75 (two GDEY042T81 panels with adapters, shipping), Rotor Village 44, AliExpress 18 (chargers only), RobotShop.ca 26, Metal Supermarkets Kelowna 15, small parts 10.
+`A1-breadboard-order.csv`: exact parts with product pages, and a `checked` column. Everything that would otherwise pay shipping twice is in this order (owner, 2026-12-26). About **CAD 387** with shipping: DigiKey.ca 217 (free shipping at CAD 100 or more, CAD 15 below), Good Display 75 (two GDEY042T81 panels with adapters, shipping), Rotor Village 44, RobotShop.ca 26, Metal Supermarkets Kelowna 15, small parts 10.
 
-Notes: the Good Display page address says "t91" but the product is GDEY042T81; choose "EPD with adapter board". The IRLB3813PBF is rated at a 4.5 V gate; with a 2.35 V worst-case threshold it fully carries the sub-amp LED currents at the ESP32's 3.3 V (use 100 ohm gate and 10 k pull-down resistors). Copper tape is the 5 m roll (3483): the 15 m roll is not stocked. The Keystone 1043 has PC pins: solder short wires to them. Speaker: Same Sky CMS-40504N-L152A (40 mm, 5.0 mm deep, 4 ohm 2 W, about 80 dB at 1 m at 1 W and 83 at 2 W; to be measured, R-25); the firmware caps the amp at 2 W. Lights: Adafruit 2758 loose SK6812 RGBW (neutral white) for the top lights and back glow, both clocks. Temperature: Adafruit 5665 SHT45 for clock 1. Only the BQ25895 charger stays on AliExpress: no 2 A board of it is sold in Canada except TI's evaluation board (about CAD 190).
+Notes: the Good Display page address says "t91" but the product is GDEY042T81; choose "EPD with adapter board". The IRLB3813PBF is rated at a 4.5 V gate; with a 2.35 V worst-case threshold it fully carries the sub-amp LED currents at the ESP32's 3.3 V (use 100 ohm gate and 10 k pull-down resistors). Copper tape is the 5 m roll (3483): the 15 m roll is not stocked. The Keystone 1043 has PC pins: solder short wires to them. Speaker: Same Sky CMS-40504N-L152A (40 mm, 5.0 mm deep, 4 ohm 2 W, about 80 dB at 1 m at 1 W and 83 at 2 W; to be measured, R-25); the firmware caps the amp at 2 W. Lights: Adafruit 2659 SK6812 3535 RGB for the top lights (7 x 3.5 mm fits the 32 mm space; 5050s would not) and Adafruit 2758 SK6812 RGBW neutral white for the back glow, both clocks. Temperature: Adafruit 5665 SHT45 for clock 1. Charger: Adafruit 4755 (BQ24074, linear, 1 A default, 1.5 A by jumper) with an Adafruit 4654 5 V boost, from DigiKey, instead of the AliExpress BQ25895 (2 A, switching). Pending the owner's choice; the 2 A requirement is unchanged. No AliExpress parts remain.
 
 DigiKey bulk add (quantity, DigiKey part number):
 ```
@@ -41,20 +41,22 @@ DigiKey bulk add (quantity, DigiKey part number):
 1,1528-239-ND
 1,1528-3483-ND
 1,2223-CMS-40504N-L152A-ND
-2,2758
+2,1528-2659-ND
+1,1528-1709-ND
 1,1528-5665-ND
+1,1528-4755-ND
+1,1528-4654-ND
 ```
-(2758 is Adafruit's number: if the bulk add asks for a DigiKey number, search 2758 and pick neutral white.)
 
 Steel: Metal Supermarkets Kelowna, hot-rolled mild steel flat bar 1/4 x 1 in, cut to 2 pieces 88 mm and 6 pieces 30 mm (floor plate and three-piece block for each clock).
 
 ## Both clocks (2026-12-26)
 | Order | CAD |
 |---|---|
-| Today (everything that would ship twice) | about 368 |
+| Today (everything that would ship twice) | about 387 |
 | Clock 1 case and light guide (after the fit check) | about 43 |
-| Clock 2: DigiKey boards and speaker about 118 (ships free), case and light guide 43, small parts 10 | about 172 |
-| **Both clocks** | **about 583** (clock 1 about 289, clock 2 about 278, breadboard gear 15) |
+| Clock 2: DigiKey boards, charger and speaker about 148 (ships free), case and light guide 43, small parts 10 | about 202 |
+| **Both clocks** | **about 632** (clock 1 about 313, clock 2 about 303, breadboard gear 15); about 50 less with the AliExpress BQ25895 chargers |
 
 Clock 2's main board and other DigiKey boards wait until clock 1 works: they are the parts most likely to change, and that order is over CAD 100 so it ships free. Its case and light guide wait for clock 1's fit check.
 

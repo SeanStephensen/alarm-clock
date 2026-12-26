@@ -38,7 +38,7 @@ Raised so these choices don't surprise the owner later. Each still needs the own
 - Mixed versions: each clock reports its firmware version and a features list. The settings page hides or flags anything an older clock can't do. The format of synced alarm data carries a version number. A clock that gets a format newer than it understands keeps ringing from its last good copy (as R-03) and asks for an update.
 - Release files are signed, and a clock only accepts files signed with the studio's key.
 
-**Serial number** (*decided 2026-12-26*): each clock has a unique serial in firmware, shown on a settings page and in the app. A physical label on the base is not decided; options are being set out.
+**Serial number** (*decided 2026-12-26*): each clock has a unique serial in firmware, shown on a settings page and in the app. A hand-made hexagon sticker on the base carries it too (`docs/decisions.md`, 2026-12-26).
 
 **Other topics to plan for** (Wi-Fi outage details parked by the owner, 2026-12-26; R-03 already covers ringing from the last sync)
 1. **First Wi-Fi setup:** a new clock opens its own setup network, and the phone joins it to enter the home Wi-Fi. If the router or password changes, the clocks keep ringing from their last sync (R-03) and reopen the setup network after a while.

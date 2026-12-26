@@ -105,8 +105,17 @@ def grille_points():
 def grille_cut(depth=3.0):          # deeper than the 2 mm wall
     return [_hex_cut(x,z,GRILLE_AF,depth) for x,z in grille_points()]+\
            [_hex_cut(x,PORT_Z,VENT_AF,depth) for x in VENT_X]
+# Base label (owner, 2026-12-26): a hexagon sticker, cut and lettered by hand, 26.8 mm point to
+# point, under clear film. The recess is 0.3 mm deep so the stack ends flush
+# or just below: paper label about 0.15 mm (Avery 8165 is 9 mil with its backing; backing share
+# estimated) plus 3M 3850 clear tape 0.08 mm (3.1 mil). Measure the real stack before printing. It leaves 1.35 mm of the 1.65 mm floor over the steel; 0.4 mm is the limit.
+LABEL_Y,LABEL_R,LABEL_DEPTH=16.5,13.9,0.3   # centre from the front, centre to point (0.5 mm of play)
+def label_cut():
+    pl=Plane(origin=(0,LABEL_Y,-1),x_dir=(1,0,0),z_dir=(0,0,1))
+    h=RegularPolygon(LABEL_R,6,rotation=30)
+    return extrude(pl*fillet(h.vertices(),0.8),amount=1+LABEL_DEPTH)
 def concept():
-    return outer()-port_cut()-grille_cut()
+    return outer()-port_cut()-grille_cut()-label_cut()
 # dummy: steel flat-bar pocket, open at the base
 POCKET=dict(x=41.0,y0=7.2,y1=27.0,z=57.5)
 def dummy():

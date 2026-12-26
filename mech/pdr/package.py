@@ -48,6 +48,9 @@ PARTS = {
  'USB-C breakout (mid-mount), behind the speaker': (-9, 9, 45.5, 51.5, 35.5, 43.5, 3),
  '7 lights strip under the top': (-16, 16, 15, 23, 80, 82, 3),
  'steel between the cells': steel(-15, 15, 9, 27, 8, 33),
+ # Adafruit 5189 RTC (25.4 x 17.8 mm), flat on top of the steel between the cells, coin
+ # cell facing the front cell bay side so it can be swapped when the case is opened (R-70)
+ 'RTC board + CR1220 (ELEC015)': (-12.7, 12.7, 9.5, 27.3, 33.5, 38.5, 3),
  # Floor weight in copper (denser than steel), stepped so the screen bottom fits in front:
  # 6 mm thick behind the screen, 3 mm thick under it. Steel here moves the centre of
  # weight up and back enough to give a weak third rest near 70 deg.

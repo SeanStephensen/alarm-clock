@@ -91,12 +91,26 @@ def port_cut():
     # hidden power button (R-58): 2 mm pinhole 12 mm to the right of the port
     pin=extrude(Plane(origin=(12,D,PORT_Z),x_dir=(1,0,0),z_dir=(0,-1,0))*Circle(1.0),amount=9)
     return pocket+slot+pin
+# Speaker grille and temperature vent (owner, 2026-12-26: hexagon holes). Hexagons point up,
+# so they print without bridging. 2.6 mm across flats, 1.2 mm of plastic between holes;
+# the vent uses the same shape at 2 mm, on the USB-C line, on the opposite side to the button.
+GRILLE_Z,GRILLE_AF,GRILLE_WEB=53.9,2.6,1.2
+VENT_AF,VENT_X=2.0,(-21.6,-24.8,-28.0,-31.2)
+def _hex_cut(x,z,af,depth):
+    pl=Plane(origin=(x,D+1,z),x_dir=(1,0,0),z_dir=(0,-1,0))
+    return extrude(pl*RegularPolygon(af/math.sqrt(3),6,rotation=30),amount=depth+1)
+def grille_points():
+    p=GRILLE_AF+GRILLE_WEB
+    return [((i-(10-j%2)/2)*p,GRILLE_Z+(j-2)*p*math.sqrt(3)/2) for j in range(5) for i in range(11-j%2)]
+def grille_cut(depth=3.0):          # deeper than the 2 mm wall
+    return [_hex_cut(x,z,GRILLE_AF,depth) for x,z in grille_points()]+\
+           [_hex_cut(x,PORT_Z,VENT_AF,depth) for x in VENT_X]
 def concept():
-    return outer()-port_cut()
+    return outer()-port_cut()-grille_cut()
 # dummy: steel flat-bar pocket, open at the base
 POCKET=dict(x=41.0,y0=7.2,y1=27.0,z=57.5)
 def dummy():
-    o=concept()
+    o=outer()-port_cut()
     c=Box(POCKET['x'],POCKET['y1']-POCKET['y0'],POCKET['z']+1,align=(Align.CENTER,Align.MIN,Align.MIN))
     c=Pos(0,POCKET['y0'],-1)*c
     o=o-c

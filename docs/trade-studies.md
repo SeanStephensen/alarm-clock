@@ -32,7 +32,7 @@ Each study ends with a pick. Environmental, sourcing (Vernon, BC) and lifecycle 
 **Pick: recycled PETG for the prototypes; hardwood later (R-77).**
 
 ## 4. Speaker and sound path (R-25: about 80 dB at 1 m)
-The speaker faces back in a box about 13 mm deep, with a rear chamber in the 45° top back corner (about 6 cm³ more). Sound leaves through a grille of small holes in the back face, above the USB-C port.
+The speaker faces back in a box about 13 mm deep, with a rear chamber in the 45° top back corner (about 6 cm³ more). Sound leaves through a grille of hexagon holes in the back face, above the USB-C port (owner, 2026-12-26): 53 holes, 2.6 mm across flats, 1.2 mm between them, 310 mm² open, about 25% of the speaker's face. Fine black cloth behind keeps dust out.
 | | Back-firing 40 mm (planned) | Down-firing into the table | Side-firing |
 |---|---|---|---|
 | Loudness at the user | Wall reflection helps on a nightstand | Table coupling boosts bass; muffled at 45° | Blocked by the cells |

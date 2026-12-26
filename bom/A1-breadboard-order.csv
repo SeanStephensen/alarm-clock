@@ -16,5 +16,5 @@ DigiKey.ca,eInk Breakout Friend (24-pin adapter with level shifting),Adafruit 42
 AliExpress,BQ25895 charger board (2 A+ with boost),generic,2,9.00,18.00,risk 1: buy two,https://www.aliexpress.com/w/wholesale-bq25895-module.html
 AliExpress,SK6812 mini RGB strip (cut to 7),generic,1,3.00,3.00,top lights,https://www.aliexpress.com/w/wholesale-sk6812-mini-e-strip.html
 AliExpress,SK6812 RGBW 5050 LEDs on boards (pack),generic,1,3.00,3.00,back glow,https://www.aliexpress.com/w/wholesale-sk6812-rgbw-5050-board.html
-Rotor Village,18650 cell about 3000 mAh,Samsung 30Q,2,8.00,16.00,cells,https://www.rotorvillage.ca/search?q=samsung+30q
-RobotShop.ca,Pololu mini pushbutton power switch,Pololu 2808,1,8.00,8.00,hidden power off (R-58),https://ca.robotshop.com/search?q=pololu+2808
+Rotor Village,18650 cell about 3000 mAh,Samsung 30Q,4,8.00,32.00,cells for this clock and the second,https://www.rotorvillage.ca/search?q=samsung+30q
+RobotShop.ca,Pololu mini pushbutton power switch,Pololu 2808,2,8.00,16.00,"hidden power off (R-58), this clock and the second",https://ca.robotshop.com/search?q=pololu+2808

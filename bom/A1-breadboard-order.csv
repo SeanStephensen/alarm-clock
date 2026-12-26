@@ -1,28 +1,26 @@
 shop,part,mfr_pn,digikey_pn,qty,unit_cad,total_cad,checked,link,why
-DigiKey.ca,FeatherS3[D] ESP32-S3 board (current version; 5399 is obsolete),Adafruit 6399,see link,1,46.95,46.95,yes: 3 in stock,https://www.digikey.ca/en/products/result?keywords=FeatherS3,main board
-DigiKey.ca,MAX17048 battery gauge (STEMMA QT),Adafruit 5580,1528-5580-ND,1,8.96,8.96,yes: 493 in stock,https://www.digikey.ca/en/products/result?keywords=Adafruit%205580,battery level (R-57)
-DigiKey.ca,LIS3DH accelerometer (STEMMA QT),Adafruit 2809,see link,1,7.45,7.45,yes: 1154 in stock,https://www.digikey.ca/en/products/result?keywords=LIS3DH%20adafruit,rests push pull rock
-DigiKey.ca,MAX98357A I2S amplifier,Adafruit 3006,1528-1696-ND,1,9.55,9.55,yes: 2619 in stock,https://www.digikey.ca/en/products/result?keywords=Adafruit%203006,sound
-DigiKey.ca,USB-C breakout (through-hole),Adafruit 4090,1528-2873-ND,2,4.44,8.88,yes: 4457 in stock,https://www.digikey.ca/en/products/result?keywords=Adafruit%204090,charge port; one spare
-DigiKey.ca,18650 single-cell holder PC pin (two wired in parallel),Keystone 1043,see link,2,4.50,9.00,yes: 26715 in stock,https://www.digikey.ca/en/products/result?keywords=18650%20battery%20holder%201%20cell,cells in parallel (a 2-cell holder is wired in series)
-DigiKey.ca,STEMMA QT / Qwiic cable 100 mm,Adafruit 4210,1528-4210-ND,3,1.43,4.29,yes: 20649 in stock,https://www.digikey.ca/en/products/result?keywords=Adafruit%204210,I2C chain without soldering
-DigiKey.ca,Jumper wires male-male 6 in (pack),Adafruit 1957,see link,1,2.94,2.94,yes: 11372 in stock,https://www.digikey.ca/en/products/result?keywords=jumper%20wire%20male%20male%20adafruit,breadboard
-DigiKey.ca,Jumper wires male-female 6 in (pack),Adafruit 1954,see link,1,2.94,2.94,yes: 11308 in stock,https://www.digikey.ca/en/products/result?keywords=jumper%20wire%20male%20male%20adafruit,breadboard
-DigiKey.ca,Logic-level MOSFET TO-220 (front light warm and cool),Infineon IRLB3813PBF,see link,2,4.51,9.02,yes: 12968 in stock,https://www.digikey.ca/en/products/result?keywords=IRLB8721,front light PWM (R-22)
-DigiKey.ca,Logic-level MOSFET TO-220 (lights rail on/off; replaces the load switch board),Infineon IRLB3813PBF,see link,1,4.51,4.51,yes: 12968 in stock,https://www.digikey.ca/en/products/result?keywords=IRLB3813PBF,no idle draw from the LEDs
-DigiKey.ca,Full-size breadboard,Adafruit 239,see link,1,9.00,9.00,NO: price and stock not read,https://www.digikey.ca/en/products/result?keywords=Adafruit%20239,bring-up
-DigiKey.ca,Copper foil tape conductive adhesive 6 mm x 15 m,Adafruit 1128,see link,1,9.00,9.00,NO: price and stock not read,https://www.digikey.ca/en/products/result?keywords=Adafruit%201128,touch pads (risk 3)
-Good Display (buy-lcd.com),4.2 in e-paper 400x300 SSD1683 bare panel (no front light),GDEY042T81,,2,25.00,50.00,NO: price and stock not read,https://www.buy-lcd.com/products/42-inch-e-paper-display-morochrome-spi-e-ink-for-digital-price-tags-gdey042t91-578,screen plus a spare
-Good Display (buy-lcd.com),24-pin e-paper adapter board,DESPI-C02,,2,8.00,16.00,NO: price not read,https://openelab.io/products/24-pin-serial-e-paper-screen-hat-adapter-board,screen driver; second one is clock 2s so it ships once
-Good Display (buy-lcd.com),Shipping from China,,,1,25.00,25.00,estimate,,
-AliExpress,BQ25895 charger board (2 A+ with 5 V boost),BQ25895 module,,2,9.00,18.00,NO: pick a listing,https://www.aliexpress.com/w/wholesale-bq25895-module.html,risk 1: buy two
-AliExpress,40 mm round speaker 4 ohm 3 W no deeper than 10 mm (two different listings),40 mm thin speaker,,2,4.00,8.00,NO: pick listings,https://www.aliexpress.com/w/wholesale-40mm-speaker-4-ohm-3w-thin.html,risk 2: loudness; the case box is 13 mm deep
-AliExpress,SK6812 mini-E RGB strip (cut to 7),SK6812 mini-E,,1,3.00,3.00,NO: pick a listing,https://www.aliexpress.com/w/wholesale-sk6812-mini-e-strip.html,top lights
-AliExpress,SK6812 RGBW 5050 LEDs on small boards,SK6812 RGBW,,1,3.00,3.00,NO: pick a listing,https://www.aliexpress.com/w/wholesale-sk6812-rgbw-5050-board.html,back glow
-AliExpress,SHT40 temperature and humidity board,generic SHT40,,1,3.00,3.00,NO: pick a listing,https://www.aliexpress.com/w/wholesale-sht40-module.html,clock 1 (Adafruit 4885 out of stock until March)
-Rotor Village,18650 cell about 3000 mAh,Samsung 30Q,,4,8.00,32.00,NO: price and stock not read,https://www.rotorvillage.ca/search?q=samsung+30q,cells for two clocks
-RobotShop.ca,Mini pushbutton power switch,Pololu 2808,,2,8.00,16.00,NO: price and stock not read,https://ca.robotshop.com/search?q=pololu+2808,hidden power off (R-58) for two clocks
-Local hardware store,Mild steel flat bar 1/4 x 1 in x 12 or 36 in,,,1,15.00,15.00,estimate,,block (3 stacked pieces 30 mm long) and floor plate (88 mm long); enough for two clocks
+DigiKey.ca,FeatherS3[D] ESP32-S3 main board,Adafruit 6399,1528-6399-ND,1,46.95,46.95,"yes 26 Dec: only 3 in stock, order soon",https://www.digikey.ca/en/products/detail/adafruit-industries-llc/6399/27545866,main board (5399 is obsolete)
+DigiKey.ca,MAX17048 battery gauge (STEMMA QT),Adafruit 5580,1528-5580-ND,1,8.96,8.96,yes 26 Dec: 493,https://www.digikey.ca/en/products/detail/adafruit-industries-llc/5580/16719287,battery level (R-57)
+DigiKey.ca,LIS3DH accelerometer (STEMMA QT),Adafruit 2809,1528-1516-ND,1,7.45,7.45,yes 26 Dec: 1153,https://www.digikey.ca/en/products/detail/adafruit-industries-llc/2809/5774319,"rests, push, pull, rock"
+DigiKey.ca,MAX98357A I2S amplifier,Adafruit 3006,1528-1696-ND,1,9.55,9.55,yes 26 Dec: 2617,https://www.digikey.ca/en/products/detail/adafruit-industries-llc/3006/6058477,sound
+DigiKey.ca,USB-C breakout,Adafruit 4090,1528-2873-ND,2,4.44,8.88,yes 26 Dec: 4457,https://www.digikey.ca/en/products/detail/adafruit-industries-llc/4090/9951930,"charge port, clocks 1 and 2"
+DigiKey.ca,"18650 single-cell holder, PC pins (two wired in parallel)",Keystone 1043,36-1043-ND,2,4.50,9.00,yes 26 Dec: 26715,https://www.digikey.ca/en/products/detail/keystone-electronics/1043/2745669,solder short wires to the pins; not breadboard pins
+DigiKey.ca,STEMMA QT cable 100 mm,Adafruit 4210,1528-4210-ND,3,1.43,4.29,yes 26 Dec: 20647,https://www.digikey.ca/en/products/detail/adafruit-industries-llc/4210/10230021,I2C chain without soldering
+DigiKey.ca,Jumper wires male-male 6 in,Adafruit 1957,1528-1967-ND,1,2.94,2.94,yes 26 Dec: 11372,https://www.digikey.ca/en/products/detail/adafruit-industries-llc/1957/6827090,breadboard
+DigiKey.ca,Jumper wires male-female 6 in,Adafruit 1954,1528-1964-ND,1,2.94,2.94,yes 26 Dec: 11303,https://www.digikey.ca/en/products/detail/adafruit-industries-llc/1954/6827087,breadboard
+DigiKey.ca,"Logic-level MOSFET TO-220 (warm light, cool light, lights rail)",Infineon IRLB3813PBF,IRLB3813PBF-ND,3,4.51,13.53,yes 26 Dec: 12968,https://www.digikey.ca/en/products/detail/infineon-technologies/IRLB3813PBF/2118485,fine at a 3.3 V gate for these currents; add 100 ohm gate and 10 k pull-down resistors
+DigiKey.ca,Full-size breadboard 830 points,Adafruit 239,1528-239-ND,1,9.55,9.55,yes 26 Dec: 1381,https://www.digikey.ca/en/products/detail/adafruit-industries-llc/239/7244929,bring-up
+DigiKey.ca,"Copper foil tape, conductive adhesive, 6 mm x 5 m",Adafruit 3483,1528-3483-ND,1,7.45,7.45,yes 26 Dec: 34 (the 15 m roll 1128 is not stocked),https://www.digikey.ca/en/products/detail/adafruit-industries-llc/3483/9745247,"touch pads, both clocks"
+Good Display (buyepaper.com),"4.2 in e-paper GDEY042T81, bare (no touch, no front light): pick 'EPD with adapter board'",GDEY042T81 + DESPI-C02,,2,25.00,50.00,partly: panel USD 12.42 and 296 in stock; adapter option price not shown,https://www.buyepaper.com/products/42-inch-e-paper-display-morochrome-spi-e-ink-for-digital-price-tags-gdey042t91-578,screen and adapter for each clock; the page's address says t91 but the product is GDEY042T81
+Good Display (buyepaper.com),Shipping from China,,,1,25.00,25.00,estimate: shown at checkout,,
+AliExpress,"BQ25895 charger board (2 A+, 5 V boost)",BQ25895 module,,2,9.00,18.00,NO: pick a listing,https://www.aliexpress.com/w/wholesale-bq25895-module.html,clocks 1 and 2
+AliExpress,"40 mm speaker 4 ohm 3 W, no deeper than 10 mm (two different listings)",40 mm thin speaker,,2,4.00,8.00,NO: pick listings,https://www.aliexpress.com/w/wholesale-40mm-speaker-4-ohm-3w-thin.html,loudness test; the case box is 13 mm deep
+AliExpress,SK6812 mini-E RGB strip,SK6812 mini-E,,1,3.00,3.00,NO: pick a listing,https://www.aliexpress.com/w/wholesale-sk6812-mini-e-strip.html,"top lights, both clocks"
+AliExpress,SK6812 RGBW 5050 on small boards,SK6812 RGBW,,1,3.00,3.00,NO: pick a listing,https://www.aliexpress.com/w/wholesale-sk6812-rgbw-5050-board.html,"back glow, both clocks"
+AliExpress,SHT40 temperature and humidity board,SHT40 module,,1,3.00,3.00,NO: pick a listing,https://www.aliexpress.com/w/wholesale-sht40-module.html,clock 1 (Adafruit 4885 out of stock until March)
+Rotor Village,18650 cell about 3000 mAh,Samsung 30Q,,4,8.00,32.00,NO,https://www.rotorvillage.ca/search?q=samsung+30q,two per clock
 Rotor Village,Shipping,,,1,12.00,12.00,estimate,,
+RobotShop.ca,Mini pushbutton power switch,Pololu 2808,,2,8.00,16.00,NO,https://ca.robotshop.com/search?q=pololu+2808,hidden power off (R-58)
 RobotShop.ca,Shipping,,,1,10.00,10.00,estimate,,
-Amazon.ca or local,Wires; JST connectors; M2.5 screws and heat-set inserts; grip strips,,,1,10.00,10.00,estimate,,clock 1 small parts
+Metal Supermarkets Kelowna,"Hot-rolled mild steel flat bar 1/4 x 1 in, ask for it cut: 2 pieces 88 mm and 6 pieces 30 mm (or one 12 in piece)",,,1,15.00,15.00,estimate: call for price,https://www.metalsupermarkets.com/location/kelowna,floor plate and block for both clocks
+Amazon.ca or local,"Wires, JST connectors, M2.5 screws and heat-set inserts, grip strips",,,1,10.00,10.00,estimate,,clock 1 small parts

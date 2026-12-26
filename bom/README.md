@@ -22,21 +22,35 @@ The target is CAD 130–200 per clock. The e-paper clock meets it with the savin
 Tools, the breadboard spares bought for risk reduction (second charger board, spare speaker), and shipping where an order falls under a free-shipping threshold.
 
 ## First order: breadboard (checked 2026-12-26)
-`A1-breadboard-order.csv`: exact parts, links and a `checked` column. Everything that would otherwise pay shipping twice is in this order (owner, 2026-12-26). About **CAD 353** with shipping: DigiKey.ca 132 (free shipping at CAD 100 or more, CAD 15 below), Good Display 91 (two panels, two adapters, shipping), Rotor Village 44, AliExpress 35, RobotShop.ca 26, steel 15, small parts 10.
+`A1-breadboard-order.csv`: exact parts with product pages, and a `checked` column. Everything that would otherwise pay shipping twice is in this order (owner, 2026-12-26). About **CAD 336** with shipping: DigiKey.ca 131 (free shipping at CAD 100 or more, CAD 15 below), Good Display 75 (two GDEY042T81 panels with adapters, shipping), Rotor Village 44, AliExpress 35, RobotShop.ca 26, Metal Supermarkets Kelowna 15, small parts 10.
 
-Changes from the PDR list after checking stock: FeatherS3 is now the [D] version (Adafruit 6399; 5399 is obsolete). Screens and adapters come from Good Display (the Adafruit ones are out of stock until March). Clock 1 uses a generic SHT40 from AliExpress (Adafruit 4885 out of stock until March). The lights rail is switched by a third IRLB3813 instead of a load switch board. Cells use two single holders wired in parallel. The speaker must be no deeper than about 10 mm (the box is 13 mm deep).
+Notes: the Good Display page address says "t91" but the product is GDEY042T81; choose "EPD with adapter board". The IRLB3813PBF is rated at a 4.5 V gate; with a 2.35 V worst-case threshold it fully carries the sub-amp LED currents at the ESP32's 3.3 V (use 100 ohm gate and 10 k pull-down resistors). Copper tape is the 5 m roll (3483): the 15 m roll is not stocked. The Keystone 1043 has PC pins: solder short wires to them.
 
-DigiKey bulk add (part numbers known): 1528-5580-ND x1, 1528-1696-ND x1, 1528-2873-ND x2, 1528-4210-ND x3. Search the rest by manufacturer number: Adafruit 6399, 2809, 1957, 1954, 239, 1128; Keystone 1043 x2; Infineon IRLB3813PBF x3.
+DigiKey bulk add (quantity, DigiKey part number):
+```
+1,1528-6399-ND
+1,1528-5580-ND
+1,1528-1516-ND
+1,1528-1696-ND
+2,1528-2873-ND
+2,36-1043-ND
+3,1528-4210-ND
+1,1528-1967-ND
+1,1528-1964-ND
+3,IRLB3813PBF-ND
+1,1528-239-ND
+1,1528-3483-ND
+```
 
-Steel: one mild steel flat bar 1/4 x 1 in (6.35 x 25.4 mm), 12 in or 36 in. Floor plate 88 mm long; block = three 30 mm pieces stacked. About 180 mm per clock.
+Steel: Metal Supermarkets Kelowna, hot-rolled mild steel flat bar 1/4 x 1 in, cut to 2 pieces 88 mm and 6 pieces 30 mm (floor plate and three-piece block for each clock).
 
 ## Both clocks (2026-12-26)
 | Order | CAD |
 |---|---|
-| Today (everything that would ship twice) | about 353 |
+| Today (everything that would ship twice) | about 336 |
 | Clock 1 case and light guide (after the fit check) | about 43 |
 | Clock 2: DigiKey boards about 108 (ships free), case and light guide 43, small parts 10 | about 161 |
-| **Both clocks** | **about 557** (clock 1 about 269, clock 2 about 274, breadboard gear 15) |
+| **Both clocks** | **about 540** (clock 1 about 260, clock 2 about 265, breadboard gear 15) |
 
 Clock 2's main board and other DigiKey boards wait until clock 1 works: they are the parts most likely to change, and that order is over CAD 100 so it ships free. Its case and light guide wait for clock 1's fit check.
 

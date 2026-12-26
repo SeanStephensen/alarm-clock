@@ -15,7 +15,7 @@ ELEC011,Q2-3,"Front-light PWM: 2 x IRLB3813PBF, 100 ohm and 10 k resistors",1,Di
 ELEC012,U7,MAX98357A amplifier (Adafruit 3006),1,DigiKey.ca,1528-1696-ND,9.55,9.55,5,active,generic MAX98357A (CAD 3),,
 ELEC013,LS1,"Speaker Same Sky CMS-40504N-L152A, 40 mm, 5 mm deep, 4 ohm 2 W",1,DigiKey.ca,2223-CMS-40504N-L152A-ND,10.70,10.70,10,active,any 36-45 mm driver,,80 dB at 1 m to measure (R-25)
 ELEC014,U8,LIS3DH accelerometer (Adafruit 2809),1,DigiKey.ca,1528-1516-ND,7.45,7.45,5,active,generic LIS3DH (CAD 2),,Push pull rock (R-44)
-ELEC015,U9,PCF8523 RTC board and coin cell,1,Adafruit via DigiKey.ca,5189,9.00,9.00,5,active,ESP32 RTC plus NTP (CAD 0),,Optional: cells keep the ESP32 RTC alive
+ELEC015,U9,PCF8523 RTC board (Adafruit 5189) plus CR1220 coin cell (local),1,DigiKey.ca,1528-5189-ND,7.94,9.50,5,active,ESP32 RTC plus NTP (CAD 0),,Keeps time through a battery swap (R-07); owner approved 2026-12-26
 ELEC016,U10,SHT45 temperature board (Adafruit 5665),1,DigiKey.ca,1528-5665-ND,18.72,18.72,5,active,generic SHT40 (CAD 3),,
 ELEC017,J1,USB-C breakout (Adafruit 4090),1,DigiKey.ca,1528-2873-ND,4.44,4.44,5,active,any USB-C sink breakout,,Mid-mount behind the back pocket
 ELEC018,U11,Push-button power switch (Adafruit 1400) with RC for a 2 s hold,1,DigiKey.ca,1528-1811-ND,8.96,8.96,7,active,MOSFET latch circuit,,Hidden power-off and reboot (R-58)

@@ -28,7 +28,7 @@ Tools, the breadboard spares bought for risk reduction (second charger board, sp
 |---|---|---|
 | 1 now | DigiKey: main board, motion sensor, amp, speaker, lights, tape, MOSFETs, resistors, level shifter, cables, breadboard gear (ships free, over CAD 100) | 146 |
 | 2 by 15 Jan | Good Display: two screens with adapters, before Chinese New Year; ships from China, plus GST and a possible courier fee | 75 |
-| 3 with clock 2's DigiKey order | Gauge, USB-C, holders, fuses, temperature sensor, charger, boost, two power switches (Adafruit 1400, back about 2 Feb). Alone this is CAD 97, under the free-shipping line, so it goes with clock 2's boards | 97 |
+| 3 with clock 2's DigiKey order | Gauge, USB-C, holders, fuses, temperature sensor, charger, boost, two power switches (Adafruit 1400, back about 2 Feb), and the clock-keeping board (ELEC015, approved 26 Dec). About CAD 105, so it now ships free on its own too; still best with clock 2's boards | 105 |
 | 4 later | Cells (the owner's own if they pass the checks), steel, screws and inserts | 57 |
 
 DigiKey import files (Quantity, Part Number, Customer Reference = product + BOM number for traceability): `digikey-stage1.csv`, `digikey-stage3.csv`.

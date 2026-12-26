@@ -6,7 +6,7 @@ import vak
 from balance_check import profile
 from package import PARTS
 
-G = (19.5, 31.1)          # from package.py
+G = (19.8, 31.4)          # from package.py
 S = 5.0                   # px per mm
 COL = {'screen': '#9DB8D2', 'cell': '#A9C9A4', 'speaker': '#CDB0C9', 'board': '#E6C98A',
        'USB': '#6E6E6E', 'lights': '#F0C46A', 'steel': '#9A9A9A', 'floor': '#E9E1D2'}
@@ -17,6 +17,7 @@ SHORT = {  # part name -> (label, colour, behind the section?)
  'MCU board (FeatherS3)': ('MCU board', 'board', 0),
  'charger board (BQ25895)': ('2 A charger board', 'board', 0),
  'amp + IMU + gauge + RTC + sensor boards': ('amp, motion, gauge, clock, temp boards', 'board', 0),
+ 'speaker rear chamber, in the 45 deg top back corner': ('speaker rear chamber (extra room)', 'speaker', 0),
  'USB-C breakout (mid-mount), behind the speaker': ('USB-C port, mid-mount', 'USB', 0),
  '7 lights strip under the top': ('7 lights under the pads', 'lights', 0),
  'steel between the cells': ('steel block between the cells', 'steel', 0),
@@ -57,7 +58,7 @@ def draw(ang, fn):
     g = T(G)
     o.append(f'<line x1="{g[0]:.1f}" y1="{g[1]:.1f}" x2="{g[0]:.1f}" y2="{base}" stroke="#B5523B" stroke-width="2" stroke-dasharray="6 4"/>')
     o.append(f'<circle cx="{g[0]:.1f}" cy="{g[1]:.1f}" r="7" fill="#B5523B" stroke="#fff" stroke-width="2"/>')
-    labels.append((g, 'centre of weight (540 g)'))
+    labels.append((g, 'centre of weight (543 g)'))
     # leader labels down the right side, sorted by height
     labels.sort(key=lambda t: t[0][1])
     lx = max(T(p)[0] for p in P) + 50; n = len(labels); top, bot = 40, base - 10

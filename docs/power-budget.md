@@ -13,7 +13,7 @@ Status: first estimate, 2026-12-25, from the parts in elec/ARCHITECTURE.md. Data
 | Touch hints on the 7 lights (a few seconds a day) | 1 |
 | **Total** | **about 79** |
 
-**About 9 weeks between charges** (5,100 / 79). With a soft glow for an hour every night (about 0.1 W, +32 mAh a day): **about 6 to 7 weeks**. A kitchen or desk clock with no sunrise lasts several months.
+**About 9 weeks between charges** (5,100 / 79). With a soft glow for an hour every night (about 0.1 W, +32 mAh a day): **about 6 to 7 weeks**. A kitchen or desk clock with no sunrise lasts several months. The back glow (R-36b, 2 LEDs at mid brightness, about 30 mA at 5 V) during a 30-minute sunrise adds about 20 mAh a day: **about 7 weeks**. Left on all night it roughly halves the time.
 
 R-51 (at least 3 weeks with a daily sunrise) is met with a wide margin. The earlier "4 to 5 weeks" figure was conservative; keep quoting "about a month or more" until the breadboard is measured.
 

@@ -28,6 +28,8 @@ PARTS = {
  'charger board (BQ25895)': (-15, 15, 16, 22, 39, 62, 6),
  'amp + IMU + gauge + RTC + sensor boards': (-15, 15, 23, 29, 39, 76, 14),
  'speaker rear chamber, in the 45 deg top back corner': (-21, 21, 44, 49.5, 45, 62, 3),
+ 'back glow LED left (RGBW 5050 on 10 mm board, facing back)': (-33, -23, 47.5, 49.6, 41, 51, 1),
+ 'back glow LED right (RGBW 5050 on 10 mm board, facing back)': (23, 33, 47.5, 49.6, 41, 51, 1),
  'USB-C breakout (mid-mount), behind the speaker': (-9, 9, 45.5, 51.5, 35.5, 43.5, 3),
  '7 lights strip under the top': (-16, 16, 15, 23, 80, 82, 3),
  'steel between the cells': steel(-15, 15, 9, 27, 8, 33),

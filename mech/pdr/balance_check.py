@@ -46,5 +46,5 @@ def analyse(top,G,m):
     out['flat_offset_mm']=round((g[0]-(a[0]+b[0])/2),1)
     return out
 if __name__=='__main__':
-    for top,G,m in (('slope',(19.8,31.4),543),):
+    for top,G,m in (('slope',(19.9,31.4),545),):
         print(top, analyse(top,G,m))

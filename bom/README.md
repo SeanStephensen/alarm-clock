@@ -21,8 +21,14 @@ The target is CAD 130–200 per clock. The e-paper clock meets it with the savin
 ## Not counted
 Tools, the breadboard spares bought for risk reduction (second charger board, spare speaker), and shipping where an order falls under a free-shipping threshold.
 
-## First order: breadboard (PDR, 2026-12-26)
-`A1-breadboard-order.csv`: the parts to prove the risky blocks on a breadboard before the case is printed. About **CAD 256** before shipping (DigiKey.ca 184, AliExpress 24, Rotor Village 32, RobotShop.ca 16), with two e-paper panels (one spare), and the cells and power switch doubled for a second clock to save shipping later. Screens come from DigiKey.ca (Adafruit 6381, a Good Display 4.2 in SSD1683 panel, same size and controller as the GDEY042T81), so nothing ships from China except the AliExpress parts. Fallbacks if the panel is out of stock: Good Display GDEY042T81 from buyepaper.com, or the Waveshare raw panel from RobotShop.ca (on demand). Adafruit boards are kept for this first build: consistent quality, so a fault points at the design. Not in this order: the separate RTC (dropped), steel, light-guide acrylic and the printed case, which come once the breadboard works (about CAD 50 more). Assumes the studio soldering iron and multimeter.
+## First order: breadboard (checked 2026-12-26)
+`A1-breadboard-order.csv`: exact parts, links and a `checked` column (prices and stock read on 2026-12-26 where it says yes; the rest to check in the cart). About **CAD 306** with Good Display shipping and the steel: DigiKey.ca 128, Good Display 83 (two panels, adapter, shipping), AliExpress 32, Rotor Village 32, RobotShop.ca 16, steel 15.
+
+Changes from the PDR list after checking stock: FeatherS3 is now the [D] version (Adafruit 6399; 5399 is obsolete), CAD 47. The Adafruit 6381 panel and 4224 adapter are out of stock at DigiKey until March, so both screens and the adapter come from Good Display. The SHT40 board is out of stock until March and is not a risk item: it waits for the next order. Cells use two single holders wired in parallel (2-cell holders are wired in series). The speaker must be no deeper than about 10 mm to fit the 13 mm box, which rules out the usual 20 mm deep 40 mm drivers.
+
+DigiKey bulk add (part numbers known): 1528-5580-ND x1, 1528-1696-ND x1, 1528-2873-ND x2, 1528-4210-ND x3. Search the rest by manufacturer number: Adafruit 6399, 2809, 1957, 1954, 239, 1128; Keystone 1043 x2; Infineon IRLB3813PBF x2.
+
+Steel: one mild steel flat bar 1/4 x 1 in (6.35 x 25.4 mm), 12 in or 36 in, from a hardware store. Floor plate 88 mm long (about 111 g); block = three 30 mm pieces stacked (about 114 g). About 180 mm per clock.
 
 ## First clock, real total (2026-12-26)
 | | CAD |

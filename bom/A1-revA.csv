@@ -20,7 +20,7 @@ ELEC016,U10,SHT45 temperature board (Adafruit 5665),1,DigiKey.ca,1528-5665-ND,18
 ELEC017,J1,USB-C breakout (Adafruit 4090),1,DigiKey.ca,1528-2873-ND,4.44,4.44,5,active,any USB-C sink breakout,,Mid-mount behind the back pocket
 ELEC018,U11,Push-button power switch (Adafruit 1400) with RC for a 2 s hold,1,DigiKey.ca,1528-1811-ND,8.96,8.96,7,active,MOSFET latch circuit,,Hidden power-off and reboot (R-58)
 ELEC019,E1-3,Copper foil tape 6 mm (Adafruit 3483),1,DigiKey.ca,1528-3483-ND,1.50,1.50,5,active,,Cu,
-MECH002,ST1,Steel block 30 x 18 x 25 mm and floor plate 88 x 27 x 6 mm,1,local metal supplier (Vernon),mild steel flat bar,8.00,8.00,3,active,,steel,Fitted last; trimmed to real weight
+MECH002,ST1,Steel: block 30 x 18 x 25 mm, floor plate 88 mm of 1/4 x 7/8 in, strip 88 mm of 1/8 x 1/4 in, 2 side bars 20 mm of 1/4 x 1/2 in,1,Metal Supermarkets Kelowna,mild steel flat bar,12.50,12.50,3,active,,steel,Fitted last; trimmed to real weight
 MECH003,CS1,Printed case (recycled PETG; light colour),1,print service or friend,custom,35.00,35.00,10,custom,,rPETG,About 100 g
 HW002,MISC,Wiring; JST connectors; M2.5 screws and heat-set inserts; grip strips,1,DigiKey.ca / local,mixed,10.00,10.00,5,active,,mixed,
 ELEC020,U12,Level shifter 3.3 V to 5 V for LED data (TI SN74AHCT125N),1,DigiKey.ca,296-4655-5-ND,1.60,1.60,5,active,74HCT125,,LED data at 5 V

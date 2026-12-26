@@ -14,9 +14,8 @@ SHELL_G = 100.0                   # printed PETG case, 2-2.4 mm walls, estimate
 
 # name: (x0, x1, y0, y1, z0, z1, grams)
 STEEL = 7.85e-3                   # g per mm3
-COPPER = 8.96e-3                  # g per mm3
-def steel(x0, x1, y0, y1, z0, z1, rho=STEEL):
-    return (x0, x1, y0, y1, z0, z1, round((x1-x0)*(y1-y0)*(z1-z0)*rho))
+def steel(x0, x1, y0, y1, z0, z1):
+    return (x0, x1, y0, y1, z0, z1, round((x1-x0)*(y1-y0)*(z1-z0)*STEEL))
 
 # The two panels of R-31 with 0.3 mm holder clearance top and bottom. The 91.0 x 77.0 mm
 # e-paper is the taller one; the 94.8 x 75.2 mm memory LCD is wider, so the folded ends
@@ -51,15 +50,19 @@ PARTS = {
  # Adafruit 5189 RTC (25.4 x 17.8 mm), flat on top of the steel between the cells, coin
  # cell facing the front cell bay side so it can be swapped when the case is opened (R-70)
  'RTC board + CR1220 (ELEC015)': (-12.7, 12.7, 9.5, 27.3, 33.5, 38.5, 3),
- # Floor weight in copper (denser than steel), stepped so the screen bottom fits in front:
- # 6 mm thick behind the screen, 3 mm thick under it. Steel here moves the centre of
- # weight up and back enough to give a weak third rest near 70 deg.
- 'floor plate, copper 6 mm, enclosed on a 2 mm printed floor': steel(-44, 44, 7.4, 29, 2, 8, COPPER),
- 'floor strip, copper 3 mm, under the screen': steel(-44, 44, 2, 7.4, 2, 5, COPPER),
+ # Floor weight, all mild steel from standard flat bar (owner prefers steel, 2026-12-26):
+ # a 1/4 x 7/8 in plate behind the screen, a 1/8 x 1/4 in strip under it, and two
+ # 1/4 x 1/2 in bars beside the cells (outboard), low down. The printed floor under them
+ # is 1.65 mm. Gives both rests with more margin than the copper version, no third rest.
+ 'steel floor plate 1/4 x 7/8 in, 88 mm long': steel(-44, 44, 8.35, 30.55, 1.65, 8.0),
+ 'steel floor strip 1/8 x 1/4 in under the screen, 88 mm long': steel(-44, 44, 2.0, 8.35, 1.65, 4.83),
+ 'steel side bar left 1/4 x 1/2 in, 20 mm long': steel(-44.35, -38, 9, 29, 8, 20.7),
+ 'steel side bar right 1/4 x 1/2 in, 20 mm long': steel(38, 44.35, 9, 29, 8, 20.7),
  'wiring, screws, feet': None,     # spread, counted at the case centre
 }
-THIN_EXTRA = {'floor plate, copper 6 mm, enclosed on a 2 mm printed floor': 1.2,
-              'floor strip, copper 3 mm, under the screen': 1.2}   # plate sits on the printed floor (z 0-2), hidden
+THIN_EXTRA = {n: 1.2 for n in ('steel floor plate 1/4 x 7/8 in, 88 mm long',
+              'steel floor strip 1/8 x 1/4 in under the screen, 88 mm long',
+              'steel side bar left 1/4 x 1/2 in, 20 mm long', 'steel side bar right 1/4 x 1/2 in, 20 mm long')}   # plate sits on the printed floor (z 0-2), hidden
 WIRING_G = 20.0
 
 THIN = {'screen + holder (either panel)': 0.8}     # the 94.8 mm memory LCD leaves about 1 mm

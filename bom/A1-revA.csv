@@ -1,0 +1,25 @@
+pn,ref,part,qty,supplier,sku,unit_cad,landed_cad,lead_days,lifecycle,second_source,material,notes
+ELEC001,U1,Unexpected Maker FeatherS3 (ESP32-S3 16 MB flash 8 MB PSRAM),1,DigiKey.ca / Tindie,FeatherS3,33.00,33.00,5,active,ESP32-S3-DevKitC-1-N16R8 (CAD 22; higher idle current),,Low deep-sleep current; touch pins
+ELEC002,U2,BQ25895 charger board (2 A+ switching; power path; 5 V boost),1,AliExpress,generic,8.00,9.00,20,active (chip),Adafruit BQ24074 (CAD 21; 1.5 A linear),,Risk 1: buy two early
+ELEC003,U3,MAX17048 fuel gauge board,1,Adafruit via DigiKey.ca,5580,8.20,8.20,5,active,generic MAX17048 board (CAD 3),,Battery level (R-57)
+ELEC004,BT1-2,18650 cell about 3000 mAh (one batch),2,Rotor Village,Samsung 30Q,8.00,8.00,3,active,Molicel P28A,Li-ion,Hand-swappable (R-71)
+HW001,BH1,2 x 18650 holder (parallel),1,DigiKey.ca,Keystone 1048P or similar,3.00,3.00,5,active,any 2-cell holder,,
+ELEC005,D1-7,SK6812 mini RGB lights (7 on a short strip),1,AliExpress,SK6812 mini-E strip,3.00,3.00,20,active,WS2812B-2020,,Top lights under the pads
+ELEC006,D8-9,SK6812 RGBW 5050 on 10 mm boards (back glow),2,AliExpress,SK6812 RGBW,1.00,1.00,20,active,WS2812B 5050,,R-36b
+ELEC007,Q1,Load switch for the 5 V lights rail,1,DigiKey.ca,TPS22918 board or P-MOSFET,2.00,2.00,5,active,any logic-level P-MOSFET,,No idle draw from the LEDs
+ELEC008,U4,4.2 in e-paper panel 400x300 (screen A),1,Good Display / buyepaper,GDEY042T81,21.00,26.00,15,active,Waveshare 4.2 in raw panel,,Swappable with screen B in one holder (R-31)
+ELEC009,U5,E-paper SPI driver board,1,Good Display / Waveshare,DESPI-C02 or e-Paper Driver HAT,8.00,8.00,15,active,Waveshare driver HAT,,
+ELEC010,U6,Sharp LS044Q7DH01 4.4 in memory LCD (screen B; second clock only),0,DigiKey.ca,LS044Q7DH01,106.00,106.00,5,active,none at this size,,Counted separately below the e-paper total
+MECH001,LG1,Front light guide (laser-cut acrylic with etched dots) and warm plus cool side LEDs,1,local laser shop / DigiKey.ca,custom,8.00,8.00,10,custom,stock front-lit panel (single white; fails R-22),PMMA,Tunable white only (R-22)
+ELEC011,Q2-3,Front-light PWM driver (2 logic-level MOSFETs and resistors),1,DigiKey.ca,AO3400 x2,3.00,3.00,5,active,constant-current driver board,,20 kHz+ flicker-free (R-22)
+ELEC012,U7,MAX98357A I2S amplifier board,1,Adafruit via DigiKey.ca,3006,8.20,8.20,5,active,generic MAX98357A (CAD 3),,
+ELEC013,LS1,40 mm 3 W 4 ohm full-range speaker,1,DigiKey.ca / AliExpress,generic,5.00,5.00,10,active,any 36-45 mm driver,,80 dB at 1 m to measure (R-25)
+ELEC014,U8,LIS3DH accelerometer board,1,Adafruit via DigiKey.ca,2809,6.80,6.80,5,active,generic LIS3DH (CAD 2),,Push pull rock (R-44)
+ELEC015,U9,PCF8523 RTC board and coin cell,1,Adafruit via DigiKey.ca,5189,9.00,9.00,5,active,ESP32 RTC plus NTP (CAD 0),,Optional: cells keep the ESP32 RTC alive
+ELEC016,U10,SHT40 temperature and humidity board,1,Adafruit via DigiKey.ca,4885,8.20,8.20,5,active,generic SHT40 (CAD 3),,
+ELEC017,J1,USB-C power breakout with mounting holes,1,DigiKey.ca,generic,4.00,4.00,5,active,any USB-C sink breakout,,Mid-mount behind the back pocket
+ELEC018,U11,Pushbutton power controller and hidden button,1,Pololu via RobotShop.ca,2808 mini pushbutton switch,7.00,8.00,7,active,MOSFET latch circuit,,Hidden power-off and reboot (R-58)
+ELEC019,E1-3,Touch pads (copper foil inside the top) and wires,1,DigiKey.ca,copper tape,2.00,2.00,5,active,,Cu,
+MECH002,ST1,Steel block 30 x 18 x 25 mm and floor plate 88 x 27 x 6 mm,1,local metal supplier (Vernon),mild steel flat bar,8.00,8.00,3,active,,steel,Fitted last; trimmed to real weight
+MECH003,CS1,Printed case (recycled PETG; light colour),1,print service or friend,custom,35.00,35.00,10,custom,,rPETG,About 100 g
+HW002,MISC,Wiring; JST connectors; M2.5 screws and heat-set inserts; grip strips,1,DigiKey.ca / local,mixed,10.00,10.00,5,active,,mixed,

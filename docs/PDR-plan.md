@@ -14,4 +14,7 @@ Stage 2 continues after the concept review (approved 2026-12-25). The PDR closes
 | 7 | **Risk list** with the risk-reduction parts worth buying early. | Claude | No |
 | 8 | **PDR review** (docs/reviews/PDR.md, a short deck): approve the architecture, the parts list and the cost; confirm the licence (studio #69). | Owner | Yes, one review |
 
+## Done so far (2026-12-26)
+Parts and block diagram (elec/ARCHITECTURE.md), power budget (docs/power-budget.md), packaging and balance (mech/pdr/), trade studies (docs/trade-studies.md), firmware outline (docs/firmware-outline.md), BOM and cost (bom/), risks (docs/risks.md). Left: the PDR review.
+
 Nothing is ordered before the PDR. After it, stage 3 buys the parts and builds the first clock, which runs the checks listed in docs/reviews/CONCEPT.md.

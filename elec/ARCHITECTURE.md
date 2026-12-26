@@ -39,7 +39,7 @@ flowchart LR
 | Load switch | TPS22918 or a small P-MOSFET board | Any logic-level P-MOSFET | 1–2 | Lights draw about 7 mA dark without it. |
 | Front-light driver | Two PWM channels at 20 kHz+ through logic-level MOSFETs, warm and cool LED strings | Constant-current driver board per channel | 3–8 | Flicker-free dimming to near zero (R-22). Depends on the screen trade study. |
 | Amplifier | MAX98357A I2S board (Adafruit 3006) | NS4168 / MAX98360 boards | 6 | 3 W class D. |
-| Speaker | 40 mm full-range, 3–4 W, no deeper than about 10 mm (the box is 13 mm deep), sealed back box | Any 36–45 mm 4 ohm driver | 5–10 | 80 dB at 1 m to be measured (R-25). |
+| Speaker | Same Sky CMS-4049-28S, 40 mm, 8 ohm 2 W, 4.9 mm deep, about 86 dB at 1 m (backup CMS-40504N-L152A), sealed back box | Any 36–45 mm 4 or 8 ohm driver no deeper than 10 mm | 5–10 | 80 dB at 1 m to be measured (R-25). |
 | Accelerometer | LIS3DH board (Adafruit 2809) | LIS2DH12 / BMA400 | 5 | Wake on motion; tells rock from knock. |
 | RTC | PCF8523 or DS3231 board with coin cell | ESP32 internal RTC plus NTP | 5–14 | Keeps time through a dead battery. |
 | Temp/humidity | SHT40 board | SHT31 | 6 | Vent on the back, away from heat. |

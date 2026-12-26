@@ -5,7 +5,8 @@
 |---|---|---|
 | Clock firmware | Each clock (ESP32-S3, Arduino-ESP32 or ESP-IDF) | Screen, lights, sound, touch, motion, power; rings alarms on its own from its last sync (R-03) |
 | Alarm system | Shared by all clocks: one clock acts as leader, or a small home server later | Holds alarm events, reads calendars, sends each clock its part of each alarm |
-| Settings web page | Served by each clock (R-05) | Alarms, calendars, sounds, lights, screen layouts, input mapping; no app, no .exe |
+| iPhone app | Owner's phone (R-05, decided 2026-12-26) | Alarms, calendars, sounds, lights, screen layouts, input mapping, pairing; no account, no .exe |
+| Basic setup page (proposal) | Served by each clock | Wi-Fi, pairing and alarms in any browser, so a clock works without the app |
 | Calendar reader | Alarm system | ICS links (Outlook, iCloud shared); same approach as Lim (shared lesson) |
 
 ## Clock firmware blocks

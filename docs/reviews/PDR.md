@@ -1,6 +1,6 @@
 # Preliminary design review: approved
 
-Date: 2026-12-26. Result: **approved by the owner, 2026-12-26**, option "Approve, e-paper first": buy the breadboard parts now and build the e-paper clock first; add the memory LCD clock once the first one works (R-31's in-person screen choice still happens). Deck: [Vak PDR](https://docs.google.com/presentation/d/1zjAwlRGjW3gOyZ-mUwT4Vl4gFHpw2ckOF3-VfRcoZ9Q).
+Date: 2026-12-26. Result: **approved by the owner, 2026-12-26**, option "Approve, e-paper first": buy the breadboard parts now and build one e-paper clock first. Owner, same day: "Yea 1 e paper to start. If build goes well we'll do a 2nd unit"; which screen the second unit gets is still open (R-31). Deck: [Vak PDR](https://docs.google.com/presentation/d/1zjAwlRGjW3gOyZ-mUwT4Vl4gFHpw2ckOF3-VfRcoZ9Q).
 
 ## Approved
 | Area | Result | Where |

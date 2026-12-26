@@ -20,3 +20,6 @@ The target is CAD 130–200 per clock. The e-paper clock meets it with the savin
 
 ## Not counted
 Tools, the breadboard spares bought for risk reduction (second charger board, spare speaker), and shipping where an order falls under a free-shipping threshold.
+
+## First order: breadboard (PDR, 2026-12-26)
+`A1-breadboard-order.csv`: the parts to prove the risky blocks on a breadboard before the case is printed. About **CAD 189** before shipping (DigiKey.ca 107, Good Display 34, AliExpress 24, Rotor Village 16, RobotShop.ca 8). Adafruit boards are used here for speed; the generic savings apply to later clocks. Shipping: Good Display ships from China (allow about CAD 15–25); check DigiKey.ca's free-shipping threshold. Not in this order: the separate RTC (dropped), steel, light-guide acrylic and the printed case, which come once the breadboard works (about CAD 50 more). Assumes the studio soldering iron and multimeter.

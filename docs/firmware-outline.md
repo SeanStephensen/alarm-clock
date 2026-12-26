@@ -10,7 +10,7 @@
 
 ## Clock firmware blocks
 - **Inputs**: three touch pads (tap, double, hold, swipe across), rest position (upright, 45°), push, pull, rock, knock. Every input maps to any action in software, per clock (R-41).
-- **Outputs**: screen layouts as data (changeable after the build), 7 top lights, 2 back glow LEDs, tunable white front light (sunrise curves), sounds from flash (Opus or MP3).
+- **Outputs**: screen layouts as data (changeable after the build), 7 top lights, 2 back glow LEDs, tunable white front light (sunrise curves), sounds from flash (Opus or MP3). The amplifier's output is capped in software at the speaker's 2 W rating (MAX98357A at 5 V can give about 3 W into 4 ohm).
 - **Power**: deep sleep between screen updates; 5 V boost and lights rail off when dark; battery level from the gauge (R-57); watchdog plus the hidden hardware power-off (R-58).
 - **Network**: Wi-Fi sync on a schedule; mDNS name per clock; clocks talk over the LAN; updates over Wi-Fi with two app slots so a bad update rolls back.
 - **Time**: NTP when online; ESP32-S3 clock (or the RTC board) when not.

@@ -12,7 +12,7 @@ flowchart LR
   CHG --> SYS[System rail 3.5-4.2 V]
   SYS --> LDO[3.3 V on the MCU board]
   SYS --> BOOST[5 V boost]
-  BOOST --> SW1[Load switch] --> LEDS[7 addressable lights]
+  BOOST --> SW1[Load switch] --> LEDS[7 addressable lights] --> BG[2 back glow LEDs]
   BOOST --> FL[Front-light driver, warm + cool, high-frequency PWM]
   FL --> SCR[Screen front light]
   LDO --> MCU[ESP32-S3 board, 16 MB flash, 8 MB PSRAM]
@@ -35,6 +35,7 @@ flowchart LR
 | Fuel gauge | MAX17048 board (Adafruit 5580) | LC709203F board | 6 | Battery level for R-57. |
 | Cells | 2 x 18650, about 3,000 mAh each, from one batch, in a holder | Any brand-name 18650 | 10–15 | Swappable by hand (R-71). |
 | Lights | 7 x SK6812 mini (or 2020 size) on a short strip | WS2812B-2020 | 3 | Need 3.7 V or more: run from 5 V. |
+| Back glow | 2 x SK6812 RGBW 5050 on 10 mm boards, one each side of the speaker, facing back through a 0.8 mm skin; chained after the 7 lights | WS2812B 5050 (RGB only, no warm white) | 2–4 | Washes the wall behind the clock (R-36b). Warm white channel for the sunrise. Same load switch, so no idle draw. |
 | Load switch | TPS22918 or a small P-MOSFET board | Any logic-level P-MOSFET | 1–2 | Lights draw about 7 mA dark without it. |
 | Front-light driver | Two PWM channels at 20 kHz+ through logic-level MOSFETs, warm and cool LED strings | Constant-current driver board per channel | 3–8 | Flicker-free dimming to near zero (R-22). Depends on the screen trade study. |
 | Amplifier | MAX98357A I2S board (Adafruit 3006) | NS4168 / MAX98360 boards | 6 | 3 W class D. |

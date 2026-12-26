@@ -6,7 +6,7 @@ skip = []   # optional stages to hide, e.g. [3] for no risk-reduction prototypes
 
 [[criteria]]
 text = "Lessons review for the Concept phase done and shared"
-done = false
+done = true
 
 [[criteria]]
 text = "Breadboard parts and risk-reduction spares bought (owner orders)"
@@ -27,3 +27,9 @@ done = false
 [[criteria]]
 text = "Ready for detailed design: risks closed or a fallback chosen"
 done = false
+
+# Proposed 2026-12-26, owner to confirm: after the keyboard's gates (its TRR is Feb, MRR Apr 2027)
+[targets]
+CDR = "2027-04"
+TRR = "2027-06"
+MRR = "2027-08"

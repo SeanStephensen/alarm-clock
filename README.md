@@ -8,7 +8,7 @@ Vak is a family of identical alarm clocks for bedside, kitchen and desk, each wi
 **Stage 3: Risk-reduction prototypes.** Design review (PDR) approved on 2026-12-26 ([review](docs/reviews/PDR.md)): one e-paper clock first, a second unit if the build goes well. Next: order the breadboard parts, then bring up the breadboard.
 
 Stage checklist:
-- [ ] Lessons review for the Concept phase done and shared
+- [x] Lessons review for the Concept phase done and shared ([review](docs/reviews/LESSONS-concept.md))
 - [ ] Breadboard parts and risk-reduction spares bought (owner orders)
 - [ ] Charger, touch through 2 mm PETG on battery, accelerometer rests: working on the breadboard
 - [ ] Speaker measured at about 80 dB at 1 m in a printed box

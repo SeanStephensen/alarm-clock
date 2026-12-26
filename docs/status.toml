@@ -5,6 +5,10 @@ stage = 3
 skip = []   # optional stages to hide, e.g. [3] for no risk-reduction prototypes
 
 [[criteria]]
+text = "Lessons review for the Concept phase done and shared"
+done = false
+
+[[criteria]]
 text = "Breadboard parts and risk-reduction spares bought (owner orders)"
 done = false
 

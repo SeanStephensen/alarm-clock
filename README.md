@@ -5,14 +5,15 @@ Vak is a family of identical alarm clocks for bedside, kitchen and desk, each wi
 ![Project timeline](docs/timeline.svg)
 
 ## Where we are
-**Stage 2: Concept.** Brief approved at SRR on 2026-12-22 ([review](docs/reviews/SRR.md)). Concept review approved on 2026-12-25 ([review](docs/reviews/CONCEPT.md)). Next: PDR ([plan](docs/PDR-plan.md)).
+**Stage 3: Risk-reduction prototypes.** Design review (PDR) approved on 2026-12-26 ([review](docs/reviews/PDR.md)): one e-paper clock first, a second unit if the build goes well. Next: order the breadboard parts, then bring up the breadboard.
 
-Concept checklist:
-- [x] Concept review: 2–4 alternate concepts with option pricing, owner picks a direction
-- [x] Stand-and-rock balance and USB-C clearance checked by calculation (no dummy; proven on the first built clock)
-- [ ] Trade studies: screen (both prototypes), case material, tip damping, touch through the case; key parts selected
-- [ ] Risks listed, rough CAD and block diagram, cost estimate against CAD 130–200 per clock
-- [ ] Owner approves PDR
+Stage checklist:
+- [ ] Lessons review for the Concept phase done and shared
+- [ ] Breadboard parts and risk-reduction spares bought (owner orders)
+- [ ] Charger, touch through 2 mm PETG on battery, accelerometer rests: working on the breadboard
+- [ ] Speaker measured at about 80 dB at 1 m in a printed box
+- [ ] Front light guide even on the e-paper panel
+- [ ] Ready for detailed design: risks closed or a fallback chosen
 
 ## Documents
 | File | What |

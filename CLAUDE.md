@@ -13,7 +13,7 @@ A system of identical e-ink alarm clocks (bedside, kitchen, desk) with a built-i
 ## Status
 - Stage: 3 Risk-reduction prototypes (studio PROCESS.md)
 - Last gate passed: PDR (approved 2026-12-26, docs/reviews/PDR.md): e-paper clock first, memory LCD clock once it works.
-- Next step: buy the breadboard parts for the e-paper clock plus risk-reduction spares (docs/risks.md), bring up the breadboard, then print the case. Licence still to confirm (studio #69). Keyboard comes first where the two compete.
+- Next step: buy the breadboard parts for the e-paper clock plus risk-reduction spares (docs/risks.md), bring up the breadboard, then print the case. Keyboard comes first where the two compete.
 - Budget: Tier B picked, then cut: no custom PCB for personal v1. Off-the-shelf boards, about CAD 130–200 per clock, printed cases first, wood later.
 
 ## Key decisions (details in docs/decisions.md)
@@ -28,7 +28,7 @@ Search `docs/decisions.md` before asking the owner anything, and log every answe
 - 2026-12-21: The sunrise is the screen's own front light, a personal bedside glow (as Mudita Harmony 2), not a room lamp. Rectangular block sized by the 4-inch-class screen, cover flush with the casing.
 - 2026-12-18: Sleep-phase wake and vibration are out of v1.
 - 2026-12-18: Repo is public.
-- 2026-12-22: Licence lean (same as keyboard): design files personal use only, CC BY-NC-SA 4.0 proposed; firmware/software separate, still open. No LICENSE file until the design review confirms.
+- 2026-12-26: Licence: design files CC BY-NC-SA 4.0 (LICENSE); firmware/software licence chosen once there is code.
 - 2026-12-19: No custom PCB for personal v1; off-the-shelf boards, ESP32-S3 in every clock.
 - 2026-12-19: Battery powered; works while charging, USB-C port not on the bottom. 2026-12-23: USB-C charging only, no Qi/Qi2; port above the rear curve so the cable works upright and at 45°.
 - 2026-12-19: Sleep-and-wake device. All sounds, light colours, curves, timings and sequences are user-configurable software, not requirements. Hardware requirements: ~80 dB SPL at 1 m, clean at low volume; front-light sunrise (2026-12-21 change); warm/cool white screen light; RGB colour glow hidden behind the case skin (R-36), plus a back glow from 2 RGBW LEDs beside the speaker that washes the wall (R-36b, 2026-12-26); flicker-free dimming to near zero; storage for user sounds (16 MB flash, no SD slot: about 10–50 min of audio depending on format). Screen layouts also defined in software, changeable after build.

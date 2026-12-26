@@ -25,3 +25,6 @@ Concept checklist:
 | [docs/reviews/](docs/reviews/) | Gate review records |
 
 Stages and gates follow the studio process. The timeline is generated from `docs/status.toml`.
+
+## Licence
+Design files: [CC BY-NC-SA 4.0](LICENSE) (build one for yourself, not for sale). Firmware and software: licence to be chosen once there is code.

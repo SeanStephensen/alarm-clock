@@ -26,7 +26,7 @@ Gate that closed it: PDR, approved 2026-12-26. Status: **draft**; nothing under 
 ## What to change
 | # | Problem | Change | Where it goes | Agreed |
 |---|---|---|---|---|
-| 1 | Components not reviewed when picked | The owner reviews each one when it is chosen (exact part, price, shop, stock, size, anything from outside North America flagged), and the case is designed around the real part. Cheap parts DigiKey has in stock with fast shipping skip it; the price line is open | Studio process | Yes, owner 2026-12-26 |
+| 1 | Components not reviewed when picked | Nothing is designed around a part until it's confirmed we can buy it. The owner sees each part when it is chosen, with a flag if it comes from China, has a shipping charge or is an oddball part, and an easier alternative. Cheap parts DigiKey has in stock with fast shipping skip it; the price line is open | Studio process | Yes, owner 2026-12-26 |
 | 2 | Order list called final too early | Final only when every line has an exact part number, source, price and checked fit; DigiKey.ca or Amazon.ca before AliExpress | Studio process and rules | Yes, owner 2026-12-26 |
 | 3 | Parts not checked before the PDR | Check stock and lifecycle of every key part on the supplier's page before the PDR, and quote the cost with shipping | Studio process, PDR criteria | |
 | 4 | Shape approved on estimated weights | Real part sizes and weights in the CAD before the shape is approved, wherever balance or fit matters | Studio process, concept review | |
@@ -36,8 +36,10 @@ Gate that closed it: PDR, approved 2026-12-26. Status: **draft**; nothing under 
 | 8 | No dates to compare against | Set target months for the remaining gates | Vak `docs/status.toml` | |
 
 ## Where it helps next
-Lim (the keyboard) orders parts in January. Points 1 and 2 are already on its list: its switch, pointing-stick module, keycaps and knob encoder get reviewed before the case is drawn, and most lines of its draft parts list are still estimates. If agreed, points 3 and 4 apply there too.
+Lim (the keyboard) orders parts in January. Points 1 and 2 are already on its list: its key switch, keycaps, pointing-stick module and knob encoder get reviewed before the case and circuit board are drawn, and most lines of its draft parts list are still estimates. If agreed, points 3 and 4 apply there too.
 
 ## Owner's notes
 - 2026-12-26: "I think that we should review components as soon as we pick them ... so that I'm not caught with any surprises at the ordering stage."
 - 2026-12-26: "if things are cheap and available on DigiKey with fast shipping to Canada, then we don't need to review every little detail of it."
+- 2026-12-26: "I want you to flag things to me, like if it has to come from China, or if I have to pay shipping, or if it's an oddball part, and we should be looking for easier alternatives."
+- 2026-12-26: "I don't want us to design around a certain key switch just to find out 2 stages later that we can't procure that switch anywhere."

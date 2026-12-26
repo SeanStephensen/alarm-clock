@@ -1,0 +1,18 @@
+Vak design files
+Copyright (c) 2026 Sean Stephensen
+
+The design files in this repository (everything under mech/, elec/, bom/,
+build/, docs/ and site/, including CAD, drawings, renders and documents) are
+licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+International licence (CC BY-NC-SA 4.0).
+
+You may build, share and adapt Vak for yourself and others, as long as you
+give credit, do not use it commercially, and share your changes under the
+same licence. Full legal code:
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+Firmware and software (firmware/ and software/) are not covered by this
+licence. Their licence will be chosen once there is code; until then they
+are all rights reserved.
+
+The name "Vak" is not licensed.

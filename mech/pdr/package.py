@@ -33,11 +33,16 @@ PARTS = {
  'screen + holder (either panel)': SCREENS['e-paper 4.2 in'],
  'cell L in holder':  (-37.5, -17, 9, 30, 8, 80, 54),
  'cell R in holder':  ( 17, 37.5, 9, 30, 8, 80, 54),
- 'speaker 40 mm, facing back, shallow box': (-21, 21, 31, 44, 16, 56, 30),
+ # Speaker faces back; its sealed box (y 31-44, about 16 cm3 inside) is its rear volume.
+ # Raised 5 mm (2026-12-26, issue 109) so its face lines up with the grille at z 46-62;
+ # 10 mm higher gives a weak third rest. The air gap y 44-51.5 behind it stays open.
+ 'speaker 40 mm, facing back, shallow box': (-21, 21, 31, 44, 21, 61, 30),
  'MCU board (FeatherS3)': (-12, 12, 9, 15, 39, 78, 8),
  'charger board (BQ25895)': (-15, 15, 16, 22, 39, 62, 6),
  'amp + IMU + gauge + RTC + sensor boards': (-15, 15, 23, 29, 39, 76, 14),
- 'speaker rear chamber, in the 45 deg top back corner': (-21, 21, 44, 49.5, 45, 62, 3),
+ # (the old 'rear chamber' in the top back corner sat between the speaker and its grille,
+ # on the wrong side of the cone, and is removed; that corner stays open air)
+ 'SHT45 in its own walled vent pocket, beside the USB-C port': (-32, -22, 45, 51.5, 34, 40, 2),
  'back glow LED left (RGBW 5050 on 10 mm board, facing back)': (-33, -23, 47.5, 49.6, 41, 51, 1),
  'back glow LED right (RGBW 5050 on 10 mm board, facing back)': (23, 33, 47.5, 49.6, 41, 51, 1),
  'USB-C breakout (mid-mount), behind the speaker': (-9, 9, 45.5, 51.5, 35.5, 43.5, 3),

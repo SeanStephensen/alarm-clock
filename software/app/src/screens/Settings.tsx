@@ -5,6 +5,7 @@ import Svg, { ClipPath, Defs, G, Path, Rect } from 'react-native-svg';
 
 import { backs } from '../art.ts';
 import { LOGO, LOGO_BOX, STROKE, STROKE_FROM, STROKE_TO } from '../logo.ts';
+import { hasBedSensor, setBedSensor } from '../logic.ts';
 import type { VakState, ViewRule } from '../model.ts';
 import { Nav, type Go } from '../Nav.tsx';
 import { Ring } from '../Ring.tsx';
@@ -27,11 +28,12 @@ export function Settings({ state, go }: Props) {
   return (
     <Stage back={back}>
       <Title>Vak</Title>
-      <Voice fact="Three things to set." hint="Tap one to open it." />
+      <Voice fact="Four things to set." hint="Tap one to open it." />
       <StoneList
         items={[
           { id: 'view', skin: 'plain', lines: ['Day and', 'evening view.'], onPress: () => go({ name: 'view' }) },
           { id: 'clocks', skin: 'plain', lines: ['Your clocks:', `${['none', 'one', 'two', 'three', 'four'][n] ?? n}.`], onPress: () => go({ name: 'clocks' }) },
+          { id: 'bed', skin: 'plain', lines: ['Bed sensor:', hasBedSensor(state) ? 'for practice.' : 'none.'], onPress: () => go({ name: 'bed' }) },
           { id: 'update', skin: 'plain', lines: ['Try a', 'clock update.'], onPress: () => go({ name: 'update' }) },
         ]}
       />
@@ -79,6 +81,25 @@ export function View_({ state, update, go }: Props) {
           chosen: v === now,
           onPress: () => pick(v),
         }))}
+      />
+      <Logo />
+    </Stage>
+  );
+}
+
+/** The bed sensor is optional, and none is connected yet: the practice one unlocks the tide stone. */
+export function Bed({ state, update, go }: Props) {
+  const back = useBack();
+  const on = hasBedSensor(state);
+  return (
+    <Stage back={back}>
+      <Title onBack={() => go({ name: 'settings' })}>Bed sensor</Title>
+      <Voice fact={on ? 'The tide stone is ready.' : 'You don\u2019t need one.'} hint={on ? 'Add it to any cairn.' : 'For when you lie back down.'} />
+      <StoneList
+        items={[
+          { id: 'none', skin: 'plain', lines: ['I have', 'no sensor.'], chosen: !on, onPress: () => update((s) => setBedSensor(s, false)) },
+          { id: 'practice', skin: 'plain', lines: ['Let me try it', 'without one.'], chosen: on, onPress: () => update((s) => setBedSensor(s, true)) },
+        ]}
       />
       <Logo />
     </Stage>

@@ -1,7 +1,7 @@
 // The words the app uses: a cairn is one alarm, a stone is one sentence in it.
 // Nothing here touches the screen or the phone, so it can be tested on its own.
 
-export type StoneType = 'sunrise' | 'chime' | 'thunder' | 'note' | 'rain' | 'sunset';
+export type StoneType = 'sunrise' | 'chime' | 'thunder' | 'note' | 'rain' | 'sunset' | 'tide';
 export type Scene = 'day' | 'evening';
 export type ViewRule = 'sun' | 'clocks' | 'hand';
 
@@ -20,6 +20,8 @@ export interface Clock {
 export interface Group {
   id: string;
   clockIds: string[];
+  /** Optional. Feels weight on one side of a bed, not sleep. Everything else works without it. */
+  bedSensor?: { id: string; practice: boolean };
 }
 
 export interface Stone {
@@ -27,7 +29,7 @@ export interface Stone {
   type: StoneType;
   at: Minutes;
   clockId: string;
-  /** How long the light or the sound takes, in minutes. */
+  /** How long the light or the sound takes, in minutes. For a tide, how long in bed is too long. */
   lasts?: number;
   /** Which light or sound, as an index into the choices for its type. */
   choice?: number;
@@ -62,7 +64,7 @@ export interface VakState {
 export const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 export const MAX_STONES = 5;
 
-export const TYPES: StoneType[] = ['sunrise', 'chime', 'thunder', 'note', 'rain', 'sunset'];
+export const TYPES: StoneType[] = ['sunrise', 'chime', 'thunder', 'note', 'rain', 'sunset', 'tide'];
 
 export const TYPE_INFO: Record<
   StoneType,
@@ -106,6 +108,14 @@ export const TYPE_INFO: Record<
     at: 21 * 60 + 30,
     choices: ['The light is warm.', 'The light is white.'],
     lasts: [30, 45, 60],
+  },
+  // Its time is when it stops watching. It starts once the last alarm is over.
+  tide: {
+    name: 'Tide',
+    does: ['Back in bed?', 'Up again.'],
+    at: 9 * 60,
+    choices: ['Then a bell rings softly.', 'Then it is loud.'],
+    lasts: [5, 10, 15, 2],
   },
 };
 

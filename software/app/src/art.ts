@@ -12,6 +12,7 @@ export const daySmall: Set = {
   note: [require('../assets/stones/d0-note.webp'), require('../assets/stones/d1-note.webp'), require('../assets/stones/d2-note.webp'), require('../assets/stones/d3-note.webp'), require('../assets/stones/d4-note.webp')],
   rain: [require('../assets/stones/d0-rain.webp'), require('../assets/stones/d1-rain.webp'), require('../assets/stones/d2-rain.webp'), require('../assets/stones/d3-rain.webp'), require('../assets/stones/d4-rain.webp')],
   sunset: [require('../assets/stones/d0-sunset.webp'), require('../assets/stones/d1-sunset.webp'), require('../assets/stones/d2-sunset.webp'), require('../assets/stones/d3-sunset.webp'), require('../assets/stones/d4-sunset.webp')],
+  tide: [require('../assets/stones/d0-tide.webp'), require('../assets/stones/d1-tide.webp'), require('../assets/stones/d2-tide.webp'), require('../assets/stones/d3-tide.webp'), require('../assets/stones/d4-tide.webp')],
   plain: [require('../assets/stones/d0-plain.webp'), require('../assets/stones/d1-plain.webp'), require('../assets/stones/d2-plain.webp'), require('../assets/stones/d3-plain.webp'), require('../assets/stones/d4-plain.webp')],
 };
 
@@ -22,6 +23,7 @@ export const daySmallBase: Set = {
   note: [require('../assets/stones/db0-note.webp'), require('../assets/stones/db1-note.webp'), require('../assets/stones/db2-note.webp'), require('../assets/stones/db3-note.webp'), require('../assets/stones/db4-note.webp')],
   rain: [require('../assets/stones/db0-rain.webp'), require('../assets/stones/db1-rain.webp'), require('../assets/stones/db2-rain.webp'), require('../assets/stones/db3-rain.webp'), require('../assets/stones/db4-rain.webp')],
   sunset: [require('../assets/stones/db0-sunset.webp'), require('../assets/stones/db1-sunset.webp'), require('../assets/stones/db2-sunset.webp'), require('../assets/stones/db3-sunset.webp'), require('../assets/stones/db4-sunset.webp')],
+  tide: [require('../assets/stones/db0-tide.webp'), require('../assets/stones/db1-tide.webp'), require('../assets/stones/db2-tide.webp'), require('../assets/stones/db3-tide.webp'), require('../assets/stones/db4-tide.webp')],
   plain: [require('../assets/stones/db0-plain.webp'), require('../assets/stones/db1-plain.webp'), require('../assets/stones/db2-plain.webp'), require('../assets/stones/db3-plain.webp'), require('../assets/stones/db4-plain.webp')],
 };
 
@@ -32,6 +34,7 @@ export const eveSmall: Set = {
   note: [require('../assets/stones/e0-note.webp'), require('../assets/stones/e1-note.webp'), require('../assets/stones/e2-note.webp'), require('../assets/stones/e3-note.webp'), require('../assets/stones/e4-note.webp')],
   rain: [require('../assets/stones/e0-rain.webp'), require('../assets/stones/e1-rain.webp'), require('../assets/stones/e2-rain.webp'), require('../assets/stones/e3-rain.webp'), require('../assets/stones/e4-rain.webp')],
   sunset: [require('../assets/stones/e0-sunset.webp'), require('../assets/stones/e1-sunset.webp'), require('../assets/stones/e2-sunset.webp'), require('../assets/stones/e3-sunset.webp'), require('../assets/stones/e4-sunset.webp')],
+  tide: [require('../assets/stones/e0-tide.webp'), require('../assets/stones/e1-tide.webp'), require('../assets/stones/e2-tide.webp'), require('../assets/stones/e3-tide.webp'), require('../assets/stones/e4-tide.webp')],
   plain: [require('../assets/stones/e0-plain.webp'), require('../assets/stones/e1-plain.webp'), require('../assets/stones/e2-plain.webp'), require('../assets/stones/e3-plain.webp'), require('../assets/stones/e4-plain.webp')],
 };
 
@@ -42,6 +45,7 @@ export const dayTurn: Set = {
   note: [require('../assets/stones/TD0-note.webp'), require('../assets/stones/TD1-note.webp'), require('../assets/stones/TD2-note.webp'), require('../assets/stones/TD3-note.webp'), require('../assets/stones/TD4-note.webp'), require('../assets/stones/TD5-note.webp'), require('../assets/stones/TD6-note.webp'), require('../assets/stones/TD7-note.webp'), require('../assets/stones/TD8-note.webp'), require('../assets/stones/TD9-note.webp'), require('../assets/stones/TD10-note.webp'), require('../assets/stones/TD11-note.webp')],
   rain: [require('../assets/stones/TD0-rain.webp'), require('../assets/stones/TD1-rain.webp'), require('../assets/stones/TD2-rain.webp'), require('../assets/stones/TD3-rain.webp'), require('../assets/stones/TD4-rain.webp'), require('../assets/stones/TD5-rain.webp'), require('../assets/stones/TD6-rain.webp'), require('../assets/stones/TD7-rain.webp'), require('../assets/stones/TD8-rain.webp'), require('../assets/stones/TD9-rain.webp'), require('../assets/stones/TD10-rain.webp'), require('../assets/stones/TD11-rain.webp')],
   sunset: [require('../assets/stones/TD0-sunset.webp'), require('../assets/stones/TD1-sunset.webp'), require('../assets/stones/TD2-sunset.webp'), require('../assets/stones/TD3-sunset.webp'), require('../assets/stones/TD4-sunset.webp'), require('../assets/stones/TD5-sunset.webp'), require('../assets/stones/TD6-sunset.webp'), require('../assets/stones/TD7-sunset.webp'), require('../assets/stones/TD8-sunset.webp'), require('../assets/stones/TD9-sunset.webp'), require('../assets/stones/TD10-sunset.webp'), require('../assets/stones/TD11-sunset.webp')],
+  tide: [require('../assets/stones/TD0-tide.webp'), require('../assets/stones/TD1-tide.webp'), require('../assets/stones/TD2-tide.webp'), require('../assets/stones/TD3-tide.webp'), require('../assets/stones/TD4-tide.webp'), require('../assets/stones/TD5-tide.webp'), require('../assets/stones/TD6-tide.webp'), require('../assets/stones/TD7-tide.webp'), require('../assets/stones/TD8-tide.webp'), require('../assets/stones/TD9-tide.webp'), require('../assets/stones/TD10-tide.webp'), require('../assets/stones/TD11-tide.webp')],
   plain: [require('../assets/stones/TD0-plain.webp'), require('../assets/stones/TD1-plain.webp'), require('../assets/stones/TD2-plain.webp'), require('../assets/stones/TD3-plain.webp'), require('../assets/stones/TD4-plain.webp'), require('../assets/stones/TD5-plain.webp'), require('../assets/stones/TD6-plain.webp'), require('../assets/stones/TD7-plain.webp'), require('../assets/stones/TD8-plain.webp'), require('../assets/stones/TD9-plain.webp'), require('../assets/stones/TD10-plain.webp'), require('../assets/stones/TD11-plain.webp')],
 };
 
@@ -52,6 +56,7 @@ export const eveTurn: Set = {
   note: [require('../assets/stones/TE0-note.webp'), require('../assets/stones/TE1-note.webp'), require('../assets/stones/TE2-note.webp'), require('../assets/stones/TE3-note.webp'), require('../assets/stones/TE4-note.webp'), require('../assets/stones/TE5-note.webp'), require('../assets/stones/TE6-note.webp'), require('../assets/stones/TE7-note.webp'), require('../assets/stones/TE8-note.webp'), require('../assets/stones/TE9-note.webp'), require('../assets/stones/TE10-note.webp'), require('../assets/stones/TE11-note.webp')],
   rain: [require('../assets/stones/TE0-rain.webp'), require('../assets/stones/TE1-rain.webp'), require('../assets/stones/TE2-rain.webp'), require('../assets/stones/TE3-rain.webp'), require('../assets/stones/TE4-rain.webp'), require('../assets/stones/TE5-rain.webp'), require('../assets/stones/TE6-rain.webp'), require('../assets/stones/TE7-rain.webp'), require('../assets/stones/TE8-rain.webp'), require('../assets/stones/TE9-rain.webp'), require('../assets/stones/TE10-rain.webp'), require('../assets/stones/TE11-rain.webp')],
   sunset: [require('../assets/stones/TE0-sunset.webp'), require('../assets/stones/TE1-sunset.webp'), require('../assets/stones/TE2-sunset.webp'), require('../assets/stones/TE3-sunset.webp'), require('../assets/stones/TE4-sunset.webp'), require('../assets/stones/TE5-sunset.webp'), require('../assets/stones/TE6-sunset.webp'), require('../assets/stones/TE7-sunset.webp'), require('../assets/stones/TE8-sunset.webp'), require('../assets/stones/TE9-sunset.webp'), require('../assets/stones/TE10-sunset.webp'), require('../assets/stones/TE11-sunset.webp')],
+  tide: [require('../assets/stones/TE0-tide.webp'), require('../assets/stones/TE1-tide.webp'), require('../assets/stones/TE2-tide.webp'), require('../assets/stones/TE3-tide.webp'), require('../assets/stones/TE4-tide.webp'), require('../assets/stones/TE5-tide.webp'), require('../assets/stones/TE6-tide.webp'), require('../assets/stones/TE7-tide.webp'), require('../assets/stones/TE8-tide.webp'), require('../assets/stones/TE9-tide.webp'), require('../assets/stones/TE10-tide.webp'), require('../assets/stones/TE11-tide.webp')],
   plain: [require('../assets/stones/TE0-plain.webp'), require('../assets/stones/TE1-plain.webp'), require('../assets/stones/TE2-plain.webp'), require('../assets/stones/TE3-plain.webp'), require('../assets/stones/TE4-plain.webp'), require('../assets/stones/TE5-plain.webp'), require('../assets/stones/TE6-plain.webp'), require('../assets/stones/TE7-plain.webp'), require('../assets/stones/TE8-plain.webp'), require('../assets/stones/TE9-plain.webp'), require('../assets/stones/TE10-plain.webp'), require('../assets/stones/TE11-plain.webp')],
 };
 
@@ -62,6 +67,7 @@ export const dayLarge: Record<StoneType | 'plain', ImageSourcePropType> = {
   note: require('../assets/stones/D-note.webp'),
   rain: require('../assets/stones/D-rain.webp'),
   sunset: require('../assets/stones/D-sunset.webp'),
+  tide: require('../assets/stones/D-tide.webp'),
   plain: require('../assets/stones/D-plain.webp'),
 };
 
@@ -72,6 +78,7 @@ export const eveLarge: Record<StoneType | 'plain', ImageSourcePropType> = {
   note: require('../assets/stones/E-note.webp'),
   rain: require('../assets/stones/E-rain.webp'),
   sunset: require('../assets/stones/E-sunset.webp'),
+  tide: require('../assets/stones/E-tide.webp'),
   plain: require('../assets/stones/E-plain.webp'),
 };
 
@@ -82,6 +89,7 @@ export const eveLargeBase: Record<StoneType | 'plain', ImageSourcePropType> = {
   note: require('../assets/stones/EB-note.webp'),
   rain: require('../assets/stones/EB-rain.webp'),
   sunset: require('../assets/stones/EB-sunset.webp'),
+  tide: require('../assets/stones/EB-tide.webp'),
   plain: require('../assets/stones/EB-plain.webp'),
 };
 

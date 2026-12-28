@@ -1,6 +1,6 @@
 import { backs } from '../art.ts';
-import { addStone, addCairn, cairnFact, dayName, freeDays, inOrder, rests, stoneLines, upcoming } from '../logic.ts';
-import { DAYS, MAX_STONES, TYPE_INFO, TYPES, type VakState } from '../model.ts';
+import { addStone, addCairn, cairnFact, dayName, freeDays, hasBedSensor, inOrder, offered, rests, stoneLines, upcoming } from '../logic.ts';
+import { DAYS, MAX_STONES, TYPE_INFO, type VakState } from '../model.ts';
 import type { Go } from '../Nav.tsx';
 import { Logo, Stage, Tap, Title, useScene, Voice } from '../Stage.tsx';
 import { StoneList } from '../StoneList.tsx';
@@ -22,7 +22,7 @@ export function CairnScreen({ state, now, cairnId, go }: { state: VakState; now:
           id: s.id,
           skin: s.type,
           lines: stoneLines(state, s, rests(s, up.date)),
-          rests: rests(s, up.date),
+          rests: rests(s, up.date) || (s.type === 'tide' && !hasBedSensor(state)),
           onPress: () => go({ name: 'stone', cairnId, stoneId: s.id }),
         }))}
       />
@@ -36,12 +36,15 @@ export function CairnScreen({ state, now, cairnId, go }: { state: VakState; now:
 
 export function AddStone({ state, cairnId, update, go }: { state: VakState; cairnId: string; update: Update; go: Go }) {
   const back = useBack();
+  const cairn = state.cairns.find((c) => c.id === cairnId);
+  if (!cairn) return null;
+  const types = offered(state, cairn);
   return (
     <Stage back={back}>
       <Title onBack={() => go({ name: 'cairn', cairnId })}>A new stone</Title>
-      <Voice fact="Six kinds of stone." hint="Tap the one you want." />
+      <Voice fact={`${types.length === 7 ? 'Seven' : 'Six'} kinds of stone.`} hint="Tap the one you want." />
       <StoneList
-        items={TYPES.map((type) => ({
+        items={types.map((type) => ({
           id: type,
           skin: type,
           lines: TYPE_INFO[type].does,

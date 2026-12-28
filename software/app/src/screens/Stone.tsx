@@ -4,7 +4,7 @@ import { Image, PanResponder, StyleSheet, TextInput, View } from 'react-native';
 import Svg, { G, Text as SvgText } from 'react-native-svg';
 
 import { backs, dayTurn, eveTurn, under } from '../art.ts';
-import { clockTime, dateKey, editStone, leads, removeStone, rests, STEP, stoneLines, turn, upcoming } from '../logic.ts';
+import { clockTime, dateKey, editStone, hasBedSensor, leads, removeStone, rests, STEP, stoneLines, turn, upcoming } from '../logic.ts';
 import { sideMatrix, Sign } from '../marks.tsx';
 import { TYPE_INFO, type Stone, type VakState } from '../model.ts';
 import type { Go } from '../Nav.tsx';
@@ -25,22 +25,26 @@ export function StoneScreen({ state, now, cairnId, stoneId, update, go }: {
   if (!up || !stone) return null;
   const info = TYPE_INFO[stone.type];
   const resting = rests(stone, up.date);
+  const asleep = stone.type === 'tide' && !hasBedSensor(state);
   const edit = (more: Partial<Stone>) => update((s) => editStone(s, cairnId, stoneId, more));
   const room = state.clocks.find((c) => c.id === stone.clockId)?.room.toLowerCase();
   const back = { name: 'cairn', cairnId } as const;
   const leave = () => go(JSON.stringify(state.cairns) === before.current ? back : { name: 'saving', next: back });
 
   const lines: { text: string; next: () => void }[] = [];
-  if (info.choices.length) {
+  const choose = () => {
+    if (!info.choices.length) return;
     const i = stone.choice ?? 0;
     lines.push({ text: info.choices[i], next: () => edit({ choice: (i + 1) % info.choices.length }) });
-  }
+  };
+  if (stone.type !== 'tide') choose();
   if (info.lasts) {
     const all = info.lasts;
     const m = stone.lasts ?? all[0];
-    const text = { sunrise: `It climbs for ${m} minutes.`, sunset: `It takes ${m} minutes.` }[stone.type as string] ?? `It fades after ${m} minutes.`;
+    const text = { sunrise: `It climbs for ${m} minutes.`, sunset: `It takes ${m} minutes.`, tide: `It waits ${m} minutes.` }[stone.type as string] ?? `It fades after ${m} minutes.`;
     lines.push({ text, next: () => edit({ lasts: all[(all.indexOf(m) + 1) % all.length] }) });
   }
+  if (stone.type === 'tide') choose();
   if (state.clocks.length > 1) {
     const i = state.clocks.findIndex((c) => c.id === stone.clockId);
     lines.push({ text: `It is in the ${room}.`, next: () => edit({ clockId: state.clocks[(i + 1) % state.clocks.length].id }) });
@@ -50,14 +54,14 @@ export function StoneScreen({ state, now, cairnId, stoneId, update, go }: {
     <Stage back={day ? backs.floor : backs.shelfbig}>
       <Turning
         stone={stone}
-        resting={resting}
+        resting={resting || asleep}
         onTurn={(by) => update((s) => turn(s, cairnId, stoneId, by))}
       />
       {!day && <Shade />}
       <Title onBack={leave}>{info.name}</Title>
       <Voice
         fact={stoneLines(state, stone, resting).join(' ')}
-        hint={leads(up.cairn, stoneId) ? 'Turn it. The others follow.' : 'Turn the stone to change it.'}
+        hint={asleep ? 'Turn one on in Settings.' : leads(up.cairn, stoneId) ? 'Turn it. The others follow.' : 'Turn the stone to change it.'}
       />
       {stone.type === 'note' && (
         <TextInput

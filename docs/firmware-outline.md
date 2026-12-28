@@ -18,7 +18,7 @@
 
 ## External sensors (R-79, option)
 - The alarm system's leader clock can listen to an ESPHome device on the home network (for example the Bed Presence sensor) through ESPHome's local API, with no cloud. Each group pairs its own sensors, like its clocks (R-78).
-- In the app a sensor shows up as a condition a stone can use, for example "if back in bed within 20 minutes of stopping, ring the kitchen clock". Behaviour is set in software.
+- In the app a sensor shows up as a condition a stone can use, for example "if back in bed within 20 minutes of stopping, ring the kitchen clock". Behaviour is set in software. First version in the app: one stone type of its own, the Tide stone (`software/README.md`), so the other stones stay simple.
 - If the sensor is offline, alarms ring as set and the condition is skipped. A sensor can never stop an alarm.
 
 ## Data

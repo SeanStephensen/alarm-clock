@@ -17,7 +17,8 @@ const SCREEN = {
 };
 const FROM = 45;
 const LONG = 300;
-const MS_PER_MINUTE = 170;
+// A short morning plays at an easy pace; a long one still ends within a quarter of a minute.
+const pace = (minutes: number) => Math.min(170, 14000 / minutes);
 
 export function Room({ state, now, go }: { state: VakState; now: Date; go: Go }) {
   const { scene } = useScene();
@@ -27,6 +28,7 @@ export function Room({ state, now, go }: { state: VakState; now: Date; go: Go })
   const span = all[Math.min(which, all.length - 1)];
   const [t, setT] = useState(span?.from ?? 0);
   const [playing, setPlaying] = useState(true);
+  const [inBedFrom, setInBedFrom] = useState<number>();
   const live = useRef({ span, loud: false });
   live.current.span = span;
 
@@ -35,7 +37,7 @@ export function Room({ state, now, go }: { state: VakState; now: Date; go: Go })
     const start = Date.now();
     const at = t >= span.to ? span.from : t;
     const timer = setInterval(() => {
-      const next = at + (Date.now() - start) / MS_PER_MINUTE;
+      const next = at + (Date.now() - start) / pace(span.to - span.from);
       setT(Math.min(span.to, next));
       if (next >= span.to) setPlaying(false);
     }, 40);
@@ -61,8 +63,12 @@ export function Room({ state, now, go }: { state: VakState; now: Date; go: Go })
   }
 
   const minute = Math.floor(t);
-  const m = up && span ? momentAt(state, up.cairn, up.date, span, t) : undefined;
+  const m = up && span ? momentAt(state, up.cairn, up.date, span, t, inBedFrom) : undefined;
   const loud = !!m?.loud;
+  // Going back to before you lay down puts you on your feet again.
+  useEffect(() => {
+    if (inBedFrom !== undefined && t < inBedFrom) setInBedFrom(undefined);
+  }, [t, inBedFrom]);
   useEffect(() => {
     if (loud && !live.current.loud) Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
     live.current.loud = loud;
@@ -78,6 +84,7 @@ export function Room({ state, now, go }: { state: VakState; now: Date; go: Go })
       </Stage>
     );
   }
+  const inBed = inBedFrom !== undefined && t >= inBedFrom;
   const x = FROM + (LONG * (t - span.from)) / (span.to - span.from);
   const c = words(scene);
   const [a, b, d] = SCREEN[scene];
@@ -98,10 +105,17 @@ export function Room({ state, now, go }: { state: VakState; now: Date; go: Go })
       {all.length > 1 && all.map((s, i) => (
         <Tap key={s.name} x={30 + i * 100} y={226} width={95} soft={s.name !== span.name} onPress={() => {
           setWhich(i);
+          setInBedFrom(undefined);
           setT(s.from);
           setPlaying(true);
         }}>{s.name}</Tap>
       ))}
+      {m.watching && (
+        <Tap x={inBed ? 262 : 232} y={226} width={150} onPress={() => {
+          setInBedFrom(inBed ? undefined : t);
+          setPlaying(true);
+        }}>{inBed ? 'Get up' : 'Lie back down'}</Tap>
+      )}
       <Svg width={390} height={60} style={{ position: 'absolute', top: 660 }} pointerEvents="none">
         <Path d={`M${FROM} 30H${FROM + LONG}`} stroke={c} strokeWidth={2} strokeLinecap="round" />
         <Circle cx={x} cy={30} r={12} fill={c} />

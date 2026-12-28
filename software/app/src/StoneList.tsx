@@ -28,7 +28,7 @@ export function StoneList({ items }: { items: Item[] }) {
   const g = day ? DAY : EVE;
   const f = day ? Math.min(1, 350 / ((n - 1) * g.pitch || 1)) : Math.min(1, 395 / ((n - 1) * g.pitch + 66));
   const at = (i: number) => (day
-    ? { x: n === 1 ? 195 : 195 + (i % 2 ? 84 : -84) * Math.min(1, f * 1.04), y: (n < 3 ? 350 : 304) + i * g.pitch * f }
+    ? { x: n === 1 ? 195 : 195 + (i % 2 ? 84 : -84) * Math.min(1, f * 1.04), y: (n < 3 ? 350 : n > 6 ? 290 : 304) + i * g.pitch * f }
     : { x: 195, y: 640 - (n - 1 - i) * g.pitch * f });
   // By day the nearer stone is drawn last; in the evening the top stone is.
   const order = items.map((_, i) => i);
@@ -44,7 +44,7 @@ export function StoneList({ items }: { items: Item[] }) {
         const cy = day ? -18 : 22;
         const longest = Math.max(...it.lines.map((l) => l.length));
         // As big as the side of the stone allows, and not smaller when the stack is.
-        const size = day ? 20 : Math.min(21 / f, 162 / (longest * 0.44));
+        const size = Math.min((day ? 20 : 21) / f, (day ? 148 : 162) / (longest * 0.44));
         const squash = day ? 0.92 : 1;
         return (
           <View key={it.id} style={{ position: 'absolute', left: x - g.w / 2, top: y - g.h / 2, width: g.w, height: g.h, transform: [{ scale: f }]}} pointerEvents="box-none">

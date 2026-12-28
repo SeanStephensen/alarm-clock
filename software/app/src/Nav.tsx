@@ -5,7 +5,7 @@ export type Route =
   | { name: 'cairn'; cairnId: string } | { name: 'addStone'; cairnId: string }
   | { name: 'stone'; cairnId: string; stoneId: string }
   | { name: 'saving'; next: Route }
-  | { name: 'view' } | { name: 'clocks' } | { name: 'addClock' } | { name: 'update' };
+  | { name: 'view' } | { name: 'clocks' } | { name: 'bed' } | { name: 'addClock' } | { name: 'update' };
 export type Go = (r: Route) => void;
 
 export function Nav({ here, go }: { here: 'cairns' | 'room' | 'settings'; go: Go }) {

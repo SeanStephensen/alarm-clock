@@ -104,3 +104,49 @@ test('sunrise and sunset match a published almanac', () => {
   assert.equal(sunTimes(new Date(2026, 5, 21), 80, 0), 'up');
   assert.equal(sunTimes(new Date(2026, 11, 21), 80, 0), 'down');
 });
+
+const withTide = () => {
+  const [s, id] = L.addStone(L.setBedSensor(firstState(), true), 'day-1', 'tide');
+  return { s, id, c: get(s, 1), span: L.spans(get(s, 1))[0] };
+};
+
+test('a tide stone is offered only with a sensor, and once in a cairn', () => {
+  const none = firstState();
+  assert.equal(L.offered(none, get(none, 1)).includes('tide'), false);
+  const { s, c } = withTide();
+  assert.equal(L.offered(s, c).includes('tide'), false);
+  assert.equal(L.offered(s, get(s, 2)).includes('tide'), true);
+});
+
+test('lying back down wakes you again after the wait, until the cutoff', () => {
+  const { s, id, c, span } = withTide();
+  assert.equal(c.stones.at(-1)!.at, 540);
+  const says = (t: number, down?: number) => L.momentAt(s, c, mon(0), span, t, down).says;
+  assert.equal(says(430, 430), 'You are back in bed.');
+  assert.equal(says(434, 430), 'You are back in bed.');
+  assert.equal(says(435, 430), 'Up again. The bell rings.');
+  assert.equal(L.tideWakesAt(c.stones, 535), 540);
+  assert.equal(L.tideWakesAt(c.stones, 536), undefined, 'too late to matter');
+  const loud = L.editStone(s, 'day-1', id, { choice: 1, lasts: 10 });
+  assert.equal(L.momentAt(loud, get(loud, 1), mon(0), span, 440, 430).loud, true);
+});
+
+test('never getting up counts too, once the last alarm is over', () => {
+  // The kitchen goes loud at 6:45, so the wait starts at 6:50.
+  assert.equal(L.tideWakesAt(withTide().c.stones, 380), 415);
+});
+
+test('without a sensor a tide stone does nothing, and the rest is the same', () => {
+  const { s, c, span } = withTide();
+  const off = L.setBedSensor(s, false);
+  const plain = firstState();
+  for (let t = span.from; t <= span.to; t++) {
+    assert.deepEqual(L.momentAt(off, c, mon(0), span, t, 430), L.momentAt(plain, get(plain, 1), mon(0), span, t));
+  }
+});
+
+test('an app saved before the sensor existed still works', () => {
+  const old = JSON.parse(JSON.stringify(firstState()));
+  delete old.groups[0].bedSensor;
+  assert.equal(L.hasBedSensor(old), false);
+});

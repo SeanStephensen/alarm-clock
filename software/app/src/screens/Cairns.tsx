@@ -2,9 +2,9 @@ import { Image, Pressable, ScrollView, View } from 'react-native';
 import Svg, { Defs, Ellipse, G, Path, RadialGradient, Stop, Text as SvgText } from 'react-native-svg';
 
 import { backs, daySmall, daySmallBase, eveSmall } from '../art.ts';
-import { clockTime, dayName, freeDays, inOrder, rests, stoneLines, upcoming, wakeAt, type Upcoming } from '../logic.ts';
+import { clockTime, dayName, freeDays, hasBedSensor, inOrder, rests, stoneLines, upcoming, wakeAt, type Upcoming } from '../logic.ts';
 import { sideMatrix, Sign } from '../marks.tsx';
-import { DAYS, type VakState } from '../model.ts';
+import { DAYS, type Stone, type VakState } from '../model.ts';
 import { Stage, Title, useScene, Voice } from '../Stage.tsx';
 import { LIGHT, LINE, onStone, words } from '../theme.ts';
 import { Nav, type Go } from '../Nav.tsx';
@@ -57,19 +57,20 @@ function SmallCairn({ state, up, x, low, onPress }: { state: VakState; up: Upcom
   const day = scene === 'day';
   const stones = inOrder(up.cairn.stones);
   const n = stones.length;
+  const quiet = (s: Stone) => rests(s, up.date) || (s.type === 'tide' && !hasBedSensor(state));
   const time = clockTime(wakeAt(up.cairn));
   const name = up.inDays === 0 ? 'Today' : DAYS[up.date.getDay()].slice(0, 3);
   const spoken = `${dayName(up)}, ${time}. ${stones.map((s) => stoneLines(state, s, rests(s, up.date)).join(' ')).join(' ')}`;
   const g = day ? { w: 250, h: 190, step: 22.8, unit: 148, el: 48, base: low ? 299 : 194 } : { w: 170, h: 90, step: 39.6, unit: 119, el: 12, base: 333 };
   const top = g.base - (n - 1) * g.step;
-  const onTop = onStone('day', rests(stones[0], up.date) ? 'plain' : stones[0].type);
+  const onTop = onStone('day', quiet(stones[0]) ? 'plain' : stones[0].type);
   return (
     <View pointerEvents="box-none" style={{ position: 'absolute', left: x - g.w / 2, top: 0, width: g.w, height: 480 }}>
       {[...stones.keys()].reverse().map((i) => {
         const s = stones[i];
         const level = n - 1 - i;
         const y = g.base - level * g.step;
-        const skin = rests(s, up.date) ? 'plain' : s.type;
+        const skin = quiet(s) ? 'plain' : s.type;
         const picture = day ? (level === 0 ? daySmallBase : daySmall)[skin][i] : eveSmall[skin][level];
         const radius = day ? 0.45 + 0.05 * i : 0.52 - 0.05 * level;
         const turn = day ? TURNS[i] : EVE_TURNS[level];

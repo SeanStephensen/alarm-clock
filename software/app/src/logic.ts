@@ -1,4 +1,4 @@
-import { DAYS, TYPE_INFO, newId } from './model.ts';
+import { DAYS, TYPE_INFO, TYPES, newId } from './model.ts';
 import type { Cairn, Minutes, Scene, Stone, StoneType, VakState } from './model.ts';
 import { sunTimes } from './sun.ts';
 
@@ -37,7 +37,7 @@ export function upcoming(cairns: Cairn[], now: Date): Upcoming[] {
     .filter((c) => c.stones.length > 0)
     .map((cairn) => {
       let inDays = (cairn.weekday - now.getDay() + 7) % 7;
-      const last = Math.max(...cairn.stones.map((x) => x.at + (x.lasts ?? 0)));
+      const last = Math.max(...cairn.stones.map((x) => x.at + (x.type === 'tide' ? 0 : x.lasts ?? 0)));
       if (inDays === 0 && last <= minutesOf(now)) inDays = 7;
       const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + inDays);
       return { cairn, date, inDays };
@@ -49,6 +49,18 @@ export const dayName = (u: Upcoming) =>
   u.inDays === 0 ? 'Today' : u.inDays === 1 ? 'Tomorrow' : DAYS[u.date.getDay()];
 
 export const rests = (stone: Stone, date: Date) => stone.restsOn === dateKey(date);
+
+/** The bed sensor is optional: with none, a tide stone does nothing and every other stone is untouched. */
+export const hasBedSensor = (state: VakState) => state.groups.some((g) => g.bedSensor);
+
+export const setBedSensor = (state: VakState, on: boolean): VakState => ({
+  ...state,
+  groups: state.groups.map((g, i) => (i ? g : { ...g, bedSensor: on ? { id: 'practice-bed', practice: true } : undefined })),
+});
+
+/** The stones to offer: a tide only makes sense with a sensor, and once in a cairn. */
+export const offered = (state: VakState, c: Cairn): StoneType[] =>
+  TYPES.filter((t) => t !== 'tide' || (hasBedSensor(state) && !c.stones.some((x) => x.type === 'tide')));
 
 const room = (state: VakState, stone: Stone) =>
   (state.clocks.find((c) => c.id === stone.clockId)?.room ?? 'clock').toLowerCase();
@@ -66,6 +78,8 @@ export function stoneLines(state: VakState, stone: Stone, resting = false): [str
       return ['You wake', `at ${t}.`];
     case 'thunder':
       return [`The ${room(state, stone)}`, `goes loud at ${t}.`];
+    case 'tide':
+      return hasBedSensor(state) ? ['Back in bed', `before ${t}?`] : ['This one needs', 'a bed sensor.'];
     case 'note':
       return [stone.words?.trim() || 'Your note', `at ${t}.`];
     case 'rain':
@@ -127,7 +141,7 @@ export function addStone(state: VakState, cairnId: string, type: StoneType): [Va
   const wake = c.stones.length ? wakeAt(c) : NOON;
   // A morning stone lands beside the wake-up that is already there.
   const near: Partial<Record<StoneType, number>> = { sunrise: -15, chime: 5, thunder: 15, note: 5 };
-  const at = near[type] !== undefined && wake < NOON
+  const at = type === 'tide' && wake < NOON ? Math.min(NOON - STEP, wake + 150) : near[type] !== undefined && wake < NOON
     ? Math.max(0, Math.min(NOON - STEP, wake + near[type]!)) : info.at;
   const stone: Stone = {
     id, type, at, clockId: (loud ?? state.clocks[0]).id, choice: 0,
@@ -155,7 +169,7 @@ export function spans(c: Cairn): Span[] {
   const cut = (list: Stone[], name: Span['name']): Span[] => {
     if (!list.length) return [];
     const from = Math.min(...list.map((x) => x.at)) - 15;
-    const to = Math.max(...list.map((x) => x.at + (x.lasts ?? 0))) + 15;
+    const to = Math.max(...list.map((x) => (x.type === 'tide' ? x.at - 15 : x.at + (x.lasts ?? 0)))) + 15;
     return [{ from: Math.max(0, from), to: Math.min(DAY - 1, to), name }];
   };
   return [
@@ -171,9 +185,23 @@ export interface Moment {
   says: string;
   screen?: string;
   loud: boolean;
+  /** The bed sensor is being listened to. */
+  watching: boolean;
 }
 
-export function momentAt(state: VakState, c: Cairn, date: Date, span: Span, t: Minutes): Moment {
+/** From this minute on, a tide stone watches the bed: once the last waking stone has had its say. */
+const watchFrom = (stones: Stone[]) =>
+  Math.max(...stones.filter((x) => x.at < NOON && (x.type === 'chime' || x.type === 'thunder')).map((x) => x.at + 5), 0);
+
+/** When a tide stone wakes you again, if you lie down at `down` and stay there. */
+export function tideWakesAt(stones: Stone[], down: Minutes): Minutes | undefined {
+  const tide = stones.find((x) => x.type === 'tide');
+  if (!tide) return undefined;
+  const at = Math.max(down, watchFrom(stones)) + (tide.lasts ?? 5);
+  return at <= tide.at ? at : undefined;
+}
+
+export function momentAt(state: VakState, c: Cairn, date: Date, span: Span, t: Minutes, inBedFrom?: Minutes): Moment {
   const live = inOrder(c.stones).filter((x) => !rests(x, date) && x.at >= span.from && x.at <= span.to);
   let light = 0;
   let white = false;
@@ -187,6 +215,7 @@ export function momentAt(state: VakState, c: Cairn, date: Date, span: Span, t: M
     white = down.choice === 1;
   }
   for (const x of live) {
+    if (x.type === 'tide') continue;
     if (t < x.at) break;
     const part = Math.min(1, (t - x.at) / (x.lasts || 1));
     switch (x.type) {
@@ -217,7 +246,17 @@ export function momentAt(state: VakState, c: Cairn, date: Date, span: Span, t: M
         break;
     }
   }
-  return { light, white, says, screen, loud };
+  const tide = hasBedSensor(state) ? live.find((x) => x.type === 'tide') : undefined;
+  const watching = !!tide && t >= watchFrom(live) && t <= tide.at;
+  if (tide && inBedFrom !== undefined && t >= inBedFrom) {
+    const again = tideWakesAt(live, inBedFrom);
+    if (again === undefined || t < again) says = 'You are back in bed.';
+    else {
+      says = tide.choice === 1 ? 'Up again. It is loud now.' : 'Up again. The bell rings.';
+      loud = tide.choice === 1 && t < again + 5;
+    }
+  } else if (watching && t >= watchFrom(live) + 5) says = 'The tide stone is watching.';
+  return { light, white, says, screen, loud, watching };
 }
 
 // --- Which of the two scenes to show ------------------------------------------

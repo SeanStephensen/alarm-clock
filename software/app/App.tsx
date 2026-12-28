@@ -9,7 +9,7 @@ import { AddStone, CairnScreen, NewDay } from './src/screens/Cairn.tsx';
 import { Cairns } from './src/screens/Cairns.tsx';
 import { Room } from './src/screens/Room.tsx';
 import { Saving } from './src/screens/Saving.tsx';
-import { AddClock, Clocks, Settings, Update, View_ } from './src/screens/Settings.tsx';
+import { AddClock, Bed, Clocks, Settings, Update, View_ } from './src/screens/Settings.tsx';
 import { StoneScreen } from './src/screens/Stone.tsx';
 import { SceneContext } from './src/Stage.tsx';
 import { useVak } from './src/store.ts';
@@ -39,6 +39,7 @@ export default function App() {
       case 'room': return <Room {...p} now={now} />;
       case 'settings': return <Settings {...p} />;
       case 'view': return <View_ {...p} />;
+      case 'bed': return <Bed {...p} />;
       case 'clocks': return <Clocks {...p} />;
       case 'addClock': return <AddClock {...p} />;
       case 'update': return <Update {...p} />;

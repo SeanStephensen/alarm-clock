@@ -30,6 +30,7 @@ Tools, the breadboard spares bought for risk reduction (second charger board, sp
 | 2 by 15 Jan | Good Display: two screens with adapters, before Chinese New Year; ships from China, plus GST and a possible courier fee | 75 |
 | 3 with clock 2's DigiKey order | Gauge, USB-C, holders, fuses, temperature sensor, charger, boost, two power switches (Adafruit 1400, back about 2 Feb), and the clock-keeping board (ELEC015, approved 26 Dec). About CAD 105, so it now ships free on its own too; still best with clock 2's boards | 105 |
 | 4 later | Cells (the owner's own if they pass the checks), steel, screws and inserts | 57 |
+| 5 optional, after the first Vak rings reliably | Bed presence sensor (Elevated Sensors, US shop; about CAD 76 before shipping and duties, price of the dual version to confirm) | 76 |
 
 DigiKey import files (Quantity, Part Number, Customer Reference = product + BOM number for traceability): `digikey-stage1.csv`, `digikey-stage3.csv`.
 

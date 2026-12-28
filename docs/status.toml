@@ -9,6 +9,10 @@ text = "Lessons review for the Concept phase done and shared"
 done = true
 
 [[criteria]]
+text = "3D design review page approved by the owner, before any parts are ordered"
+done = false
+
+[[criteria]]
 text = "Breadboard parts and risk-reduction spares bought (owner orders)"
 done = false
 

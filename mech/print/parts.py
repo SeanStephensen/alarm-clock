@@ -6,7 +6,7 @@ import os, sys, itertools, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, '../concept'), os.path.join(HERE, '../pdr')]
 from build123d import *
-from vak import outer, port_cut, grille_cut, H, D
+from vak import outer, port_cut, grille_cut, label_cut, H, D
 import package
 
 WALL = 2.0
@@ -39,6 +39,7 @@ def build():
     front -= box(-45.3, 45.3, -1, 5, 8.9, 77.1)     # flush cover and light guide opening
     front -= box(-47.6, 47.6, 3.4, 7.2, 5, 85)  & room1  # 1 mm walls at the frame
     front -= box(-16.5, 16.5, 14.5, 23.5, 80, H-SKIN)
+    front -= label_cut()                            # sticker recess in the base
     for x in (-12, 12):                             # bosses for M2.5 threaded inserts
         b = box(x-3.4, x+3.4, 27.2, SEAM, 8.2, 14.6) + box(x-3.4, x+3.4, 30.7, SEAM, 1, 8.2)   # clears the steel
         front += b - rod(x, 11.2, 1.9, 27, 33)

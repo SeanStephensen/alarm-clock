@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "Vak",
+    "slug": "vak",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "backgroundColor": "#C6C2B8",
+    "userInterfaceStyle": "automatic",
+    "platforms": ["ios", "web"],
+    "ios": { "supportsTablet": false },
+    "plugins": [
+      "expo-font",
+      ["expo-location", { "locationWhenInUsePermission": "Vak uses your place only to work out sunrise and sunset. It stays on this phone." }]
+    ]
+  }
+}

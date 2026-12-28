@@ -1,0 +1,6 @@
+node_modules/
+.expo/
+dist/
+expo-env.d.ts
+# The Sen fonts live in their own private repo
+assets/fonts/*.ttf

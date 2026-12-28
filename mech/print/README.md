@@ -19,3 +19,5 @@ Allow about 25% more for supports and waste. The light guide is laser-cut acryli
 **How it opens:** the case splits 32 mm back, where the flat base and flat top already end. Two M2.5 screws go in low on the back, and two tabs hook under the top.
 
 **Screen height (found while splitting, 2026-12-26):** the packaging check allowed 71 mm for the screen, but the panels are 77.0 mm (e-paper) and 75.2 mm (memory LCD). The frame here holds the e-paper at 7.4 to 85.0 mm up and the memory LCD at 5.6 to 81.4 mm up, which leaves a 1 mm wall above the e-paper. The steel follows `mech/pdr/package.py`: a plate behind the screen, a thinner strip under it and two side bars, on a 1.65 mm printed floor. Still to check: the window position against each panel's own borders.
+
+**Base:** the 0.3 mm recess for the hexagon sticker (`label_cut()`) leaves 1.35 mm of the 1.65 mm floor above it.

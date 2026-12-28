@@ -1,0 +1,388 @@
+[
+ {
+  "title": "Prepare the printed body",
+  "adds": [
+   "body",
+   "inserts"
+  ],
+  "dir": [
+   0,
+   0,
+   1
+  ],
+  "dist": 25,
+  "fixed": [
+   "body"
+  ],
+  "view": [
+   -0.55,
+   -1,
+   -0.5
+  ],
+  "do": "Press the two M2.5 threaded inserts into the lugs at the bottom front corners, from below, with a soldering iron at about 220 °C. Clean strings out of the grille and the USB-C opening.",
+  "tools": "Soldering iron with an insert tip",
+  "check": "The inserts sit flush and square, and a screw turns in by hand."
+ },
+ {
+  "title": "Fit the parts on the back wall",
+  "adds": [
+   "glow_lights",
+   "sensor",
+   "usb"
+  ],
+  "dir": [
+   0,
+   1,
+   0
+  ],
+  "dist": 55,
+  "view": [
+   0.35,
+   -1,
+   0.45
+  ],
+  "do": "Glue black cloth inside the grille. Fit the two back glow lights beside it, the temperature board behind the four small vent holes, and the USB-C board behind its opening.",
+  "tools": "Tweezers, small screwdriver",
+  "check": "A USB-C plug goes in fully and doesn't push the board.",
+  "warn": "Not buildable yet. The USB-C board needs the space the speaker sits in (problem 2), and the temperature board touches the left glow light (problem 4)."
+ },
+ {
+  "title": "Fit the speaker",
+  "adds": [
+   "speaker_box",
+   "speaker"
+  ],
+  "dir": [
+   0,
+   1,
+   0
+  ],
+  "dist": 55,
+  "view": [
+   0.5,
+   -1,
+   0.5
+  ],
+  "do": "On the bench, seat the speaker in its box with the cone facing out, run a thin bead of sealant around the rim and seal the wire exit. Slide the box to the back with the cone facing the grille.",
+  "tools": "Sealant",
+  "check": "Press the cone gently: it should return slowly, which means the box is airtight."
+ },
+ {
+  "title": "Fit the main board",
+  "adds": [
+   "feather"
+  ],
+  "dir": [
+   0,
+   1,
+   0
+  ],
+  "dist": 55,
+  "view": [
+   0.5,
+   -1,
+   0.35
+  ],
+  "do": "Load the firmware over USB first, because this port is inside the case. Then slide the board in above the speaker box, parts facing down, and lean it against the inside of the 45° slope.",
+  "tools": "Computer with a USB-C cable, screwdriver",
+  "check": "The board joins the Wi-Fi with the case closed over it.",
+  "warn": "The posts that hold this board aren't drawn yet."
+ },
+ {
+  "title": "Fit the touch pads and top lights",
+  "adds": [
+   "pads",
+   "light_bar",
+   "top_lights"
+  ],
+  "dir": [
+   0,
+   0,
+   1
+  ],
+  "dist": 14,
+  "view": [
+   0.35,
+   -1,
+   -0.55
+  ],
+  "do": "Lay the copper tape in three pads on the underside of the top, leaving the slot for the lights clear. Solder a lead to each pad. Solder the seven lights in a chain on the printed bar, 13 mm apart, then fix the bar under the slot.",
+  "tools": "Soldering iron, scissors, multimeter",
+  "check": "No pad touches another. All seven lights work from the bench supply before they go in."
+ },
+ {
+  "title": "Fit the low boards",
+  "adds": [
+   "rtc",
+   "gauge",
+   "switch"
+  ],
+  "dir": [
+   0,
+   1,
+   0
+  ],
+  "dist": 55,
+  "view": [
+   0.45,
+   -1,
+   0.5
+  ],
+  "do": "Put a CR1220 coin cell in the clock board first. Fit the clock board on the left, the battery gauge on the right and the power switch board above the gauge.",
+  "tools": "Screwdriver",
+  "check": "The coin cell reads about 3 V.",
+  "warn": "The posts for these boards aren't drawn yet."
+ },
+ {
+  "title": "Lay in the steel",
+  "adds": [
+   "steel_plate",
+   "steel_bars",
+   "steel_block"
+  ],
+  "dir": [
+   0,
+   1,
+   0
+  ],
+  "dist": 55,
+  "view": [
+   0.4,
+   -1,
+   0.6
+  ],
+  "do": "File off sharp edges and cover the steel with polyimide tape so it can't short a board. Slide the floor plate in over the two screw lugs and lower it to the floor, then add the two side bars, then the stack of four pieces in the middle.",
+  "tools": "File, polyimide tape",
+  "check": "Nothing rattles. Leave the middle stack loose until the balance check in the last step.",
+  "lift": {
+   "steel_plate": 3.8
+  }
+ },
+ {
+  "title": "Load the board rack and fit it",
+  "adds": [
+   "rack",
+   "charger",
+   "adapter",
+   "wiring_board"
+  ],
+  "dir": [
+   0,
+   1,
+   0
+  ],
+  "dist": 55,
+  "view": [
+   0.45,
+   -1,
+   0.5
+  ],
+  "do": "Take the round power jack off the charger board. On the bench, put the wiring board, the screen adapter and the charger in the rack, back to front. Slide the rack in on top of the steel.",
+  "tools": "Soldering iron, solder wick",
+  "check": "The charger is at the front, clear of the wiring board, so its heat can get out."
+ },
+ {
+  "title": "Fit the side boards and fuses",
+  "adds": [
+   "amp",
+   "accel",
+   "boost",
+   "fuses"
+  ],
+  "dir": [
+   0,
+   1,
+   0
+  ],
+  "dist": 55,
+  "view": [
+   0.1,
+   -1,
+   0.55
+  ],
+  "do": "On the left: the amplifier low, the motion sensor above it. On the right: the 5 V booster low, the two fuses above it.",
+  "tools": "Screwdriver",
+  "check": "The motion sensor is firmly fixed. If it moves, the clock will misread pushes and taps.",
+  "warn": "The mounts for these boards aren't drawn yet."
+ },
+ {
+  "title": "Fit the battery cradles",
+  "adds": [
+   "contacts",
+   "cradles"
+  ],
+  "dir": [
+   0,
+   1,
+   0
+  ],
+  "dist": 55,
+  "view": [
+   0.35,
+   -1,
+   0.5
+  ],
+  "do": "Slide a metal contact into each end of both cradles and solder the leads. Slide the cradles in with their open side facing you.",
+  "tools": "Soldering iron",
+  "check": "With a multimeter, the two cradles are wired in parallel: plus to plus, minus to minus."
+ },
+ {
+  "title": "Wire it and test without batteries",
+  "adds": [],
+  "wires": true,
+  "view": [
+   0.4,
+   -1,
+   0.55
+  ],
+  "do": "Plug in the three sensor cables, then the power, light, speaker, touch and screen leads. Power it from USB-C with no cells in.",
+  "tools": "Multimeter, USB-C charger",
+  "check": "3.3 V and 5 V are right, every board answers, lights and speaker work. Only then fit cells.",
+  "warn": "The wires in this view show which boards connect, not real lengths or routes."
+ },
+ {
+  "title": "Fit the two cells",
+  "adds": [
+   "cells"
+  ],
+  "dir": [
+   0,
+   1,
+   0
+  ],
+  "dist": 55,
+  "view": [
+   0.35,
+   -1,
+   0.5
+  ],
+  "do": "Check both cells are the same model and within 0.05 V of each other. Push them in from the front, both the same way up.",
+  "tools": "Multimeter",
+  "check": "The clock wakes on battery and the gauge shows a sensible level.",
+  "warn": "Don't fit cells until the protection circuit exists (problem 5). A cell in backwards would short the other one."
+ },
+ {
+  "title": "Add the front steel strip",
+  "adds": [
+   "steel_strip"
+  ],
+  "dir": [
+   0,
+   1,
+   0
+  ],
+  "dist": 45,
+  "view": [
+   0.4,
+   -1,
+   0.6
+  ],
+  "do": "Lay the thin strip on the floor at the front, between the two screw lugs.",
+  "tools": "None",
+  "check": "It lies flat and doesn't cover the inserts."
+ },
+ {
+  "title": "Build the face on the bench",
+  "adds": [
+   "face",
+   "fl_leds",
+   "cover",
+   "screen",
+   "frame"
+  ],
+  "bench": [
+   "face"
+  ],
+  "dirs": {
+   "screen": [
+    0,
+    -1,
+    0
+   ],
+   "frame": [
+    0,
+    -1,
+    0
+   ],
+   "cover": [
+    0,
+    1,
+    0
+   ],
+   "fl_leds": [
+    0,
+    1,
+    0
+   ]
+  },
+  "dist": 40,
+  "offset": [
+   0,
+   -60,
+   0
+  ],
+  "view": [
+   0.8,
+   -1,
+   0.35
+  ],
+  "do": "Set the front light guide in the opening from outside, with its row of small warm and cool LEDs below it. From behind, lay the e-paper panel against it, then the frame. Don't press on the glass.",
+  "tools": "Lint-free cloth, tweezers",
+  "check": "No dust behind the light guide, and the picture area is centred in the opening.",
+  "warn": "How the frame holds to the face isn't drawn yet: small clips or screws."
+ },
+ {
+  "title": "Close the case",
+  "adds": [
+   "screws"
+  ],
+  "moves": [
+   "face",
+   "fl_leds",
+   "cover",
+   "screen",
+   "frame"
+  ],
+  "dir": [
+   0,
+   1,
+   0
+  ],
+  "dirs": {
+   "screws": [
+    0,
+    0,
+    1
+   ]
+  },
+  "dist": 60,
+  "view": [
+   -0.5,
+   -1,
+   -0.35
+  ],
+  "do": "Fold the screen ribbon back to its adapter. Slide the two tongues on the screen frame under the top of the body, close the bottom, then drive the two M2.5 screws up from the base.",
+  "tools": "M2.5 driver",
+  "check": "The gap around the face is even, and no wire is trapped."
+ },
+ {
+  "title": "Label it and check the balance",
+  "adds": [
+   "sticker"
+  ],
+  "dir": [
+   0,
+   0,
+   1
+  ],
+  "dist": 20,
+  "view": [
+   -0.4,
+   -1,
+   -0.7
+  ],
+  "do": "Stick the hexagon label in its recess on the base. Stand the clock up, then rock it back to 45°. If either rest feels weak, open the face and move or trim the middle steel stack.",
+  "tools": "Kitchen scale",
+  "check": "It stands firmly upright, catches at 45°, and weighs about 565 g."
+ }
+]

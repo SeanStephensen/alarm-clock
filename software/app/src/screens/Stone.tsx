@@ -6,7 +6,7 @@ import Svg, { G, Text as SvgText } from 'react-native-svg';
 import { backs, dayTurn, eveTurn, under } from '../art.ts';
 import { clockTime, dateKey, editStone, hasBedSensor, leads, removeStone, rests, STEP, stoneLines, turn, upcoming } from '../logic.ts';
 import { sideMatrix, Sign } from '../marks.tsx';
-import { TYPE_INFO, type Stone, type VakState } from '../model.ts';
+import { RINGS, STOP_INFO, STOPS, TYPE_INFO, type Stone, type VakState } from '../model.ts';
 import type { Go } from '../Nav.tsx';
 import { Logo, onStage, Shade, Stage, Tap, Title, useScene, Voice } from '../Stage.tsx';
 import { LIGHT, LINE, onStone, words } from '../theme.ts';
@@ -48,6 +48,11 @@ export function StoneScreen({ state, now, cairnId, stoneId, update, go }: {
   if (state.clocks.length > 1) {
     const i = state.clocks.findIndex((c) => c.id === stone.clockId);
     lines.push({ text: `It is in the ${room}.`, next: () => edit({ clockId: state.clocks[(i + 1) % state.clocks.length].id }) });
+  }
+
+  if (RINGS.includes(stone.type)) {
+    const stop = stone.stop ?? 'move';
+    lines.push({ text: STOP_INFO[stop].rule, next: () => edit({ stop: STOPS[(STOPS.indexOf(stop) + 1) % STOPS.length] }) });
   }
 
   return (

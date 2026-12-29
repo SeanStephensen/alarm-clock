@@ -1,4 +1,4 @@
-import { DAYS, TYPE_INFO, TYPES, newId } from './model.ts';
+import { DAYS, STOP_INFO, TYPE_INFO, TYPES, newId } from './model.ts';
 import type { Cairn, Minutes, Scene, Stone, StoneType, VakState } from './model.ts';
 import { sunTimes } from './sun.ts';
 
@@ -185,9 +185,21 @@ export interface Moment {
   says: string;
   screen?: string;
   loud: boolean;
+  /** The stone ringing at this minute, until it is stopped. */
+  ringing?: Stone;
   /** The bed sensor is being listened to. */
   watching: boolean;
 }
+
+/** How long the room lets a stone ring before the day moves on. */
+const RING = 5;
+
+/** Stopping quiets everything ringing on that one clock. Every other clock stays as it was. */
+export const stopClock = (c: Cairn, ringing: Stone, t: Minutes, stopped: string[]) => [
+  ...stopped,
+  ...c.stones.filter((x) => x.id === ringing.id
+    || (x.clockId === ringing.clockId && (x.type === 'chime' || x.type === 'thunder') && x.at <= t && t < x.at + RING)).map((x) => x.id),
+];
 
 /** From this minute on, a tide stone watches the bed: once the last waking stone has had its say. */
 const watchFrom = (stones: Stone[]) =>
@@ -201,12 +213,14 @@ export function tideWakesAt(stones: Stone[], down: Minutes): Minutes | undefined
   return at <= tide.at ? at : undefined;
 }
 
-export function momentAt(state: VakState, c: Cairn, date: Date, span: Span, t: Minutes, inBedFrom?: Minutes): Moment {
+export function momentAt(state: VakState, c: Cairn, date: Date, span: Span, t: Minutes, inBedFrom?: Minutes, stopped: string[] = []): Moment {
   const live = inOrder(c.stones).filter((x) => !rests(x, date) && x.at >= span.from && x.at <= span.to);
   let light = 0;
   let white = false;
   let screen: string | undefined;
   let loud = false;
+  let ringing: Stone | undefined;
+  const quiet = (x: Stone) => `${STOP_INFO[x.stop ?? 'move'].did} It is quiet.`;
   let says = span.name === 'Morning' ? 'Everything is quiet.' : 'The evening is yours.';
   // Before a sunset begins, its light is already on.
   const down = live.find((x) => x.type === 'sunset');
@@ -232,10 +246,16 @@ export function momentAt(state: VakState, c: Cairn, date: Date, span: Span, t: M
         break;
       case 'chime':
         says = ['A bell wakes you.', 'Birds wake you.', 'A piano wakes you.'][x.choice ?? 0];
+        if (stopped.includes(x.id)) says = quiet(x);
+        else if (t < x.at + RING) ringing = x;
         break;
       case 'thunder':
         says = `The ${room(state, x)} is loud now.`;
-        loud = t < x.at + 5;
+        if (stopped.includes(x.id)) says = quiet(x);
+        else if (t < x.at + RING) {
+          ringing = x;
+          loud = true;
+        }
         break;
       case 'note':
         screen = x.words?.trim() || undefined;
@@ -251,12 +271,14 @@ export function momentAt(state: VakState, c: Cairn, date: Date, span: Span, t: M
   if (tide && inBedFrom !== undefined && t >= inBedFrom) {
     const again = tideWakesAt(live, inBedFrom);
     if (again === undefined || t < again) says = 'You are back in bed.';
+    else if (stopped.includes(tide.id)) says = quiet(tide);
     else {
       says = tide.choice === 1 ? 'Up again. It is loud now.' : 'Up again. The bell rings.';
-      loud = tide.choice === 1 && t < again + 5;
+      if (t < again + RING) ringing = tide;
+      loud = tide.choice === 1 && t < again + RING;
     }
   } else if (watching && t >= watchFrom(live) + 5) says = 'The tide stone is watching.';
-  return { light, white, says, screen, loud, watching };
+  return { light, white, says, screen, loud, ringing, watching };
 }
 
 // --- Which of the two scenes to show ------------------------------------------

@@ -18,8 +18,9 @@ The iPhone app that sets the clocks. An alarm is a **cairn**, and each sentence 
 
 - The waking stone (the first chime) carries the other morning stones when it turns, so the sunrise stays ahead of it and the kitchen stays behind it.
 - A stone can rest once. It loses its colour, only that date is affected, and every other stone stays armed (R-02).
+- Each stone that rings says how it stops: change its position (the default), touch the top, or rock it. Changing position works from either rest, so it doesn't matter how the clock stood at bedtime. The rule and its odd cases are in `app/src/moves.ts` and `docs/firmware-outline.md`.
 - The tide stone needs a bed sensor (R-79) and is only offered once one is on. Its time is a cutoff. It starts watching five minutes after the last morning chime or thunder, and wakes you if the bed holds weight for the minutes you set. With no sensor, or one that is offline, it does nothing and every other stone is untouched. It can never stop an alarm.
-- The room plays the next cairn through, minute by minute.
+- The room plays the next cairn through, minute by minute. When a clock rings, time slows down and you can stop it there.
 - Day and evening views, changed by the clocks' wake-up and bedtime, by the sun, or by hand.
 - Clocks belong to a group (R-78). A clock carries no owner, so a shared clock can sit in two groups later without a new data shape.
 
@@ -27,7 +28,7 @@ The iPhone app that sets the clocks. An alarm is a **cairn**, and each sentence 
 Saving, the update screen, the bed sensor and "Add a clock" show how they will look and feel. They reach no clock or sensor. The app plays no sound yet.
 
 ## Layout
-- `app/src/model.ts`, `logic.ts`, `sun.ts`: the alarm rules, with no screen code, so they can be tested alone and moved elsewhere
+- `app/src/model.ts`, `logic.ts`, `moves.ts`, `sun.ts`: the alarm rules, with no screen code, so they can be tested alone and moved elsewhere
 - `app/src/screens/`: one file per screen or small group of screens
 - `app/src/art.ts`: the list of pictures
 - `app/assets/`: rendered stones and rooms from the clock model

@@ -16,6 +16,26 @@
 - **Network**: Wi-Fi sync on a schedule; mDNS name per clock; clocks talk over the LAN; updates over Wi-Fi with two app slots so a bad update rolls back.
 - **Time**: NTP when online; ESP32-S3 clock (or the RTC board) when not.
 
+## Stopping by changing position (R-42)
+*Decided 2026-12-29: any change from one rest to the other stops the alarm, from either one. The rest of this section is a proposal.* The rule is written and tested in `software/app/src/moves.ts`, and the firmware should follow the same tests. Principle: when unsure, keep ringing.
+
+The clock notes the first rest it is settled in once the sound begins. Settling in the other rest stops the sound. Settled means within 15° of a rest and still (3° or less) for 1 second. All these numbers are first guesses, to be measured on the breadboard.
+
+| Case | What the clock does |
+|---|---|
+| Bumped, or moved and put back as it was | Keeps ringing |
+| Already being moved when the sound begins | That move doesn't count. The next one does |
+| Moved during a snooze | Ignored. The position is noted fresh when it rings again |
+| Picked up and carried | Keeps ringing in the hand. The position it is put down in decides |
+| On its face, back or side, or on the floor | Not a rest, so it keeps ringing (face-down stays its own optional input, R-47) |
+| Moved before the alarm | Does nothing, so bedtime handling can't switch off the morning. Early turn-off (R-02) needs its own input |
+| Several sounds on one clock | One change stops them all, on that clock only (R-02) |
+| Sloped or soft surface | Counts as the nearer rest, within 15° |
+| Set to "rock to stop" but standing upright | Pushing it back counts too, because it can only rock while leaning. A swing under 8° is a bump |
+| Position sensor fails | A long hold on the top always stops the sound, whatever the setting. The hidden power button (R-58) is the last resort |
+
+A push back can take a few seconds to settle. While it moves, the sound could drop to quiet for up to 5 seconds, and return if it settles where it began.
+
 ## External sensors (R-79, option)
 - The alarm system's leader clock can listen to an ESPHome device on the home network (for example the Bed Presence sensor) through ESPHome's local API, with no cloud. Each group pairs its own sensors, like its clocks (R-78).
 - In the app a sensor shows up as a condition a stone can use, for example "if back in bed within 20 minutes of stopping, ring the kitchen clock". Behaviour is set in software. First version in the app: one stone type of its own, the Tide stone (`software/README.md`), so the other stones stay simple.

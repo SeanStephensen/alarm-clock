@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import * as L from '../src/logic.ts';
+import { ROCK, stopsAt, type Reading } from '../src/moves.ts';
 import { firstState, MAX_STONES } from '../src/model.ts';
 import { sunTimes } from '../src/sun.ts';
 
@@ -149,4 +150,86 @@ test('an app saved before the sensor existed still works', () => {
   const old = JSON.parse(JSON.stringify(firstState()));
   delete old.groups[0].bedSensor;
   assert.equal(L.hasBedSensor(old), false);
+});
+
+// --- Stopping a clock by moving it ---------------------------------------------
+
+/** Readings ten times a second: each part goes to a tilt and stays there for some seconds. */
+const tip = (...parts: [tilt: number, seconds: number, onSide?: boolean][]): Reading[] => {
+  const out: Reading[] = [];
+  let was = parts[0][0];
+  for (const [tilt, seconds, onSide] of parts) {
+    const n = Math.round(seconds * 10);
+    for (let i = 1; i <= n; i++) out.push({ s: out.length / 10, tilt: was + (tilt - was) * Math.min(1, i / 4), onSide });
+    was = tilt;
+  }
+  return out;
+};
+/** A push that dies down around the leaning rest. */
+const rocking: [number, number][] = [[57, 0.5], [35, 0.5], [52, 0.5], [40, 0.5], [45, 2]];
+
+test('changing position stops it from either rest, once it has settled', () => {
+  const back = stopsAt(tip([0, 3], [45, 3]))!;
+  assert.ok(back >= 4 && back < 5, `${back}`);
+  assert.ok(stopsAt(tip([45, 3], [0, 3])));
+});
+
+test('asleep with it already leaning: staying there does not stop it', () => {
+  assert.equal(stopsAt(tip([45, 60])), undefined);
+});
+
+test('a bump, or a move that ends where it began, does not stop it', () => {
+  assert.equal(stopsAt(tip([0, 2], [6, 0.4], [0, 5])), undefined);
+  assert.equal(stopsAt(tip([45, 2], ...rocking)), undefined);
+  assert.equal(stopsAt(tip([0, 2], [40, 0.4], [0, 5])), undefined);
+});
+
+test('carried or fallen, it rings until it is put down in the other position', () => {
+  const hand: [number, number][] = [[30, 0.5], [70, 0.5], [20, 0.5], [55, 0.5], [10, 0.5]];
+  assert.equal(stopsAt(tip([45, 2], ...hand, [45, 3])), undefined, 'put down as it was');
+  assert.ok(stopsAt(tip([45, 2], ...hand, [0, 3])), 'put down the other way');
+  assert.equal(stopsAt(tip([0, 2], [-90, 20])), undefined, 'on its face');
+  assert.equal(stopsAt(tip([0, 2], [90, 20])), undefined, 'on its back');
+  assert.equal(stopsAt(tip([0, 2], [45, 20, true])), undefined, 'on its side');
+});
+
+test('a move already under way when the sound begins does not count, the next one does', () => {
+  const moving = tip([20, 0.2], [45, 3]);
+  assert.equal(stopsAt(moving), undefined);
+  assert.ok(stopsAt(tip([20, 0.2], [45, 3], [0, 3])));
+});
+
+test('a sloped surface still reads as one of the two', () => {
+  assert.ok(stopsAt(tip([10, 2], [55, 3])));
+});
+
+test('rocking is its own way to stop, and works from upright too', () => {
+  assert.ok(stopsAt(tip([45, 2], ...rocking), 'rock'));
+  assert.equal(stopsAt(tip([45, 2], [45 + ROCK - 2, 0.4], [45, 3]), 'rock'), undefined, 'a bump');
+  assert.ok(stopsAt(tip([0, 2], [45, 3]), 'rock'), 'asleep with it upright');
+  assert.equal(stopsAt(tip([45, 2], [0, 3]), 'rock'), undefined);
+});
+
+test('set to touch, no movement stops it', () => {
+  assert.equal(stopsAt(tip([0, 2], [45, 3]), 'touch'), undefined);
+});
+
+test('stopping the bedroom leaves the kitchen to ring', () => {
+  const s = firstState();
+  const c = get(s, 1);
+  const span = L.spans(c)[0];
+  const ring = L.momentAt(s, c, mon(0), span, 391).ringing!;
+  assert.equal(ring.id, 'm2');
+  const stopped = L.stopClock(c, ring, 391, []);
+  const after = L.momentAt(s, c, mon(0), span, 392, undefined, stopped);
+  assert.equal(after.ringing, undefined);
+  assert.equal(after.says, 'You moved it. It is quiet.', 'a stone saved before this choice stops by moving');
+  assert.equal(L.momentAt(s, c, mon(0), span, 406, undefined, stopped).ringing?.id, 'm3');
+});
+
+test('one change stops every sound on that clock, and only that clock', () => {
+  let s = L.editStone(firstState(), 'day-1', 'm3', { clockId: 'bedroom', at: 392 });
+  assert.deepEqual(L.stopClock(get(s, 1), get(s, 1).stones[2], 393, []), ['m2', 'm3']);
+  s = L.editStone(s, 'day-1', 'm3', { clockId: 'kitchen' });
+  assert.deepEqual(L.stopClock(get(s, 1), get(s, 1).stones[2], 393, []), ['m3']);
 });

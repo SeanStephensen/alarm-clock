@@ -5,6 +5,9 @@ export type StoneType = 'sunrise' | 'chime' | 'thunder' | 'note' | 'rain' | 'sun
 export type Scene = 'day' | 'evening';
 export type ViewRule = 'sun' | 'clocks' | 'hand';
 
+/** What quiets a ringing clock. 'move' is any change of position, from either rest to the other. */
+export type Stop = 'move' | 'touch' | 'rock';
+
 /** Minutes after midnight, 0 to 1439. */
 export type Minutes = number;
 
@@ -33,6 +36,8 @@ export interface Stone {
   lasts?: number;
   /** Which light or sound, as an index into the choices for its type. */
   choice?: number;
+  /** For a stone that rings. Missing means 'move'. */
+  stop?: Stop;
   /** Words on the clock's screen, for a note. */
   words?: string;
   /** A date (YYYY-MM-DD) on which this stone stays quiet. */
@@ -117,6 +122,15 @@ export const TYPE_INFO: Record<
     choices: ['Then a bell rings softly.', 'Then it is loud.'],
     lasts: [5, 10, 15, 2],
   },
+};
+
+export const RINGS: StoneType[] = ['chime', 'thunder', 'tide'];
+export const STOPS: Stop[] = ['move', 'touch', 'rock'];
+/** The sentence on a stone, the thing to do in the room, and what you then did. */
+export const STOP_INFO: Record<Stop, { rule: string; act: string; did: string }> = {
+  move: { rule: 'Change its position to stop it.', act: 'Change its position', did: 'You moved it.' },
+  touch: { rule: 'Touch the top to stop it.', act: 'Touch the top', did: 'You touched it.' },
+  rock: { rule: 'Rock it to stop it.', act: 'Rock it', did: 'You rocked it.' },
 };
 
 let made = 0;

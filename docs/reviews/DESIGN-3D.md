@@ -5,11 +5,11 @@
 Page: https://claude.ai/artifact/95EVhjpntJmhZocyxY6DKY (source `site/review/`, model `mech/review/`). Review model 3, 2026-12-29.
 
 ## Findings and proposed solutions (review model 3, 2026-12-29)
-All proposals, not yet approved. The original detail of each problem is on the page.
+Problem 1's case split is approved (2026-12-29). The rest are proposals, not yet approved. The original detail of each problem is on the page.
 
 | # | Problem | State | Solution | Backup or still open |
 |---|---|---|---|---|
-| 1 | The screen can't go into the case as it was split | Fixed on this page | I moved the split to just behind the screen. Now every part slides in from the front, and I checked each path. The cost is a fine line around the case 7.6 mm behind the face, where the old split followed an existing crease. | None needed |
+| 1 | The screen can't go into the case as it was split | **Approved 2026-12-29** | I moved the split to just behind the screen. Now every part slides in from the front, and I checked each path. The cost is a fine line around the case 7.6 mm behind the face, where the old split followed an existing crease. | None needed |
 | 2 | The USB-C board and the speaker need the same space | Solved in the model | Use a socket that points straight out: GCT USB4750-GF-C, 6.84 mm deep, CAD 2.42 at DigiKey.ca, 172 in stock. It goes on a strip of prototype board held in the new sound collar, clear of the speaker. The opening gets smaller to suit, and the recess goes from 2 mm to 0.5 mm. | If the pins don't match the prototype board's holes, wire them directly. The maker's drawing couldn't be opened to check. |
 | 3 | The boards are bigger than the earlier model assumed | Fixed on this page | I rearranged the inside with real sizes. Everything now fits the approved outside shape. The charger's round jack must come off, and its size needs measuring. | None needed |
 | 4 | The temperature board touches the left glow light | Solved in the model | Both glow lights move up 11 mm, and the board sits further in, behind a short duct to the vent holes. Same Adafruit 5665 board, no new part. The lights still clear the speaker and grille. One of the four holes ends up behind the collar, so three do the work. | Swap to a smaller sensor board if the readings run warm. |
@@ -19,6 +19,7 @@ All proposals, not yet approved. The original detail of each problem is on the p
 | 8 | The speaker sits lower than its grille | Solution to test | Leave the speaker low for balance and add a printed collar with foam that joins it to the grille. A quick calculation says the grille lets sound through freely up to about 4 kHz. No bought part except foam tape. | If it measures under 80 dB, enlarge the grille downwards on both sides of the USB-C socket. |
 | 9 | Board mounts and screen clips aren't drawn | Solved in the model | Every board now has a place to sit. Main board: four pegs and two pairs of hooks on the slope. Charger, screen adapter and wiring board: grooves in the rack. Amplifier, motion sensor and booster: grooves on the battery cradles. Clock board, gauge and power switch: slots on the speaker box. Temperature board: posts and two M2.5 screws. Screen: pressed forward by four foam pads, no screws. | Screws into threaded inserts where a groove turns out loose. |
 | 10 | Parts missing from the order list | Mostly chosen | Battery contacts: Keystone 209 and 228, two of each, CAD 1.48 in all. Screen lights: Adafruit 6141 warm and 6139 cool, three of each, USD 15. Clear front: 3 mm acrylic, laser cut. Wiring board and USB-C strip: Adafruit 4785 prototype board. Screws: Keystone 29301, M2.5 x 6 mm. | Still to pick: the threaded inserts, foam tape and grille cloth. The warm lights are out of stock until about 25 January. |
+| 11 | The base no longer rocks | Under test | The base curve is being redesigned with small test prints before anything else depends on it. The base, the steel weights and the base sticker shown here are the old version. | Taking the flat away isn’t enough: by calculation the clock would settle near 59°, not 45°. The curve or the weights have to move too. |
 
 None of these holds up the first test order (`bom/README.md`, sorted by test on 2026-12-29).
 
@@ -30,11 +31,12 @@ None of these holds up the first test order (`bom/README.md`, sorted by test on 
 - Not confirmed: the USB-C socket's pin spacing, the size and price of the ABRA protection board, the thickness of the light filaments, the size of the battery contacts and the inserts.
 
 ## Proposed changes in the review model, not yet approved
-- Case split moved from 32 mm to 7.6 mm behind the face, so the screen fits in. This replaces the front and back in `mech/print/parts.py`.
+- (Approved 2026-12-29) Case split moved from 32 mm to 7.6 mm behind the face, so the screen fits in. It replaces the front and back in `mech/print/parts.py`, which get redrawn once the base shape is settled.
 - USB-C opening closed up around the slim socket, recess 0.5 mm instead of 2 mm. Power button hole: a 2 mm hexagon to match the vent (`mech/concept/vak.py`).
 - Top: 2 mm thick with seven hexagon pockets thinned to 0.8 mm, and a flat black mask under it.
 - Main board under the 45 degree slope; charger, screen adapter and wiring board in a rack between the cells; the other boards on the cradles and the speaker box.
 - Battery cradles turned to open forwards; speaker box 2.7 mm larger; new sound collar behind the grille; steel front strip 80 mm long instead of 88 mm.
 
 ## Approval
-Date and the owner's words go here.
+- 2026-12-29, case split only: "For Vak seam, yes."
+- Whole design: still open, and it waits for the base shape.

@@ -1,4 +1,6 @@
-# Printed parts (proposed split)
+# Printed parts (old split, don't print the case yet)
+
+**2026-12-29:** the approved split is 7.6 mm behind the face (`mech/review/model.py`), not the 32 mm one below, and the base shape is under test. The case parts here get redrawn once the base is settled. The two test samples are still good to print.
 
 `python3 parts.py` splits the approved case into printable parts, checks that they clear each other and the packaged electronics, and prints sizes and weights. It writes STL files to `out/` (not tracked). These are for sizing and pricing, not release files: details such as contacts, clips and tolerances come at CDR.
 

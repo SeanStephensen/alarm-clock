@@ -30,7 +30,7 @@
    "g": "Case",
    "pn": "MECH003",
    "q": 1,
-   "what": "The rest of the case in one piece, open at the front. Same outside shape you approved. Holds the grille, vent, USB-C opening and sticker recess.",
+   "what": "The rest of the case in one piece, open at the front. Same outside shape you approved. Holds the grille, vent, USB-C opening and sticker recess. The base curve is under test and will change.",
    "mat": "Recycled PETG",
    "made": "3D printed",
    "st": "proposed",
@@ -877,7 +877,7 @@
  "problems": [
   {
    "t": "The screen can't go into the case as it was split",
-   "lvl": "Fixed on this page",
+   "lvl": "Approved 29 December",
    "p": [
     "face",
     "frame",
@@ -890,7 +890,7 @@
    ],
    "explode": 0.55,
    "d": "The proposed split was 32 mm back. The case narrows towards the back, so that opening is only 76 mm wide at the top, and the screen is 91 mm.",
-   "s": "I moved the split to just behind the screen. Now every part slides in from the front, and I checked each path. The cost is a fine line around the case 7.6 mm behind the face, where the old split followed an existing crease."
+   "s": "I moved the split to just behind the screen. Now every part slides in from the front, and I checked each path. The cost is a fine line around the case 7.6 mm behind the face, where the old split followed an existing crease. You approved this split on 29 December."
   },
   {
    "t": "The USB-C board and the speaker need the same space",
@@ -1062,6 +1062,25 @@
    "d": "Battery contacts, protection board, push button, bare wiring board, screen light LEDs and guide, black grille cloth, speaker sealant.",
    "s": "Battery contacts: Keystone 209 and 228, two of each, CAD 1.48 in all. Screen lights: Adafruit 6141 warm and 6139 cool, three of each, USD 15. Clear front: 3 mm acrylic, laser cut. Wiring board and USB-C strip: Adafruit 4785 prototype board. Screws: Keystone 29301, M2.5 x 6 mm.",
    "t2": "Still to pick: the threaded inserts, foam tape and grille cloth. The warm lights are out of stock until about 25 January."
+  },
+  {
+   "t": "The base no longer rocks",
+   "lvl": "Under test",
+   "p": [
+    "body",
+    "steel_plate",
+    "steel_strip",
+    "steel_block",
+    "steel_bars"
+   ],
+   "view": [
+    1,
+    0.35,
+    0.15
+   ],
+   "d": "The 20 mm flat at 45° holds the second position firmly, but it stops the clock rocking back and forth. You want a curve it can rock on and settle.",
+   "s": "The base curve is being redesigned with small test prints before anything else depends on it. The base, the steel weights and the base sticker shown here are the old version.",
+   "t2": "Taking the flat away isn’t enough: by calculation the clock would settle near 59°, not 45°. The curve or the weights have to move too."
   }
  ],
  "wires": [

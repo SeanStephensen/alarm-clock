@@ -29,8 +29,8 @@ Before the CDR only parts for a named test are ordered, riskiest test first (own
 | 1 First test order | DigiKey (ships free, over CAD 100). Import file: `digikey-test-order-1.csv` | 183 |
 | | One screen from Good Display, by 15 January, before Chinese New Year; 25 plus about 25 shipping, and GST and a possible courier fee on top | 50 |
 | | Two cells, only if the owner's own fail the checks | 0 or 16 |
-| 2 Second test order | Light guide and side lights, battery protection board, slim USB-C socket, small power button (none chosen yet), power switch (back about 2 February) | not priced yet |
-| 3 After the CDR | Temperature sensor, clock-keeping board, lights cut-off, steel, screws and wiring; everything for clock 2 | about 115, before clock 2's boards |
+| 2 Second test order | Battery protection board (ABRA, price to confirm), clear front and six light filaments, slim USB-C socket, prototype board, power button, power switch (back about 2 February). Mostly under DigiKey's free-shipping limit, so it carries shipping | about 46, plus the protection board and shipping |
+| 3 After the CDR | Second pack of top lights (14 per clock), battery contacts, screws, temperature sensor, clock-keeping board, lights cut-off, steel, wiring; screen, cells and lights for clock 2 | about 126, before clock 2's boards |
 | 5 Optional | Bed presence sensor | 76 |
 
 | Test, riskiest first | Why it could change the design | Also needs |

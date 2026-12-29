@@ -88,8 +88,9 @@ def port_cut():
     back=Plane(origin=(0,D,PORT_Z),x_dir=(1,0,0),z_dir=(0,-1,0))
     pocket=extrude(back.offset(-1)*RectangleRounded(POCKET_W,POCKET_H,2.0),amount=POCKET_D+1)
     slot=extrude(back*SlotCenterToCenter(8.94-3.26,3.26),amount=9)
-    # hidden power button (R-58): 2 mm pinhole 12 mm to the right of the port
-    pin=extrude(Plane(origin=(12,D,PORT_Z),x_dir=(1,0,0),z_dir=(0,-1,0))*Circle(1.0),amount=9)
+    # hidden power button (R-58): 12 mm to the right of the port, a 2 mm hexagon to match the vent
+    # (2026-12-29; it was drawn round before the hexagon holes were chosen). A paperclip is about 1 mm.
+    pin=_hex_cut(12,PORT_Z,VENT_AF,9)
     return pocket+slot+pin
 # Speaker grille and temperature vent (owner, 2026-12-26: hexagon holes). Hexagons point up,
 # so they print without bridging. 2.6 mm across flats, 1.2 mm of plastic between holes;

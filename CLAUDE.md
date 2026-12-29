@@ -18,7 +18,7 @@ A system of identical e-ink alarm clocks (bedside, kitchen, desk) with a built-i
 
 ## Key decisions (details in docs/decisions.md)
 Search `docs/decisions.md` before asking the owner anything, and log every answer there the same day (studio RULES.md section 13).
-- 2026-12-18: Settings through a web page served by the clock; no native app for now.
+- 2026-12-26: iPhone app first (R-05), in `software/app` (Expo, React Native). Read `software/README.md` before app work. Supersedes the 2026-12-18 web page.
 - 2026-12-18: Every room gets the same device; each unit has its own ID and settings.
 - 2026-12-18: Clocks are controllers for one software alarm system. Alarm behaviour details at requirements.
 - 2026-12-22: How each clock's part of an alarm turns off is set per device; stopping the bedside clock does NOT cancel the kitchen backup (supersedes "dismiss on one dismisses on all").

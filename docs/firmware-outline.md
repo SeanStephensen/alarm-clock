@@ -16,6 +16,11 @@
 - **Network**: Wi-Fi sync on a schedule; mDNS name per clock; clocks talk over the LAN; updates over Wi-Fi with two app slots so a bad update rolls back.
 - **Time**: NTP when online; ESP32-S3 clock (or the RTC board) when not.
 
+## External sensors (R-79, option)
+- The alarm system's leader clock can listen to an ESPHome device on the home network (for example the Bed Presence sensor) through ESPHome's local API, with no cloud. Each group pairs its own sensors, like its clocks (R-78).
+- In the app a sensor shows up as a condition a stone can use, for example "if back in bed within 20 minutes of stopping, ring the kitchen clock". Behaviour is set in software. First version in the app: one stone type of its own, the Tide stone (`software/README.md`), so the other stones stay simple.
+- If the sensor is offline, alarms ring as set and the condition is skipped. A sensor can never stop an alarm.
+
 ## Data
 - Each clock keeps its own ID and settings (R-01).
 - Alarm events live in the alarm system; each clock stores the next few days locally so it rings with Wi-Fi down.

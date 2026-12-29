@@ -2,12 +2,12 @@
 Everything is a flat extrusion, so it prints on its side with no supports. Run: python3 kit.py"""
 import math, os, json
 from build123d import *
-from shapely.geometry import Polygon, box
+from shapely.geometry import Polygon, Point, box
 from motion import A, B, C, G
 W=50.0; WALL=1.6; GAP=0.35; CORE_W=46.0; FLOOR=2.0; PETG=1.27e-3
 BAR=(25.4,6.35,44.0); BAR_G=BAR[0]*BAR[1]*BAR[2]*7.85e-3
-Y0,Z0,PITCH=4.4,4.9,7.8; SLOT=(26.0,6.8)     # ladder of slots for the steel
-SHIFT=(.3,2.1,2.4)+(3.4,)*5+(1.5,0)      # each slot moved back this much, to put the balance point where the clock's is
+Y0,Z0,PITCH=4.4,4.9,8.0; SLOT=(26.0,6.8)     # ladder of slots for the steel
+SHIFT=(.3,2.1,2.4)+(3.4,)*5+(1.5,0,0)      # each slot moved back this much, to put the balance point where the clock's is
 os.makedirs('out',exist_ok=True)
 def face(s):
     with BuildSketch() as k:
@@ -19,20 +19,25 @@ def face(s):
         make_face()
     return k.sketch
 def shell(s):
-    o=face(s); return extrude(o-offset(o,-WALL,kind=Kind.INTERSECTION),W)
+    # 0.4 mm bevel on both rims, so a squashed first layer can't stick out and change the roll
+    o=face(s); i=offset(o,-WALL,kind=Kind.INTERSECTION); k=.4
+    p=extrude(o,W)-extrude(i,W)
+    I=Polygon(poly(s).buffer(-.5))
+    rims=[e for e in p.edges() if abs(e.bounding_box().size.Z)<1e-6 and not I.contains(Point(*tuple(e@.5)[:2]))]      # outside only: the full inner width sticks to the bed
+    return chamfer(rims,k)
 def poly(s): return Polygon(s.poly(160)+[(s.D,64.4),(32,86),(0,86)])
 def core2d():
     c=poly(A).intersection(poly(B)).intersection(poly(C)).buffer(-(WALL+GAP),join_style=2).simplify(.02)
     inner=c.buffer(-1.6,join_style=2); slots=[]; z=Z0
     while True:
         y=Y0+(SHIFT[len(slots)] if len(slots)<len(SHIFT) else 0); b=box(y,z,y+SLOT[0],z+SLOT[1])
-        if not c.buffer(-.8).contains(b): break
+        if not c.buffer(-1.19).contains(b): break
         slots.append(b); z+=PITCH
     holes=list(slots)
     back=inner
-    for b in slots: back=back.difference(b.buffer(1.2,join_style=2))
+    for b in slots: back=back.difference(b.buffer(1.25,join_style=2))
     back=back.difference(box(0,0,Y0+SLOT[0]+1.2,90))      # open the empty back, keep two ribs
-    for zc in (30,50): back=back.difference(box(0,zc-.6,60,zc+.6))
+    for zc in (30,50): back=back.difference(box(0,zc-.7,60,zc+.7))
     holes+=[g for g in getattr(back,'geoms',[back]) if g.area>40]
     return c,slots,holes
 def ex(p,h,z=0):
@@ -43,6 +48,7 @@ def ex(p,h,z=0):
     return Pos(0,0,z)*extrude(k.sketch,h)
 def core():
     c,sl,ho=core2d(); s=ex(c,CORE_W)
+    s=chamfer([e for e in s.edges() if e.bounding_box().max.Z<1e-6],.4)      # bevel, same reason
     for h in ho: s-=ex(h,CORE_W,FLOOR)
     return s
 def balance(sh,co,use,slots):

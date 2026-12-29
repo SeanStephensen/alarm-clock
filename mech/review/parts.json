@@ -564,7 +564,7 @@
    "g": "Sound, light and touch",
    "pn": "ELEC005",
    "q": 14,
-   "what": "Fourteen small colour lights in pairs, 5.8 mm apart. Each pair gets the same signal, so it still behaves as the seven lights you approved.",
+   "what": "Fourteen small colour lights in pairs, 5.8 mm apart; each pair acts as one light, so it still behaves as the seven you approved. The test decides between this and seven lights under a diffusing film.",
    "maker": "Adafruit 2659 (SK6812, 3535)",
    "shop": "DigiKey.ca",
    "link": "https://www.digikey.ca/en/products/detail/adafruit-industries-llc/2659/5804108",
@@ -582,7 +582,7 @@
    ],
    "stage": 1,
    "test": "the lights test",
-   "flag": "The test needs one pack. The clock needs a second pack, after the CDR."
+   "flag": "One pack covers the test. A second pack is bought only if pairs clearly beat seven lights with a film."
   },
   "glow_lights": {
    "n": "Back glow lights",
@@ -983,8 +983,8 @@
     19
    ],
    "d": "They have 2.3 mm to the thin skin. The plan was 6 to 13 mm for one smooth sweep. The packaging model had also squeezed them into 32 mm; this page uses the approved 13 mm spacing.",
-   "s": "Fourteen lights instead of seven, in pairs, on a white bar. A light simulation puts the dimmest spot at 74% of the brightest, against 28% for seven lights. That matches seven lights at the 6 mm depth we wanted. It costs one more CAD 7.94 pack of the same Adafruit 2659.",
-   "t2": "A diffusing film under the thin strip."
+   "s": "Test two setups side by side on one printed strip, using the ten lights in the first order: four lights 13 mm apart under a diffusing film, and six lights in three close pairs with no film. If the film looks as smooth, Vak keeps seven lights. If the pairs clearly look better, it gets 14 lights, and each pair still acts as one light. The model shows the 14. In a simple light simulation, the dimmest spot was 74% of the brightest with pairs, against 28% for seven bare lights.",
+   "t2": "Tracing paper will do as the film for the test. The second CAD 7.94 pack is bought only if the pairs win."
   },
   {
    "t": "The speaker sits lower than its grille",

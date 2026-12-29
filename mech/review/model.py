@@ -147,7 +147,7 @@ def build():
     # --- speaker, lights, touch ---------------------------------------------------------
     sp = cyl_y(42.2, 44, 0, SPZ, 20) - cyl_y(43, 45, 0, SPZ, 17.5)
     M['speaker'] = [(sp, METAL), (cyl_y(42.4, 43.4, 0, SPZ, 17.5), '#3b3d40'), (cyl_y(39, 42.2, 0, SPZ, 12), '#5a5d60')]
-    leds = [(box(x-1.75, x+1.75, 17.25, 20.75, 81.0, 82.9), WHITE) for x in [-38+i*76/13 for i in range(14)]]
+    leds = [(box(x-1.75, x+1.75, 17.25, 20.75, 81.0, 82.9), WHITE) for x in range(-39, 40, 13)]
     M['top_lights'] = leds
     M['glow_lights'] = [(box(x-5, x+5, 46.4, 47.5, GLOW_Z-5, GLOW_Z+5), WHITE) for x in (-28, 28)] + [(box(x-2.5, x+2.5, 47.5, 49.1, GLOW_Z-2.5, GLOW_Z+2.5), '#f4efdc') for x in (-28, 28)]
     slot = box(-60, 60, 14.4, 23.6, 80, 90)

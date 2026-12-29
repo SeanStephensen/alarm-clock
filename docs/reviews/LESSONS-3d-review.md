@@ -12,7 +12,7 @@ Vak hasn't reached the CDR (target April 2027). It passed the PDR on 2026-12-26 
 | 2 | USB-C board and speaker need the same space | 2026-12-25, case slimmed from 60 to 53.6 mm | PDR | **Part:** needs a socket at most 7 mm deep |
 | 3 | Boards bigger than the model | 2026-12-25, packaging check | PDR | **Form, near miss:** inside rearranged, outside shape survived. The charger's round jack comes off |
 | 6 | No button behind the power button's hole | 2026-12-22, button decided; board picked later without checking it could sit there | PDR | **Part:** add a small push button |
-| 7 | Top lights too close to the surface to blend | 2026-12-25, packaging check | PDR | **Look, possibly:** seven soft dots instead of one sweep |
+| 7 | Top lights too close to the surface to blend | 2026-12-25, packaging check | PDR | **Look, possibly:** seven soft dots instead of one sweep. Closed 2026-12-29: the owner is fine with dots |
 | 8 | Speaker 13 mm lower than its grille | 2026-12-26, partly corrected that day | PDR | **Sound, possibly:** measured in the first printed case |
 | 1 | Screen can't pass through the case split | 2026-12-26, proposed split | When the split was drawn | **Form:** a fine line 7.6 mm behind the face, waiting for the owner's OK |
 | 4 | Temperature board touches a glow light | 2026-12-26, sensor pocket | When the pocket was drawn | **Part or form:** smaller board, or both glow lights move up about 11 mm |

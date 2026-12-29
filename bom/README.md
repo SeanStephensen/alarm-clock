@@ -30,7 +30,7 @@ Before the CDR only parts for a named test are ordered, riskiest test first (own
 | | One screen from Good Display, by 15 January, before Chinese New Year; 25 plus about 25 shipping, and GST and a possible courier fee on top | 50 |
 | | Two cells, only if the owner's own fail the checks | 0 or 16 |
 | 2 Second test order | Battery protection board (ABRA, price to confirm), clear front and six light filaments, slim USB-C socket, prototype board, power button, power switch (back about 2 February). Mostly under DigiKey's free-shipping limit, so it carries shipping | about 46, plus the protection board and shipping |
-| 3 After the CDR | Second pack of top lights (only if pairs win the test), battery contacts, screws, temperature sensor, clock-keeping board, lights cut-off, steel, wiring; screen, cells and lights for clock 2 | about 126, before clock 2's boards |
+| 3 After the CDR | Battery contacts, screws, temperature sensor, clock-keeping board, lights cut-off, steel, wiring; screen, cells and lights for clock 2 | about 118, before clock 2's boards |
 | 5 Optional | Bed presence sensor | 76 |
 
 | Test, riskiest first | Why it could change the design | Also needs |
@@ -39,7 +39,7 @@ Before the CDR only parts for a named test are ordered, riskiest test first (own
 | 2 Battery: charging heat and speed, full sound and light from the cells | A hotter or weaker supply means other boards or more room | Two cells |
 | 3 Touch through 2 mm of plastic, on battery | Thinner top, or a separate touch chip | Printed sample |
 | 4 Screen: even front light, real size in the frame | Changes the front of the case and the light guide | Light guide and side lights from the second order |
-| 5 Top lights blend, back glow washes the wall | Seven lights with a film, or 14 in pairs | Printed strip with both setups side by side: 4 lights at 13 mm under a film, 6 in close pairs without; tracing paper as the film |
+| 5 Top lights show clearly through the skin, back glow washes the wall | Thinner or thicker skin over the lights | Printed light sample |
 | 6 Rests: tilt, push, pull and rock told apart | Firmware, or where the sensor sits | None |
 
 - The speaker comes ahead of the charger, which was risk 1 at the PDR. That risk was about a marketplace 2 A board; the charger is now the Adafruit BQ24074.

@@ -110,9 +110,9 @@
    -1,
    -0.55
   ],
-  "do": "Lay the copper tape in three pads on the underside of the top, leaving the slot for the lights clear. Solder a lead to each pad. Solder 14 lights to the white bar, 5.8 mm apart, wired so that each neighbouring pair gets the same signal. Then fix the bar under the slot.",
+  "do": "Lay the copper tape in three pads on the underside of the top, leaving the slot for the lights clear. Solder a lead to each pad. Solder the seven lights in a chain on the white bar, 13 mm apart. Then fix the bar under the slot.",
   "tools": "Soldering iron, scissors, multimeter",
-  "check": "No pad touches another. All seven pairs work from the bench supply before they go in."
+  "check": "No pad touches another. All seven lights work from the bench supply before they go in."
  },
  {
   "title": "Lay in the steel",

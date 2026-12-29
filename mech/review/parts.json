@@ -91,7 +91,7 @@
    "g": "Case",
    "pn": "MECH003",
    "q": 1,
-   "what": "White bar that carries the 14 top lights under the thin strip in the top. White, so it bounces light and helps it blend.",
+   "what": "White bar that carries the seven top lights under the thin strip in the top.",
    "mat": "Recycled PETG",
    "made": "3D printed",
    "st": "proposed",
@@ -563,8 +563,8 @@
    "n": "Top lights",
    "g": "Sound, light and touch",
    "pn": "ELEC005",
-   "q": 14,
-   "what": "Fourteen small colour lights in pairs, 5.8 mm apart; each pair acts as one light, so it still behaves as the seven you approved. The test decides between this and seven lights under a diffusing film.",
+   "q": 7,
+   "what": "Seven colour lights, 13 mm apart, that show as soft dots through the top.",
    "maker": "Adafruit 2659 (SK6812, 3535)",
    "shop": "DigiKey.ca",
    "link": "https://www.digikey.ca/en/products/detail/adafruit-industries-llc/2659/5804108",
@@ -581,8 +581,7 @@
     54
    ],
    "stage": 1,
-   "test": "the lights test",
-   "flag": "One pack covers the test. A second pack is bought only if pairs clearly beat seven lights with a film."
+   "test": "the lights test"
   },
   "glow_lights": {
    "n": "Back glow lights",
@@ -967,8 +966,8 @@
    "s": "A small push button, C&K PTS645SL43-2 LFS, 6 x 6 x 4.3 mm, CAD 0.43 at DigiKey.ca, 29,185 in stock. It sits on the same strip as the USB-C socket. The hole is now a 2 mm hexagon, and a 1 mm paperclip goes straight to the button in the model."
   },
   {
-   "t": "The top lights are too close to the surface to blend",
-   "lvl": "Solution to test",
+   "t": "The top lights show as separate dots",
+   "lvl": "Closed, accepted by you",
    "p": [
     "top_lights",
     "light_bar"
@@ -982,9 +981,8 @@
     "y",
     19
    ],
-   "d": "They have 2.3 mm to the thin skin. The plan was 6 to 13 mm for one smooth sweep. The packaging model had also squeezed them into 32 mm; this page uses the approved 13 mm spacing.",
-   "s": "Test two setups side by side on one printed strip, using the ten lights in the first order: four lights 13 mm apart under a diffusing film, and six lights in three close pairs with no film. If the film looks as smooth, Vak keeps seven lights. If the pairs clearly look better, it gets 14 lights, and each pair still acts as one light. The model shows the 14. In a simple light simulation, the dimmest spot was 74% of the brightest with pairs, against 28% for seven bare lights.",
-   "t2": "Tracing paper will do as the film for the test. The second CAD 7.94 pack is bought only if the pairs win."
+   "d": "They sit 2.3 mm under the thin skin, too close to blend into one strip.",
+   "s": "None needed. You're fine with dots (29 December), so Vak keeps the seven lights at 13 mm."
   },
   {
    "t": "The speaker sits lower than its grille",

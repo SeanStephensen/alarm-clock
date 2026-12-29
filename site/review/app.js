@@ -118,12 +118,12 @@ $('c').addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e
 function select(id,list){S.sel=id;if(list||!id||S.isoSel){S.isoSel=false;S.iso=id&&list&&!S.ex&&!S.ax?[id]:null}card();if(S.tab==='parts')mark();apply()
   if(id&&innerWidth>860)$('scroll').scrollTop=0;else if(id){const y=$('side').offsetTop-$('left').offsetHeight;if(scrollY>y)scrollTo({top:y})}}
 const ST={clash:'Doesn’t fit yet',placeholder:'Placeholder: size or design not final',proposed:'Proposed, not approved by you yet'};
-const stages={1:'Stage 1, the first DigiKey order',2:'Stage 2, screens, by 15 January',3:'Stage 3, with clock 2’s boards',4:'Stage 4, later'};
+const stages={1:'First test order',2:'First test order, from Good Display by 15 January',3:'Second test order, before the CDR',4:'After the CDR'};
 function card(){
   const c=$('card'),P=parts[S.sel];c.hidden=!P;if(!P)return;
   const r=(k,v)=>v?`<dt>${k}</dt><dd>${v}</dd>`:'';
   c.innerHTML=`<h2>${esc(P.n)}</h2>${P.st?`<p class="warn"><b>${ST[P.st]}</b></p>`:''}<p>${esc(P.what)}</p>
-  <dl>${r('Part number',esc(P.pn))}${r('In one clock',P.q)}${r('Exact part',esc(P.maker))}${r('Made by',esc(P.made))}${r('Material',esc(P.mat))}${r('Size, mm',esc(P.size))}${r('Size from',esc(P.src))}${r('Weight',P.w?`${P.w} g${P.q>1?' in total':''}${P.est||!P.src&&P.maker?' (estimate)':''}`:'')}${r('Shop',P.link?`<a href="${esc(P.link)}">${esc(P.shop)}</a>`:esc(P.shop))}${r('Shop number',esc(P.dk))}${r('Price, CAD',esc(P.price))}${r('Stock',esc(P.checked))}${r('Order',stages[P.stage])}${r('Goes in at',`<button data-goto="${STEP[P.id]}">Step ${STEP[P.id]+1}</button>`)}</dl>
+  <dl>${r('Part number',esc(P.pn))}${r('In one clock',P.q)}${r('Exact part',esc(P.maker))}${r('Made by',esc(P.made))}${r('Material',esc(P.mat))}${r('Size, mm',esc(P.size))}${r('Size from',esc(P.src))}${r('Weight',P.w?`${P.w} g${P.q>1?' in total':''}${P.est||!P.src&&P.maker?' (estimate)':''}`:'')}${r('Shop',P.link?`<a href="${esc(P.link)}">${esc(P.shop)}</a>`:esc(P.shop))}${r('Shop number',esc(P.dk))}${r('Price, CAD',esc(P.price))}${r('Stock',esc(P.checked))}${r('Order',stages[P.stage])}${r('Ordered for',esc(P.test))}${r('Goes in at',`<button data-goto="${STEP[P.id]}">Step ${STEP[P.id]+1}</button>`)}</dl>
   ${P.flag?`<p class="warn">${esc(P.flag)}</p>`:''}
   <div class="row"><button data-act="iso" aria-pressed="${!!S.isoSel}">Isolate</button><button data-act="ghost" aria-pressed="${!!S.ghost[P.id]}">See through</button><button data-act="hide">${P.on?'Hide':'Show'}</button><button data-act="close">Close</button></div>`}
 $('card').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=S.sel;
@@ -140,7 +140,7 @@ function partsHtml(){
   <p class="s">Prices and stock are from the order list unless a part says otherwise. 3D view made with three.js (MIT licence).</p>`}
 function mark(){document.querySelectorAll('[data-row]').forEach(r=>{const P=parts[r.dataset.row];r.classList.toggle('off',!P.on);r.firstChild.setAttribute('aria-pressed',S.sel===P.id);const e=r.lastChild;e.textContent=P.on?'Hide':'Show';e.setAttribute('aria-label',(P.on?'Hide ':'Show ')+P.n)})}
 function problemsHtml(){
-  const n=D.problems.length;return `<h2>${n} things found while building this model</h2><p>None of them changes the first DigiKey order. Two were fixed here by rearranging the inside; the outside shape is the one you approved.</p>`+
+  const n=D.problems.length;return `<h2>${n} things found while building this model</h2><p>None of them holds up the first test order. Two were fixed here by rearranging the inside; the outside shape is the one you approved.</p>`+
   D.problems.map((p,i)=>`<section class="pb"><h3>${i+1}. ${esc(p.t)}</h3><p class="st ${p.lvl[0]==='F'?'':'warn'}">${esc(p.lvl)}</p><p>${esc(p.d)}</p><p>${esc(p.f)}</p><button data-prob="${i}">Show me</button></section>`).join('')+
   `<h3>What was checked</h3><p>Every part against every other part, a 2 mm wall, and the straight path each part takes into the case in assembly order. Balance: ${D.total} g, centred ${D.cg[1]} mm back and ${D.cg[2]} mm up; both rests still hold on paper.</p><p class="s">Not checked: wire routes, how tight the parts fit once printed, and sizes marked as estimates.</p>`}
 function stepHtml(){const s=D.steps[S.step],i=S.step,ns=[...s.adds,...(s.moves||[])];

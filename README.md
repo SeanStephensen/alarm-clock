@@ -10,7 +10,7 @@ Vak is a family of identical alarm clocks for bedside, kitchen and desk, each wi
 Stage checklist:
 - [x] Lessons review for the Concept phase done and shared ([review](docs/reviews/LESSONS-concept.md))
 - [ ] 3D design review page approved by the owner, before any parts are ordered
-- [ ] Breadboard parts and risk-reduction spares bought (owner orders)
+- [ ] Test order bought: only parts for a named test (owner orders)
 - [ ] Charger, touch through 2 mm PETG on battery, accelerometer rests: working on the breadboard
 - [ ] Speaker measured at about 80 dB at 1 m in a printed box
 - [ ] Front light guide even on the e-paper panel

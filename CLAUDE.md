@@ -13,7 +13,7 @@ A system of identical e-ink alarm clocks (bedside, kitchen, desk) with a built-i
 ## Status
 - Stage: 3 Risk-reduction prototypes (studio PROCESS.md)
 - Last gate passed: PDR (approved 2026-12-26, docs/reviews/PDR.md): e-paper clock first, memory LCD clock once it works.
-- Next step: 3D design review page approved by the owner (studio PROCESS.md, "3D design review"; no parts are ordered before it), then buy the breadboard parts for the e-paper clock plus risk-reduction spares (docs/risks.md), bring up the breadboard, then print the case. Keyboard comes first where the two compete.
+- Next step: 3D design review page approved by the owner (studio PROCESS.md, "3D design review"; no parts are ordered before it), then buy the first test order for the e-paper clock (bom/README.md: only parts for a named test before the CDR, riskiest first), bring up the breadboard, then print the case. Keyboard comes first where the two compete.
 - Budget: Tier B picked, then cut: no custom PCB for personal v1. Off-the-shelf boards, about CAD 130–200 per clock, printed cases first, wood later.
 
 ## Key decisions (details in docs/decisions.md)

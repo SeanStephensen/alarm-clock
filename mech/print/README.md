@@ -13,6 +13,9 @@
 | Light bar | 1 | 34 x 12 x 5.1 | 1 |
 | **One clock** | **8 pieces** | | **about 97** |
 | Test sample (touch and glow, printed first) | 1 | 80 x 40 x 12 | 13 |
+| Hexagon light test: plate, black mask, light bar | 1 | 46 x 56 x 5 | 8 in all |
+
+**Hexagon light test (test 5):** hexagons 4.5, 5.5 and 6.5 mm across, each with a 0.6, 0.8 and 1.0 mm skin, plus a plain 0.8 mm strip for soft dots. Print it top face down in the case colour, and the mask in black. Three lights from the pack of ten sit on the bar and move from row to row; the other seven stay free for the clock. Judge in the dark and in daylight: do the hexagons read clearly, does light leak between them, and is the top plain with the lights off?
 
 Allow about 25% more for supports and waste. The light guide is laser-cut acrylic and the weights are steel, so neither is printed.
 

@@ -12,6 +12,7 @@ box = pp.box
 SPZ = 40.6          # speaker centre height
 MOUTH = 53.1        # front of the USB-C socket: 0.5 mm inside the back face
 GLOW_Z = 58         # back glow lights, moved up 11 mm to clear the temperature board
+HEX_AF, HEX_Y = 5.5, 19.0   # top light hexagons: size across flats, and the line they sit on
 SEAM = 7.6          # case split just behind the screen (see README: the 32 mm split traps the screen)
 PCB, BLACK, GOLD = '#1f3d36', '#24262a', '#c8a24a'
 CHIP, WHITE, METAL, STEEL = '#33363a', '#e9e8e3', '#b9bcbe', '#8d9499'
@@ -42,6 +43,7 @@ def stand_back(x, y, z): return Pos(x, y, z)*Rot(0, 0, 180)*Rot(90, 0, 0)       
 def side_l(x, y, z):     return Pos(x, y, z)*Rot(0, 0, -90)*Rot(90, 0, 0)  # w runs to -y, parts face -x
 def side_r(x, y, z):     return Pos(x, y, z)*Rot(0, 0, 90)*Rot(90, 0, 0)   # w runs to +y, parts face +x
 
+def hex_top(x, z0, z1, af=None): return extrude(Pos(x, HEX_Y, z0)*RegularPolygon((af or HEX_AF)/3**.5, 6, rotation=30), amount=z1-z0)
 def slope(): 
     r2 = 2**.5; v, u = 2.4, 12.0
     return Pos(26.15, (118-v*r2-u*r2)/2, (118-v*r2+u*r2)/2)*Rot(-45, 0, 0)*Rot(0, 180, 0)*Pos(0, -22.9, 0)
@@ -91,7 +93,9 @@ def build():
     for s in (1, -1):
         for z in (32, 62): back += box(*sorted((s*43.6, s*49.5)), 8.0, 12, z, z+8) & offset(hard, amount=-.5)
     # main board: four pegs through its holes and a hook at each short edge, on the 45 degree slope
-    back -= box(-41.4, 41.4, 14.5, 23.5, 80, H-.8) & room1            # thin skin over the 7 lights
+    # top lights: the wall stays 2 mm, thinned to 0.8 mm only in seven hexagon pockets (points front and back,
+    # the same way round as the speaker holes when you look at the back)
+    for x in range(-39, 40, 13): back -= hex_top(x, 80, H-.8)
     for s in (1, -1):
         x0, x1 = sorted((s*40.4, s*48.4))
         lug = (box(x0, x1, 2.2, 14, 1.7, 5.1) & offset(hard, amount=-1.9)) - cyl_z(0, 8, s*44.4, 4.9, 1.75)
@@ -125,6 +129,11 @@ def build():
     wing &= offset(hard, amount=-2.2)
     M['speaker_box'] = [(wing + box(-21.4, 21.4, 30.7, 44, 19.4, 61.8) - box(-20.2, 20.2, 32.2, 42.1, 20.6, 60.6) - cyl_y(41, 45, 0, SPZ, 20.15), INNER)]
     M['light_bar'] = [(box(-41, 41, 15.2, 22.8, 80.1, 81.0), WHITE)]
+    # flat black mask against the underside of the top: keeps each light inside its hexagon
+    mask = box(-42.3, 42.3, 14.6, 23.4, 83.55, 83.95) & offset(hard, amount=-2.0)
+    mask -= box(-60, -41.6, 10, 30, 80, 90) + box(41.6, 60, 10, 30, 80, 90)
+    for x in range(-39, 40, 13): mask -= hex_top(x, 80, 90)
+    M['light_mask'] = [(mask, '#26282a')]
     # sound collar: joins the speaker to the grille and carries the board with the USB-C socket and button
     ring = (box(-21.4, 21.4, 44.1, 51.4, 19.4, 62.6) - box(-20.2, 20.2, 44, 52, 20.6, 61.4)) & offset(hard, amount=-2.2)
     for s in (1, -1):
@@ -200,8 +209,8 @@ def build():
     # --- steel, screws, sticker ------------------------------------------------------------
     M['steel_plate'] = [(box(-44, 44, 8.35, 30.55, 1.65, 8.0), STEEL)]
     M['steel_strip'] = [(box(-40, 40, 2.0, 8.3, 1.65, 4.83), STEEL)]
-    M['steel_block'] = [(box(-15, 15, 9, 27, 8+i*6.35, 14.3+i*6.35) & box(-20, 20, 0, 30, 8, 33.2), STEEL) for i in range(4)]
-    M['steel_bars'] = [(box(*sorted((s*38, s*44.35)), 9, 29, 8, 20.7), STEEL) for s in (1, -1)]
+    M['steel_block'] = [(box(-15, 15, 8.4, 26.4, 8+i*6.35, 14.3+i*6.35) & box(-20, 20, 0, 30, 8, 33.2), STEEL) for i in range(4)]
+    M['steel_bars'] = [(box(*sorted((s*38, s*44.35)), 8.4, 29.9, 8, 20.7), STEEL) for s in (1, -1)]
     M['screws'] = [(cyl_z(-.05, .9, s*44.4, 4.9, 2.25) + cyl_z(.9, 6.9, s*44.4, 4.9, 1.25), '#6f7478') for s in (1, -1)]
     M['inserts'] = [((cyl_z(2.05, 5.05, s*44.4, 4.9, 1.75) - cyl_z(2, 8, s*44.4, 4.9, 1.25)), '#c9a14a') for s in (1, -1)]
     hexa = lambda r, z0, z1: extrude(Pos(0, 16.5, z0)*RegularPolygon(r, 6, rotation=30), amount=z1-z0)

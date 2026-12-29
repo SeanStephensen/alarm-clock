@@ -1,5 +1,5 @@
 {
- "rev": "Review model 2",
+ "rev": "Review model 3",
  "date": "29 December 2026",
  "groups": [
   "Case",
@@ -91,7 +91,7 @@
    "g": "Case",
    "pn": "MECH003",
    "q": 1,
-   "what": "White bar that carries the seven top lights under the thin strip in the top.",
+   "what": "White bar that carries the seven top lights under the hexagon mask.",
    "mat": "Recycled PETG",
    "made": "3D printed",
    "st": "proposed",
@@ -99,6 +99,21 @@
     0,
     0,
     42
+   ]
+  },
+  "light_mask": {
+   "n": "Hexagon mask",
+   "g": "Case",
+   "pn": "MECH003",
+   "q": 1,
+   "what": "Thin black strip under the top with seven hexagon openings, 5.5 mm across. It stops light spreading between the hexagons. One flat piece, so there are still no dividers between the lights.",
+   "mat": "Recycled PETG",
+   "made": "3D printed, in black",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    24
    ]
   },
   "frame": {
@@ -564,7 +579,7 @@
    "g": "Sound, light and touch",
    "pn": "ELEC005",
    "q": 7,
-   "what": "Seven colour lights, 13 mm apart, that show as soft dots through the top.",
+   "what": "Seven colour lights, 13 mm apart. Each one shows as a small hexagon through the top.",
    "maker": "Adafruit 2659 (SK6812, 3535)",
    "shop": "DigiKey.ca",
    "link": "https://www.digikey.ca/en/products/detail/adafruit-industries-llc/2659/5804108",
@@ -695,7 +710,7 @@
    "pn": "MECH002",
    "q": 2,
    "what": "Weight low down, outside the cells.",
-   "made": "Cut from 1/4 x 1/2 in mild steel flat bar, 20 mm",
+   "made": "Cut from 1/4 x 1/2 in mild steel flat bar, 21.5 mm",
    "mat": "Mild steel",
    "shop": "Metal Supermarkets Kelowna",
    "link": "https://www.metalsupermarkets.com/location/kelowna",
@@ -967,22 +982,20 @@
   },
   {
    "t": "The top lights show as separate dots",
-   "lvl": "Closed, accepted by you",
+   "lvl": "Accepted, hexagon shape to test",
    "p": [
+    "light_mask",
     "top_lights",
     "light_bar"
    ],
    "view": [
-    0.4,
-    -1,
-    0.6
+    0.35,
+    -0.5,
+    1
    ],
-   "slice": [
-    "y",
-    19
-   ],
-   "d": "They sit 2.3 mm under the thin skin, too close to blend into one strip.",
-   "s": "None needed. You're fine with dots (29 December), so Vak keeps the seven lights at 13 mm."
+   "d": "They sit 2.3 mm under the thin skin, too close to blend into one strip. You’re fine with dots, and asked for hexagons (29 December).",
+   "s": "The top is thinned to 0.8 mm only in seven hexagon pockets, 5.5 mm across, with a black mask underneath. In a light simulation the edges stay sharp: 0.7 mm outside a hexagon there’s almost no light. The middle is brightest and the corners are a bit under half as bright. Press Lights to see it.",
+   "t2": "The printed test decides the size and skin thickness, and checks that nothing shows with the lights off. If the hexagons don’t read well, leave the mask out for plain soft dots."
   },
   {
    "t": "The speaker sits lower than its grille",

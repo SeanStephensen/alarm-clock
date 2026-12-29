@@ -39,7 +39,7 @@ Before the CDR only parts for a named test are ordered, riskiest test first (own
 | 2 Battery: charging heat and speed, full sound and light from the cells | A hotter or weaker supply means other boards or more room | Two cells |
 | 3 Touch through 2 mm of plastic, on battery | Thinner top, or a separate touch chip | Printed sample |
 | 4 Screen: even front light, real size in the frame | Changes the front of the case and the light guide | Light guide and side lights from the second order |
-| 5 Top lights show clearly through the skin, back glow washes the wall | Thinner or thicker skin over the lights | Printed light sample |
+| 5 Top lights read as hexagons, back glow washes the wall | Hexagon size and skin thickness, or no mask for soft dots | Printed hexagon test (`mech/print`, about 8 g) |
 | 6 Rests: tilt, push, pull and rock told apart | Firmware, or where the sensor sits | None |
 
 - The speaker comes ahead of the charger, which was risk 1 at the PDR. That risk was about a marketplace 2 A board; the charger is now the Adafruit BQ24074.

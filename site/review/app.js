@@ -10,7 +10,7 @@ try{D=await (await fetch('model.json')).json()}catch(e){fail('The 3D model did n
 let R;try{R=new T.WebGLRenderer({canvas:$('c'),antialias:true})}catch(e){fail('This browser can’t show 3D. Try the page in Safari or Chrome.');throw e}
 R.setPixelRatio(Math.min(devicePixelRatio,2));R.localClippingEnabled=true;R.setClearColor(0,0);
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(28,1,5,3000);cam.up.set(0,0,1);
-scene.add(new T.HemisphereLight(0xffffff,0x9aa0a0,2.1));
+const hemi=new T.HemisphereLight(0xffffff,0x9aa0a0,2.1);scene.add(hemi);
 const key=new T.DirectionalLight(0xffffff,1.9);key.position.set(-120,-200,260);scene.add(key);
 const fill=new T.DirectionalLight(0xffffff,.7);fill.position.set(200,160,60);scene.add(fill);
 const rig=new T.Group();scene.add(rig);
@@ -35,12 +35,16 @@ for(const [id,ps] of Object.entries(D.mesh)){
   }
 }
 // ---- state
-const S={ex:0,ax:'',cut:.5,flip:1,rest:0,see:false,wire:false,sel:null,iso:null,tab:'problems',step:0,ghost:{},anim:0};
+const S={ex:0,ax:'',cut:.5,flip:1,rest:0,see:false,wire:false,lit:false,sel:null,iso:null,tab:'problems',step:0,ghost:{},anim:0};
 const inStep=()=>S.tab==='assembly';
 const caseIds=['face','body'],seeIds=['face','body','cover','screen','frame','fl_leds'];
 function stepOf(){const m={};D.steps.forEach((s,i)=>s.adds.forEach(p=>m[p]=i));return m}
 const STEP=stepOf();
 const wires=new T.Group();rig.add(wires);
+// simulated look of one top light through its hexagon (glow.png, from mech/review/hexglow.py)
+const glow=new T.Group();rig.add(glow);{const t=new T.TextureLoader().load('glow.png',()=>draw());t.colorSpace=T.SRGBColorSpace;t.repeat.set(7.4/13,8.4/9.2);t.offset.set(2.8/13,.4/9.2);
+  const m=new T.MeshBasicMaterial({map:t,color:0xffb765,blending:T.AdditiveBlending,transparent:true,depthWrite:false});
+  for(let x=-39;x<=39;x+=13){const g=new T.Mesh(new T.PlaneGeometry(7.4,8.4),m);g.position.set(x,19,86.06);glow.add(g)}}
 const RNG={x:[-51,51],y:[-1,55],z:[-1,87]};
 function offsetFor(P,pc){
   const v=new T.Vector3(...(P.ex||[0,0,0]));if(P.sx)v.x+=P.sx*pc.s;return v.multiplyScalar(S.ex)}
@@ -77,6 +81,8 @@ function apply(){
       const c=cutOn?[plane]:[];for(const x of [m,pc.b.material,pc.l.material])x.clippingPlanes=c;
     }
   }
+  const lit=S.lit&&!st;glow.visible=lit&&parts.body.vis;if(!st)glow.position.copy(offsetFor(parts.body,parts.body.pcs[0]));
+  hemi.intensity=lit?.2:2.1;key.intensity=lit?.12:1.9;fill.intensity=lit?.06:.7;$('stage').classList.toggle('dark',lit);
   drawWires(st);draw();
 }
 function centre(id){const P=parts[id],v=new T.Vector3(...P.c);return v.add(P.pcs[0].o.position)}
@@ -140,8 +146,8 @@ function partsHtml(){
   <p class="s">Prices and stock are from the order list unless a part says otherwise. 3D view made with three.js (MIT licence).</p>`}
 function mark(){document.querySelectorAll('[data-row]').forEach(r=>{const P=parts[r.dataset.row];r.classList.toggle('off',!P.on);r.firstChild.setAttribute('aria-pressed',S.sel===P.id);const e=r.lastChild;e.textContent=P.on?'Hide':'Show';e.setAttribute('aria-label',(P.on?'Hide ':'Show ')+P.n)})}
 function problemsHtml(){
-  const n=D.problems.length;return `<h2>${n} things found while building this model</h2><p>Each one is closed or has a proposed solution, and the parts it needs are in the model. The outside shape is still the one you approved, apart from a smaller USB-C opening and a hexagon hole for the power button. None of this holds up the first test order.</p>`+
-  D.problems.map((p,i)=>`<section class="pb"><h3>${i+1}. ${esc(p.t)}</h3><p class="st ${/^(F|Solved|Closed)/.test(p.lvl)?'':'warn'}">${esc(p.lvl)}</p><p>${esc(p.d)}</p><p><b>Solution:</b> ${esc(p.s)}</p>${p.t2?`<p class="s"><b>Backup or still open:</b> ${esc(p.t2)}</p>`:''}<button data-prob="${i}">Show me</button></section>`).join('')+
+  const n=D.problems.length;return `<h2>${n} things found while building this model</h2><p>Each one is closed or has a proposed solution, and the parts it needs are in the model. The outside shape is still the one you approved, apart from a smaller USB-C opening and a hexagon hole for the power button. The top lights become hexagons. None of this holds up the first test order.</p>`+
+  D.problems.map((p,i)=>`<section class="pb"><h3>${i+1}. ${esc(p.t)}</h3><p class="st ${/^(F|Solved|Accepted)/.test(p.lvl)?'':'warn'}">${esc(p.lvl)}</p><p>${esc(p.d)}</p><p><b>Solution:</b> ${esc(p.s)}</p>${p.t2?`<p class="s"><b>Backup or still open:</b> ${esc(p.t2)}</p>`:''}<button data-prob="${i}">Show me</button></section>`).join('')+
   `<h3>What was checked</h3><p>Every part against every other part, a 2 mm wall, and the straight path each part takes into the case in assembly order. Balance: ${D.total} g, centred ${D.cg[1]} mm back and ${D.cg[2]} mm up; both rests still hold on paper.</p><p class="s">Not checked: wire routes, how tight the parts fit once printed, and sizes marked as estimates.</p>`}
 function stepHtml(){const s=D.steps[S.step],i=S.step,ns=[...s.adds,...(s.moves||[])];
   return `<div class="row"><button id="prev" ${i?'':'disabled'}>Previous</button><button id="next" class="go" ${i<D.steps.length-1?'':'disabled'}>Next step</button><button id="again" ${s.dir?'':'hidden'}>Replay</button></div>
@@ -170,16 +176,17 @@ $('body').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
   else if(b.id==='prev')showStep(S.step-1);else if(b.id==='next')showStep(S.step+1);else if(b.id==='again')play();
   else if(d.prob){const p=D.problems[d.prob];clear();S.iso=p.p;S.ex=p.explode||0;if(p.slice){S.ax=p.slice[0];const [a,z]=RNG[S.ax];S.cut=(p.slice[1]-a)/(z-a);S.flip=p.view['xyz'.indexOf(S.ax)]>0?1:-1}
     controls();apply();look(p.view,p.p,p.explode?1.1:1.45)}});
-function clear(){S.ex=0;S.ax='';S.cut=.5;S.flip=1;S.rest=0;S.see=false;S.wire=false;S.sel=null;S.iso=null;S.isoSel=false;S.ghost={};for(const P of Object.values(parts))P.on=true;card()}
+function clear(){S.ex=0;S.ax='';S.cut=.5;S.flip=1;S.rest=0;S.see=false;S.wire=false;S.lit=false;S.sel=null;S.iso=null;S.isoSel=false;S.ghost={};for(const P of Object.values(parts))P.on=true;card()}
 function controls(){const a=inStep();$('ex').value=S.ex*100;$('cut').value=S.cut*1000;$('cut').disabled=$('flip').disabled=a||!S.ax;
   document.querySelectorAll('[data-ax]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ax===S.ax));
-  $('up').setAttribute('aria-pressed',!S.rest);$('back').setAttribute('aria-pressed',!!S.rest);$('see').setAttribute('aria-pressed',S.see);$('wire').setAttribute('aria-pressed',S.wire)}
+  $('up').setAttribute('aria-pressed',!S.rest);$('back').setAttribute('aria-pressed',!!S.rest);$('see').setAttribute('aria-pressed',S.see);$('wire').setAttribute('aria-pressed',S.wire);$('lit').setAttribute('aria-pressed',S.lit);$('lit').disabled=a}
 $('ex').oninput=e=>{S.ex=e.target.value/100;apply()};$('ex').onchange=()=>look(cam.position.clone().sub(ctl.target).toArray());
 $('cut').oninput=e=>{S.cut=e.target.value/1000;apply()};
 $('flip').onclick=()=>{S.flip*=-1;apply()};
 document.querySelectorAll('[data-ax]').forEach(b=>b.onclick=()=>{S.ax=b.dataset.ax;S.flip=S.ax==='x'?(cam.position.x>0?1:-1):S.ax==='y'?(cam.position.y>27?1:-1):1;controls();apply()});
 $('up').onclick=()=>{S.rest=0;controls();apply();look(cam.position.clone().sub(ctl.target).toArray())};$('back').onclick=()=>{S.rest=1;controls();apply();look(cam.position.clone().sub(ctl.target).toArray())};
 $('see').onclick=()=>{S.see=!S.see;controls();apply()};$('wire').onclick=()=>{S.wire=!S.wire;if(S.wire)S.see=true;controls();apply()};
+$('lit').onclick=()=>{S.lit=!S.lit;controls();apply();if(S.lit)look([.35,-1,1.15])};
 $('reset').onclick=()=>{clear();if(inStep()){showStep(S.step);return}controls();if(S.tab==='parts')mark();apply();look([1,-1.5,.8])};
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>look(b.dataset.v.split(',').map(Number)));
 for(const t of ['problems','parts','assembly'])$('t-'+t).onclick=()=>tab(t);

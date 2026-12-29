@@ -75,10 +75,21 @@ def build():
 
     # Small flat sample to test touch and the light glow before the whole case is printed
     test = box(-40, 40, 0, 40, 0, 2) - box(-34, -2, 8, 32, SKIN, 3) + (box(-40, 40, 0, 40, 0, 12) - box(-38, 38, 2, 38, 0, 13))
+    # Hexagon light test: three sizes across (4.5, 5.5, 6.5 mm), three skins down (0.6, 0.8, 1.0 mm), and a fourth
+    # row with a plain thin strip for soft dots. Lay it top face down; a white bar with three lights rests on the
+    # rails and moves from row to row, so the lights sit 2.3 mm under the skin, as in the clock.
+    hx = lambda x, y, af, z0, z1: extrude(Pos(x, y, z0) * RegularPolygon(af/3**.5, 6, rotation=30), amount=z1-z0)
+    ht = box(-23, 23, 0, 56, 0, 2) + box(-23, -21, 0, 56, 0, 5) + box(21, 23, 0, 56, 0, 5)
+    mk = box(-20.6, 20.6, .5, 42, 0, .55)
+    for x, af in ((-13, 4.5), (0, 5.5), (13, 6.5)):
+        for y, sk in ((7, .6), (21, .8), (35, 1.0)): ht -= hx(x, y, af, sk, 3); mk -= hx(x, y, af, -1, 1)
+    ht -= box(-20, 20, 44.5, 53.5, SKIN, 3)
     return {
+        'hex_test': ht, 'hex_test_mask': mk, 'hex_test_bar': box(-22.8, 22.8, 0, 8, 0, 1),
         'front': front, 'back': back, 'frame': frame, 'cradle_R': cradle(1), 'cradle_L': cradle(-1),
         'tray': tray, 'speaker_box': sb, 'light_bar': bar, 'test_sample': test}
 
+TESTS = ('test_sample', 'hex_test', 'hex_test_mask', 'hex_test_bar')
 def vol(s):
     if s is None: return 0
     try: return s.volume
@@ -93,8 +104,8 @@ def main():
         print(f"{n:12} {b.X:6.1f} x {b.Y:5.1f} x {b.Z:5.1f} mm  {p.volume*PETG:5.1f} g  solids {len(p.solids())}")
         export_stl(p, os.path.join(HERE, 'out', n + '.stl'), tolerance=0.05, angular_tolerance=0.15)
     json.dump(info, open(os.path.join(HERE, 'out', 'sizes.json'), 'w'), indent=1)
-    print('all parts of one clock', round(sum(v['grams'] for k, v in info.items() if k != 'test_sample')), 'g')
-    names = [n for n in parts if n != 'test_sample']; ok = True
+    print('all parts of one clock', round(sum(v['grams'] for k, v in info.items() if k not in TESTS)), 'g')
+    names = [n for n in parts if n not in TESTS]; ok = True
     for a, b in itertools.combinations(names, 2):
         v = vol(parts[a] & parts[b])
         if v > 1: ok = False; print(f'OVERLAP {a} / {b}: {v:.0f} mm3')

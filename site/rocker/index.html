@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Vak: rocker shapes</title>
+<meta name="claude:search" content="Three side profiles for the Vak alarm clock that rock on a curved back: a small, a middle and a large lean. Push or drag each one in a simulation, compare how easily it settles, rocks and tips over, and see the 3D-printed test kit.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F3F0E8,#1E1F1D);--ink:light-dark(#1E1F1D,#F3F0E8);--soft:light-dark(#5d5d59,#A2A19B);--panel:light-dark(#DCE5E6,#2D2E2B);--rule:light-dark(#C9A877,#6d5d46);--pine:light-dark(#2F5D4A,#8fb8a6);--body:light-dark(#C9A877,#C9A877);--clay:light-dark(#B5653F,#d98a63)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Helvetica,Arial,sans-serif;overflow-x:clip}
+section{padding:28px 16px}section>*{max-width:1160px;margin-inline:auto}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:0 auto 10px}h2{font-size:26px;line-height:1.15;margin:0 auto 10px}h3{font-size:18px;margin:0}
+p{max-width:70ch;margin:0 0 12px}section>p{margin-inline:auto;max-width:1160px}section>p>span{display:block;max-width:72ch}
+.sim{background:var(--panel)}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.row svg{width:100%;display:block;touch-action:pan-y;cursor:grab;user-select:none}
+.row p{margin:4px 0 0;font-size:15px}.st{color:var(--pine);font-weight:700;min-height:1.6em}.st.bad{color:var(--clay)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+button{font:inherit;min-height:44px;padding:0 18px;border:1px solid var(--pine);background:transparent;color:var(--ink);border-radius:4px;cursor:pointer}
+button.main{background:#2F5D4A;color:#F3F0E8;border-color:#2F5D4A}button:focus-visible,select:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+select{font:inherit;min-height:44px;padding:0 8px;background:var(--bg);color:var(--ink);border:1px solid var(--pine);border-radius:4px}
+small,.note{font-size:14px;color:var(--soft)}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule)}th{font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;align-items:center}
+.two svg{width:100%}ul,ol{padding-left:20px;margin:0 0 12px}li{margin-bottom:6px}
+svg text{font:5px Helvetica,Arial,sans-serif;fill:var(--ink)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr);gap:16px}.row{grid-template-columns:minmax(0,1fr);gap:10px}.row>div{display:grid;grid-template-columns:62% 1fr;column-gap:12px;align-content:center}.row svg{grid-row:1/3}.row h3{align-self:end}
+.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--rule)}.stack td,.stack th{display:block;border:0;padding:2px 0}.stack td::before{content:attr(data-l)": ";color:var(--soft)}}
+</style></head><body>
+<section>
+<h1>Bringing the rock back to Vak</h1>
+<p><span>You’re right: the current shape doesn’t rock. It has a 20 mm flat at 45° that parks it there. All three shapes below replace that flat with a curve, in the same 101 x 86 x 53.6 mm case.</span></p>
+<p><span><b>My pick is the middle one, 35°.</b> It rocks properly, a firm pull brings it upright, and it takes about 40% more push speed to knock onto its back than the 45° shape. The small lean is the hardest to knock over but hardly rocks.</span></p>
+</section>
+<section class="sim">
+<h2>Try them</h2>
+<div class="ctl"><button class="main" id="gentle">Gentle push</button><button id="firm">Firm push</button><button id="pull">Pull forward</button><button id="reset">Stand upright</button>
+<label>Surface <select id="surf"><option value=".15">hard and smooth</option><option value=".3" selected>in between</option><option value=".5">soft strip on the curve</option></select></label></div>
+<div class="row" id="row"></div>
+<p class="note" style="margin-top:14px">You can also drag a clock and let go. This is a simulation from calculated weights (578 g, balance point 20.2 mm back and 31.4 mm up). How fast the rocking dies down is my assumption, and it’s the main thing the prints will measure. Gentle push means a finger moving 10 cm/s, firm means 36 cm/s.</p>
+</section>
+<section>
+<h2>How they compare</h2>
+<table class="stack"><thead><tr><th></th><th>Small, 20°</th><th>Middle, 35°</th><th>Large, 45°</th></tr></thead><tbody id="cmp"></tbody></table>
+<p class="note" style="margin-top:12px">Below about 20° it stops working. At 15°, upright gives way after a lean of only 5 to 7°, with a quarter to a third of today’s push.</p>
+</section>
+<section>
+<h2>What the simulation taught me</h2>
+<ul><li><b>A slow push settles, a fast one bounces back.</b> Push the middle shape faster than about 17 cm/s and it swings back and lands upright. Much faster, about 47 cm/s, and it goes over. A soft strip on the curve widens the settling range only a little.</li>
+<li><b>No shape makes falling impossible.</b> If you keep pushing past about 70°, any of them ends up on its back.</li>
+<li><b>Weight placement matters.</b> A balance point 2 mm off moves the middle shape’s resting lean by 3 to 4°, and at 45° it can be enough for a push from upright to go straight over.</li>
+<li><b>Nothing here needs a deeper case.</b> For the middle shape the steel floor plate has to end about 1 mm sooner and the base sticker gets about 3 mm smaller. The 45° slope at the top back can stay. It would sit 10° off vertical when leaning, instead of exactly vertical.</li></ul>
+</section>
+<section class="sim"><div class="two"><div><svg viewBox="-4 -108 262 116" role="img" aria-label="Test kit pulled apart: four steel bars, the printed core with slots, and a slip-on outer shape"><polygon points="199.0,-17.0 228.0,-17.0 231.2,-18.5 234.1,-20.2 237.1,-22.1 239.9,-24.2 242.0,-25.9 244.1,-27.8 252.6,-36.3 252.6,-81.4 231.0,-103.0 199.0,-103.0" fill="#a98a5f"/><polygon points="221.6,-64.4 200.0,-86.0 231.0,-103.0 252.6,-81.4" fill="#a98a5f" stroke="#a98a5f" stroke-width=".25"/><polygon points="221.6,-19.3 221.6,-64.4 252.6,-81.4 252.6,-36.3" fill="#a98a5f" stroke="#a98a5f" stroke-width=".25"/><polygon points="200.0,-86.0 168.0,-86.0 199.0,-103.0 231.0,-103.0" fill="#a98a5f" stroke="#a98a5f" stroke-width=".25"/><polygon points="213.1,-10.8 221.6,-19.3 252.6,-36.3 244.1,-27.8" fill="#a98a5f" stroke="#a98a5f" stroke-width=".25"/><polygon points="211.0,-8.9 213.1,-10.8 244.1,-27.8 242.0,-25.9" fill="#a98a5f" stroke="#a98a5f" stroke-width=".25"/><polygon points="208.9,-7.2 211.0,-8.9 242.0,-25.9 239.9,-24.2" fill="#a98a5f" stroke="#a98a5f" stroke-width=".25"/><polygon points="206.1,-5.1 208.9,-7.2 239.9,-24.2 237.1,-22.1" fill="#a98a5f" stroke="#a98a5f" stroke-width=".25"/><polygon points="203.1,-3.2 206.1,-5.1 237.1,-22.1 234.1,-20.2" fill="#a98a5f" stroke="#a98a5f" stroke-width=".25"/><polygon points="200.2,-1.5 203.1,-3.2 234.1,-20.2 231.2,-18.5" fill="#a98a5f" stroke="#a98a5f" stroke-width=".25"/><polygon points="197.0,0.0 200.2,-1.5 231.2,-18.5 228.0,-17.0" fill="#a98a5f" stroke="#a98a5f" stroke-width=".25"/><polygon points="168.0,-86.0 168.0,0.0 199.0,-17.0 199.0,-103.0" fill="#a98a5f" stroke="#a98a5f" stroke-width=".25"/><polygon points="168.0,0.0 197.0,0.0 228.0,-17.0 199.0,-17.0" fill="#a98a5f" stroke="#a98a5f" stroke-width=".25"/><polygon points="169.6,-1.6 169.6,-84.4 199.3,-84.4 220.0,-63.7 220.0,-19.9 212.0,-12.0 210.0,-10.2 208.0,-8.5 205.2,-6.5 202.5,-4.7 199.6,-3.1 196.7,-1.6" fill="#7f6644"/><polygon points="220.0,-63.7 220.0,-19.9 220.0,-19.9 219.6,-19.5 219.5,-19.4 219.3,-19.3 219.2,-19.2 219.0,-18.9 218.8,-18.8 218.7,-18.6 218.7,-18.6 200.6,-18.6 200.6,-83.1" fill="var(--panel)"/><path d="M168.0,0.0L197.0,0.0L200.2,-1.5L203.1,-3.2L206.1,-5.1L208.9,-7.2L211.0,-8.9L213.1,-10.8L221.6,-19.3L221.6,-64.4L200.0,-86.0L168.0,-86.0ZM169.6,-1.6L169.6,-84.4L199.3,-84.4L220.0,-63.7L220.0,-19.9L212.0,-12.0L210.0,-10.2L208.0,-8.5L205.2,-6.5L202.5,-4.7L199.6,-3.1L196.7,-1.6Z" fill="#C9A877" fill-rule="evenodd" stroke="#1E1F1D" stroke-width=".5" stroke-linejoin="round"/><polygon points="108.5,-17.6 108.5,-99.7 137.7,-99.7 158.2,-79.2 158.2,-40.2 152.7,-32.5 151.1,-30.4 149.5,-28.6 148.5,-27.4 147.4,-26.3 145.3,-24.3 143.1,-22.5 141.9,-21.5 140.7,-20.6 138.7,-19.8 136.6,-19.0 134.4,-18.2 132.2,-17.6" fill="#8fa596"/><polygon points="109.2,-84.0 129.7,-63.6 158.2,-79.2 137.7,-99.7" fill="#8fa596" stroke="#8fa596" stroke-width=".25"/><polygon points="129.7,-63.6 129.7,-24.6 158.2,-40.2 158.2,-79.2" fill="#8fa596" stroke="#8fa596" stroke-width=".25"/><polygon points="80.0,-84.0 109.2,-84.0 137.7,-99.7 108.5,-99.7" fill="#8fa596" stroke="#8fa596" stroke-width=".25"/><polygon points="129.7,-24.6 124.2,-16.8 152.7,-32.5 158.2,-40.2" fill="#8fa596" stroke="#8fa596" stroke-width=".25"/><polygon points="124.2,-16.8 122.6,-14.8 151.1,-30.4 152.7,-32.5" fill="#8fa596" stroke="#8fa596" stroke-width=".25"/><polygon points="122.6,-14.8 121.0,-12.9 149.5,-28.6 151.1,-30.4" fill="#8fa596" stroke="#8fa596" stroke-width=".25"/><polygon points="121.0,-12.9 120.0,-11.8 148.5,-27.4 149.5,-28.6" fill="#8fa596" stroke="#8fa596" stroke-width=".25"/><polygon points="120.0,-11.8 118.9,-10.7 147.4,-26.3 148.5,-27.4" fill="#8fa596" stroke="#8fa596" stroke-width=".25"/><polygon points="118.9,-10.7 116.8,-8.7 145.3,-24.3 147.4,-26.3" fill="#8fa596" stroke="#8fa596" stroke-width=".25"/><polygon points="116.8,-8.7 114.6,-6.8 143.1,-22.5 145.3,-24.3" fill="#8fa596" stroke="#8fa596" stroke-width=".25"/><polygon points="114.6,-6.8 113.4,-5.9 141.9,-21.5 143.1,-22.5" fill="#8fa596" stroke="#8fa596" stroke-width=".25"/><polygon points="113.4,-5.9 112.2,-5.0 140.7,-20.6 141.9,-21.5" fill="#8fa596" stroke="#8fa596" stroke-width=".25"/><polygon points="112.2,-5.0 110.2,-4.2 138.7,-19.8 140.7,-20.6" fill="#8fa596" stroke="#8fa596" stroke-width=".25"/><polygon points="110.2,-4.2 108.0,-3.3 136.6,-19.0 138.7,-19.8" fill="#8fa596" stroke="#8fa596" stroke-width=".25"/><polygon points="108.0,-3.3 105.9,-2.6 134.4,-18.2 136.6,-19.0" fill="#8fa596" stroke="#8fa596" stroke-width=".25"/><polygon points="105.9,-2.6 103.7,-2.0 132.2,-17.6 134.4,-18.2" fill="#8fa596" stroke="#8fa596" stroke-width=".25"/><polygon points="80.0,-1.9 80.0,-84.0 108.5,-99.7 108.5,-17.6" fill="#8fa596" stroke="#8fa596" stroke-width=".25"/><polygon points="103.7,-2.0 80.0,-1.9 108.5,-17.6 132.2,-17.6" fill="#8fa596" stroke="#8fa596" stroke-width=".25"/><polygon points="108.7,-4.9 108.7,-11.7 82.7,-11.7 82.7,-4.9" fill="#8f9c93"/><polygon points="110.5,-12.7 110.5,-19.5 84.5,-19.5 84.5,-12.7" fill="#8f9c93"/><polygon points="110.8,-20.5 110.8,-27.3 84.8,-27.3 84.8,-20.5" fill="#8f9c93"/><polygon points="111.8,-28.3 111.8,-35.1 85.8,-35.1 85.8,-28.3" fill="#8f9c93"/><polygon points="111.8,-36.1 111.8,-42.9 85.8,-42.9 85.8,-36.1" fill="#8f9c93"/><polygon points="111.8,-43.9 111.8,-50.7 85.8,-50.7 85.8,-43.9" fill="#8f9c93"/><polygon points="111.8,-51.7 111.8,-58.5 85.8,-58.5 85.8,-51.7" fill="#8f9c93"/><polygon points="111.8,-59.5 111.8,-66.3 85.8,-66.3 85.8,-59.5" fill="#8f9c93"/><polygon points="109.9,-67.3 109.9,-74.1 83.9,-74.1 83.9,-67.3" fill="#8f9c93"/><polygon points="108.4,-75.1 108.4,-81.9 82.4,-81.9 82.4,-75.1" fill="#8f9c93"/><polygon points="111.4,-6.4 109.9,-5.8 109.9,-11.5 111.7,-11.5 111.7,-19.3 112.0,-19.3 112.0,-27.1 113.0,-27.1 113.0,-29.4 128.1,-29.4 128.1,-25.1 122.9,-17.8 121.4,-15.8 119.8,-14.0 118.8,-12.9 117.8,-11.8 115.8,-9.9 113.6,-8.1 112.4,-7.2" fill="#8f9c93"/><polygon points="113.0,-36.3 113.0,-42.7 113.0,-44.1 113.0,-49.4 128.1,-49.4 128.1,-30.6 113.0,-30.6 113.0,-34.9" fill="#8f9c93"/><polygon points="113.0,-51.9 113.0,-58.3 113.0,-59.7 113.0,-67.5 111.1,-67.5 111.1,-75.3 109.6,-75.3 109.6,-81.4 128.1,-62.9 128.1,-50.6 113.0,-50.6" fill="#8f9c93"/><path d="M80.0,-1.9L80.0,-84.0L109.2,-84.0L129.7,-63.6L129.7,-24.6L124.2,-16.8L122.6,-14.8L121.0,-12.9L120.0,-11.8L118.9,-10.7L116.8,-8.7L114.6,-6.8L113.4,-5.9L112.2,-5.0L110.2,-4.2L108.0,-3.3L105.9,-2.6L103.7,-2.0ZM108.7,-4.9L108.7,-11.7L82.7,-11.7L82.7,-4.9ZM110.5,-12.7L110.5,-19.5L84.5,-19.5L84.5,-12.7ZM110.8,-20.5L110.8,-27.3L84.8,-27.3L84.8,-20.5ZM111.8,-28.3L111.8,-35.1L85.8,-35.1L85.8,-28.3ZM111.8,-36.1L111.8,-42.9L85.8,-42.9L85.8,-36.1ZM111.8,-43.9L111.8,-50.7L85.8,-50.7L85.8,-43.9ZM111.8,-51.7L111.8,-58.5L85.8,-58.5L85.8,-51.7ZM111.8,-59.5L111.8,-66.3L85.8,-66.3L85.8,-59.5ZM109.9,-67.3L109.9,-74.1L83.9,-74.1L83.9,-67.3ZM108.4,-75.1L108.4,-81.9L82.4,-81.9L82.4,-75.1ZM111.4,-6.4L109.9,-5.8L109.9,-11.5L111.7,-11.5L111.7,-19.3L112.0,-19.3L112.0,-27.1L113.0,-27.1L113.0,-29.4L128.1,-29.4L128.1,-25.1L122.9,-17.8L121.4,-15.8L119.8,-14.0L118.8,-12.9L117.8,-11.8L115.8,-9.9L113.6,-8.1L112.4,-7.2ZM113.0,-36.3L113.0,-42.7L113.0,-44.1L113.0,-49.4L128.1,-49.4L128.1,-30.6L113.0,-30.6L113.0,-34.9ZM113.0,-51.9L113.0,-58.3L113.0,-59.7L113.0,-67.5L111.1,-67.5L111.1,-75.3L109.6,-75.3L109.6,-81.4L128.1,-62.9L128.1,-50.6L113.0,-50.6Z" fill="#dfe6df" fill-rule="evenodd" stroke="#1E1F1D" stroke-width=".5" stroke-linejoin="round"/><polygon points="32.3,-20.1 57.7,-20.1 57.7,-26.4 32.3,-26.4" fill="#6f787d"/><polygon points="30.4,-5.1 30.4,-11.5 57.7,-26.4 57.7,-20.1" fill="#6f787d" stroke="#6f787d" stroke-width=".25"/><polygon points="30.4,-11.5 5.0,-11.5 32.3,-26.4 57.7,-26.4" fill="#6f787d" stroke="#6f787d" stroke-width=".25"/><polygon points="5.0,-5.1 30.4,-5.1 57.7,-20.1 32.3,-20.1" fill="#6f787d" stroke="#6f787d" stroke-width=".25"/><polygon points="5.0,-11.5 5.0,-5.1 32.3,-20.1 32.3,-26.4" fill="#6f787d" stroke="#6f787d" stroke-width=".25"/><path d="M5.0,-5.1L30.4,-5.1L30.4,-11.5L5.0,-11.5Z" fill="#9aa3a8" fill-rule="evenodd" stroke="#1E1F1D" stroke-width=".5" stroke-linejoin="round"/><polygon points="34.1,-27.9 59.5,-27.9 59.5,-34.2 34.1,-34.2" fill="#6f787d"/><polygon points="32.2,-12.9 32.2,-19.3 59.5,-34.2 59.5,-27.9" fill="#6f787d" stroke="#6f787d" stroke-width=".25"/><polygon points="32.2,-19.3 6.8,-19.3 34.1,-34.2 59.5,-34.2" fill="#6f787d" stroke="#6f787d" stroke-width=".25"/><polygon points="6.8,-12.9 32.2,-12.9 59.5,-27.9 34.1,-27.9" fill="#6f787d" stroke="#6f787d" stroke-width=".25"/><polygon points="6.8,-19.3 6.8,-12.9 34.1,-27.9 34.1,-34.2" fill="#6f787d" stroke="#6f787d" stroke-width=".25"/><path d="M6.8,-12.9L32.2,-12.9L32.2,-19.3L6.8,-19.3Z" fill="#9aa3a8" fill-rule="evenodd" stroke="#1E1F1D" stroke-width=".5" stroke-linejoin="round"/><polygon points="34.4,-35.7 59.8,-35.7 59.8,-42.0 34.4,-42.0" fill="#6f787d"/><polygon points="32.5,-20.7 32.5,-27.1 59.8,-42.0 59.8,-35.7" fill="#6f787d" stroke="#6f787d" stroke-width=".25"/><polygon points="32.5,-27.1 7.1,-27.1 34.4,-42.0 59.8,-42.0" fill="#6f787d" stroke="#6f787d" stroke-width=".25"/><polygon points="7.1,-20.7 32.5,-20.7 59.8,-35.7 34.4,-35.7" fill="#6f787d" stroke="#6f787d" stroke-width=".25"/><polygon points="7.1,-27.1 7.1,-20.7 34.4,-35.7 34.4,-42.0" fill="#6f787d" stroke="#6f787d" stroke-width=".25"/><path d="M7.1,-20.7L32.5,-20.7L32.5,-27.1L7.1,-27.1Z" fill="#9aa3a8" fill-rule="evenodd" stroke="#1E1F1D" stroke-width=".5" stroke-linejoin="round"/><polygon points="35.4,-74.7 60.8,-74.7 60.8,-81.0 35.4,-81.0" fill="#6f787d"/><polygon points="33.5,-59.7 33.5,-66.1 60.8,-81.0 60.8,-74.7" fill="#6f787d" stroke="#6f787d" stroke-width=".25"/><polygon points="33.5,-66.1 8.1,-66.1 35.4,-81.0 60.8,-81.0" fill="#6f787d" stroke="#6f787d" stroke-width=".25"/><polygon points="8.1,-59.7 33.5,-59.7 60.8,-74.7 35.4,-74.7" fill="#6f787d" stroke="#6f787d" stroke-width=".25"/><polygon points="8.1,-66.1 8.1,-59.7 35.4,-74.7 35.4,-81.0" fill="#6f787d" stroke="#6f787d" stroke-width=".25"/><path d="M8.1,-59.7L33.5,-59.7L33.5,-66.1L8.1,-66.1Z" fill="#9aa3a8" fill-rule="evenodd" stroke="#1E1F1D" stroke-width=".5" stroke-linejoin="round"/></svg></div><div>
+<h2>The test print</h2>
+<p>One weighted core, and a thin outer shape that slips over it. To try another shape, you only reprint the sleeve.</p>
+<ul><li><b>Core:</b> 50 mm (2 in) wide, 67 g of PETG, ten slots.</li>
+<li><b>Sleeves:</b> 25 g each. The middle one is drawn here.</li>
+<li><b>Weight:</b> four 44 mm pieces of 1/4 x 1 in steel flat bar, about 8 in of bar in total. They go in slots 1, 2, 3 and 8, counting from the bottom.</li>
+<li><b>Printer:</b> the largest piece is 54 x 86 x 50 mm. Print solid, lying on its side, with no supports.</li></ul></div></div>
+<p style="margin-top:16px"><span>The slice comes to 315 g. Its balance point is within 1 mm of the clock’s and its weight is spread almost the same way, so it should lean and rock at the same speed. Pushes will feel about half as heavy, because it’s about half the weight. Two slices taped side by side come to 630 g and nearly the full width, for the real feel.</span></p>
+<p><span>Moving the top piece of steel by one slot shifts the balance point about 1.4 mm, which shows how exact the final weights need to be.</span></p>
+</section>
+<section>
+<h2>What I’d print</h2>
+<p><span><b>First: one core with the middle and large sleeves.</b> That’s about 120 g of plastic. The middle is my pick, and the large is your original idea and rocks the most, so the pair shows whether the extra rocking is worth the easier fall. I’d skip the small one, because the simulation already shows it barely rocks.</span></p>
+<p><span><b>Later: a full case.</b> It only adds the tapered ends, sideways stability and sound, so it can wait until the shape is chosen.</span></p>
+<h2 style="margin-top:28px">Test sheet</h2>
+<table class="stack"><thead><tr><th>Do this, 10 times each</th><th>Good result</th></tr></thead><tbody>
+<tr><td data-l="Do">Gentle push from upright</td><td data-l="Good">Leans back, rocks and settles</td></tr>
+<tr><td data-l="Do">Firm push from upright</td><td data-l="Good">Never ends on its back</td></tr>
+<tr><td data-l="Do">Gentle push while leaning</td><td data-l="Good">Rocks again and settles. Note the seconds until it’s still, and whether that feels right</td></tr>
+<tr><td data-l="Do">Firm pull while leaning</td><td data-l="Good">Lands upright and stays</td></tr>
+<tr><td data-l="Do">Tap the top, both positions</td><td data-l="Good">Nods at most, and stays in its position</td></tr>
+<tr><td data-l="Do">Repeat with electrical tape, then a thin rubber strip, on the curve</td><td data-l="Good">Note which one sounds and settles best on your nightstand</td></tr>
+<tr><td data-l="Do">Repeat with the top steel one slot higher</td><td data-l="Good">Still passes everything above</td></tr></tbody></table>
+<p class="note" style="margin-top:12px">Filming side-on in slow motion gives the lean angle and rocking speed in one go.</p>
+</section>
+<script>
+{
+const G=[20.2,31.4],K2=714,g=9810,D=53.6,rad=Math.PI/180,NS='http://www.w3.org/2000/svg';
+const S=[['Small lean, 20°',20,26,40,0],['Middle lean, 35°',35,29,25,45],['Large lean, 45°',45,30,25,55]].map(([name,rest,b,d,heel])=>{
+ const t=rest*rad,C=[G[0]-d*Math.sin(t),G[1]+d*Math.cos(t)],R=Math.hypot(b-C[0],C[1]),pt=a=>[C[0]+R*Math.sin(a),C[1]-R*Math.cos(a)];
+ const a1=Math.asin((b-C[0])/R),a2=heel?heel*rad:Math.asin((D-C[0])/R),E=pt(a2),P=heel?[D,E[1]+(D-E[0])*Math.tan(a2)]:E;
+ return {name,rest:t,b,C,R,pt,a1,a2,E,P,hump:Math.atan2(b-G[0],G[1]),t:0,w:0,mode:'still'}});
+const con=(s,t)=>t<0?[0,0]:t<s.a1?[s.b,0]:t<=s.a2?s.pt(t):s.P;
+const dh=(s,t)=>{const c=con(s,t);return (c[0]-G[0])*Math.cos(t)-(G[1]-c[1])*Math.sin(t)};
+const r2=(s,t)=>{const c=con(s,t);return (c[0]-G[0])**2+(c[1]-G[1])**2};
+const roll=(s,t)=>t<0?0:t<s.a1?s.b:t<=s.a2?s.b+s.R*(t-s.a1):s.b+s.R*(s.a2-s.a1)+Math.hypot(s.P[0]-s.E[0],s.P[1]-s.E[1]);
+const hit=(p,q)=>{const a=[p[0]-G[0],p[1]-G[1]],b=[q[0]-G[0],q[1]-G[1]];return (K2+a[0]*b[0]+a[1]*b[1])/(K2+b[0]**2+b[1]**2)};
+let mu=.3;
+function step(s,dt){
+ let t=s.t,w=s.w,dr=0;
+ if(t>=s.a1&&t<=s.a2){const a=Math.max(t-1e-4,s.a1),b=Math.min(t+1e-4,s.a2);dr=(r2(s,b)-r2(s,a))/(b-a)}
+ const f=-g*dh(s,t)-.5*dr*w*w,fr=t>s.a1&&t<s.a2?mu*g:0;
+ if(fr&&Math.abs(w)<4e-3&&Math.abs(f)<=fr){s.w=0;s.mode='still';return}
+ const w0=w;w+=(f-(w?Math.sign(w)*fr:Math.sign(f)*Math.min(fr,Math.abs(f))))/(K2+r2(s,t))*dt;
+ if(w0*w<0&&Math.abs(f)<=fr)w=0;
+ const n=t+w*dt;
+ if((t>0&&n<=0)||(t<0&&n>=0)){w*=w<0?hit([s.b,0],[0,0]):hit([0,0],[s.b,0]);if(Math.abs(w)<.12){s.t=0;s.w=0;s.mode='still';return}}
+ if(s.P!==s.E){if(t<=s.a2&&n>s.a2)w*=hit(s.E,s.P);if(t>s.a2&&n<=s.a2)w*=hit(s.P,s.E)}
+ s.t=n;s.w=w;
+ if(n>=Math.PI/2){s.t=Math.PI/2;s.w=0;s.mode='back'}
+}
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.append(e);return e};
+const row=document.getElementById('row');
+S.forEach(s=>{
+ const d=document.createElement('div');d.innerHTML='<h3></h3><p class="st" aria-live="polite"></p>';d.firstChild.textContent=s.name;row.append(d);s.st=d.lastChild;
+ const v=el('svg',{viewBox:'-14 -100 166 108',role:'img','aria-label':s.name+', side view'});d.prepend(v);
+ el('rect',{x:-22,y:0,width:170,height:1.4,fill:'var(--rule)'},v);
+ s.g=el('g',{},v);const f=p=>p[0].toFixed(2)+' '+(-p[1]).toFixed(2);
+ el('path',{d:`M0 0L${s.b} 0A${s.R} ${s.R} 0 0 0 ${f(s.E)}L${f(s.P)}L${D} -64.4L32 -86L0 -86Z`,fill:'var(--body)',stroke:'#1E1F1D','stroke-width':.8,'stroke-linejoin':'round'},s.g);
+ el('path',{d:`M${s.b} 0A${s.R} ${s.R} 0 0 0 ${f(s.E)}`,fill:'none',stroke:'var(--clay)','stroke-width':2.2},s.g);
+ el('rect',{x:-.6,y:-77,width:3,height:68,fill:'#5E7385'},s.g);
+ el('circle',{cx:G[0],cy:-G[1],r:2.2,fill:'#1E1F1D'},s.g);
+ if(s===S[0]){el('text',{x:6,y:-60},s.g).textContent='screen';el('text',{x:25,y:-30},s.g).textContent='balance';s.g.querySelectorAll('text').forEach(t=>t.setAttribute('style','fill:#1E1F1D'))}
+ let x0,t0,last;
+ v.addEventListener('pointerdown',e=>{v.setPointerCapture(e.pointerId);x0=e.clientX;t0=Math.min(s.t,80*rad);last=[performance.now(),t0];s.w=0;s.mode='held'});
+ v.addEventListener('pointermove',e=>{if(s.mode!=='held')return;const k=166/v.clientWidth,n=Math.max(-.1,Math.min(1.5,t0+(e.clientX-x0)*k/78)),now=performance.now();if(now-last[0]>4){s.w=.6*s.w+.4*(n-last[1])/((now-last[0])/1000);last=[now,n]}s.t=n});
+ const up=()=>{if(s.mode==='held'){if(performance.now()-last[0]>90)s.w=0;s.w=Math.max(-9,Math.min(9,s.w));s.mode='free';s.goal=null}};
+ v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
+});
+const show=s=>{const c=con(s,s.t),k=s.t/rad,x=roll(s,s.t);
+ s.g.setAttribute('transform',`translate(${x} 0) rotate(${k}) translate(${-c[0]} ${c[1]})`);
+ const deg=Math.round(k);let m=s.mode==='back'?'On its back':s.mode==='held'?`Held at ${deg}°`:s.mode==='push'?'Being pushed':s.mode==='still'?(deg<2?'Upright, still':`Settled at ${deg}°`):`Moving, ${deg}°`;
+ if(s.st.textContent!==m)s.st.textContent=m;s.st.classList.toggle('bad',s.mode==='back')};
+/* a finger moves the top at a steady speed, then lets go */
+const push=(s,v,dir)=>{if(s.mode==='back'){s.t=0;s.w=0}
+ if(dir<0&&s.t<.05)return;
+ const leaning=s.t>s.hump;s.goal=dir>0?(leaning?Math.max(s.t,s.rest)+10*rad:s.hump+5*rad):s.hump-2*rad;
+ s.w=dir*v*1000/(78-con(s,s.goal)[1]);s.mode='push'};
+const all=(v,d)=>{S.forEach(s=>push(s,v,d));go()};
+let on=0,prev=0;const slow=1;
+function frame(now){const dt=Math.min(.05,(now-prev)/1000)*slow;prev=now;
+ S.forEach(s=>{if(s.mode==='push'){s.t+=s.w*dt;if((s.w>0)===(s.t>=s.goal)){s.t=s.goal;s.mode='free'}}
+  else if(s.mode==='free'){for(let i=0;i<100&&s.mode==='free';i++)step(s,dt/100)}show(s)});
+ if(S.some(s=>s.mode!=='still'&&s.mode!=='back'))requestAnimationFrame(frame);else on=0}
+const go=()=>{if(!on){on=1;prev=performance.now();requestAnimationFrame(frame)}};
+row.addEventListener('pointerdown',go);
+const $=i=>document.getElementById(i);
+$('gentle').onclick=()=>all(.1,1);$('firm').onclick=()=>all(.36,1);$('pull').onclick=()=>all(.1,-1);
+$('reset').onclick=()=>{S.forEach(s=>{s.t=0;s.w=0;s.mode='still';show(s)})};
+$('surf').onchange=e=>mu=+e.target.value;
+S.forEach((s,i)=>{if(i){s.t=s.rest}show(s)});S[0].t=S[0].rest;S.forEach(show);
+self.vak={S,step,push,setMu:m=>mu=m};
+const cmp=[['Upright: push that starts it tipping (today 0.86 N)','0.42 N, half as firm as today','0.64 N','0.71 N'],
+['Rocking: lean before it returns to upright','9°, a wobble','19°, a real rock','28°, the most'],
+['One full swing','0.4 s','0.5 s','0.5 s'],
+['Push speed that knocks it onto its back','over 60 cm/s','about 47 cm/s','about 34 cm/s'],
+['Pull that brings it back upright','0.21 N, too easy: a 10° nudge does it too','0.35 N','0.49 N'],
+['Nod from a light 0.5 N tap on top','2°','7°','8°'],
+['Screen (my judgement)','Best from across the room','Suits bed and desk','Best from close above'],
+['Straight USB-C plug, 30 mm long','Clears the table','Just touches, so use a right-angle plug','Touches, so use a right-angle plug'],
+['Inside','Floor plate ends 2 mm sooner, sticker about 6 mm smaller','Floor plate ends 1 mm sooner, sticker about 3 mm smaller','Floor plate ends 1 mm sooner, sticker 2 mm and speaker collar 0.5 mm smaller']];
+const names=['Small','Middle','Large'];
+$('cmp').innerHTML=cmp.map(r=>'<tr><th>'+r[0]+'</th>'+r.slice(1).map((c,i)=>`<td data-l="${names[i]}">${i===1?'<b>'+c+'</b>':c}</td>`).join('')+'</tr>').join('');
+}
+</script></body></html>

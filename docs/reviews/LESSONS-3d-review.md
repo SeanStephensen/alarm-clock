@@ -1,7 +1,7 @@
 # Lessons learned: the 3D design review
 
 Product: Vak · Extra review, asked for by the owner · Date: 2026-12-28
-Status: **draft, to talk through with the owner**. The 10 problems are on the [3D design review page](https://claude.ai/artifact/95EVhjpntJmhZocyxY6DKY).
+Status: **agreed by the owner, 2026-12-28**. The 10 problems are on the [3D design review page](https://claude.ai/artifact/95EVhjpntJmhZocyxY6DKY).
 
 ## Where Vak was
 Vak hasn't reached the CDR (target April 2027). It passed the PDR on 2026-12-26 and is in stage 3. No parts have been ordered. The PDR is still where most of the real mistakes should have been caught, because that is where the shape was approved.
@@ -38,13 +38,13 @@ The owner asked this the same day. Ordering for tests is allowed in stage 3: the
 - The owner's rule, a 3D review before ordering, caught all of this before any money was spent.
 - The outside shape survived, but that was luck. If the real boards hadn't fitted, the approved 53.6 mm depth would have been reopened.
 
-## What to change (proposed)
+## What to change
 | # | Cause | Change | Where it goes | Agreed |
 |---|---|---|---|---|
-| 1 | Guesses labelled as real | Every size has a source. Guesses are named to the owner before he approves a shape | Studio process, "Fit check" | |
-| 2 | Changes not checked | The check re-runs with every part, shape or hardware decision change, and compares against logged decisions | Studio process, "Fit check" | |
-| 3 | Assembly never tried | The check tests that each part can get to its place, at the concept review and the PDR | Studio process, "Fit check" | |
-| 4 | Order list grew past testing | Before the CDR, every order line names the test it is for. Everything else waits for the CDR | Studio process, "Rules" | |
+| 1 | Guesses labelled as real | Every size has a source. Guesses are named to the owner before he approves a shape | Studio process, "Fit check" | Yes, owner 2026-12-28 |
+| 2 | Changes not checked | The check re-runs with every part, shape or hardware decision change, and compares against logged decisions | Studio process, "Fit check" | Yes, owner 2026-12-28 |
+| 3 | Assembly never tried | The check tests that each part can get to its place, at the concept review and the PDR | Studio process, "Fit check" | Yes, owner 2026-12-28 |
+| 4 | Order list grew past testing | Before the CDR, every order line names the test it is for. Everything else waits for the CDR | Studio process, "Rules" | Yes, owner 2026-12-28 |
 
 The full 3D page stays where it is, before ordering. Boxes are enough for the early check.
 
@@ -53,3 +53,5 @@ Lim (the keyboard) has no 3D model yet, so it can use this from the start. The c
 
 ## Owner's notes
 - 2026-12-28: "How did we get to CDR with design mistakes? Can we avoid that in future products? For example, bigger deal if that impacted component choice, overall form, cost, etc"
+- 2026-12-28: "Why are we ordering before Cdr??"
+- 2026-12-28: chose "Adopt both" on the card: the fit check, and only test parts before the CDR.

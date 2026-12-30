@@ -30,7 +30,7 @@ Before the CDR only parts for a named test are ordered, riskiest test first (own
 |---|---|---|
 | 1 First test order | DigiKey (ships free, over CAD 100). Import file: `digikey-test-order-1.csv` | 183 |
 | | One screen from Good Display, by 15 January, before Chinese New Year; 25 plus about 25 shipping, and GST and a possible courier fee on top | 50 |
-| | Two cells, only if the owner's own fail the checks | 0 or 16 |
+| | Two cells: the owner's NOMA cells, checks pending (16 if they fail) | 0 |
 | 2 Second test order | Battery protection board (ABRA, price to confirm), clear front and six light filaments, slim USB-C socket, prototype board, power button, power switch (back about 2 February). Mostly under DigiKey's free-shipping limit, so it carries shipping | about 46, plus the protection board and shipping |
 | 3 After the CDR | Battery contacts, screws, temperature sensor, clock-keeping board, lights cut-off, steel, wiring; screen, cells and lights for clock 2 | about 118, before clock 2's boards |
 | 5 Optional | Bed presence sensor | 76 |
@@ -47,6 +47,11 @@ Before the CDR only parts for a named test are ordered, riskiest test first (own
 - The speaker comes ahead of the charger, which was risk 1 at the PDR. That risk was about a marketplace 2 A board; the charger is now the Adafruit BQ24074.
 - The first screen can be fitted and driven as soon as it arrives, but its light test waits for the guide and side lights. It goes in the first order only because of the delivery time.
 - Dropped: Adafruit 4090 (USB-C). The charger has its own USB-C port for the bench, and the 4090 doesn't fit the clock.
+- **Bench cells (label read 2026-12-29):** NOMA 052-5913-4 solar-light cells, Li-ion 18650, 3.7 V, 2000 mAh. The label gives no maximum current and no mention of protection, so treat them as unprotected. They are for bench tests only; the finished clock gets better cells (Samsung 30Q or similar).
+  - Before use: take two from the pack, not the loose one. They must read within 0.05 V of each other and at least 2.5 V each; recycle any that read lower. About 65 mm long means a plain cell; 68 to 70 mm usually means built-in protection.
+  - The pack is dated 18/02/25, which could mean February 2025 or February 2018. If it's 2018, buy new cells instead.
+  - Leave the charger at its 1 A setting with these (0.5 A per cell), not the 1.5 A jumper. The clock's peak of about 2.2 A is about 1.1 A per cell; stop if a cell gets warm.
+  - Heat at 1.5 A, charge time and running time must be measured again with the final cells.
 - Bench safety: the bare cells have a fuse each but no protection board. Charge them only while someone is watching, on a surface that can't burn.
 - The breadboard first runs from USB: the amp and lights use the main board's 5 V pin, and the SN74AHCT125N lifts the LED data to 5 V. Headers on every board and wires on the loose LEDs need soldering.
 - The import file for the parts after the CDR is made at the CDR, so it can't be ordered by mistake.

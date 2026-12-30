@@ -16,5 +16,5 @@ The speaker (2) is now tested first: a failure could change the outside shape. R
 
 ## Added 2026-12-26: cells
 - **No hardware protection for the bare cells.** The BQ24074 charger guards charging only. Breadboard: 3 A PTC fuse per cell, firmware cutoff below 3.3 V through the Pololu OFF pin. The clock needs a DW01-type protection circuit with a dual MOSFET on its wiring board (no in-stock board at DigiKey.ca). Close before CDR.
-- **Bench cells of unknown age and rating (2026-12-29).** The owner's NOMA 2000 mAh cells are for watched bench tests only, on fuses, at 1 A charging. Checks and limits: `bom/README.md`.
+- **Bench cells with no current rating on the label (2026-12-29).** The owner's NOMA 2000 mAh cells are for watched bench tests only, on fuses, at 1 A charging. Checks and limits: `bom/README.md`.
 - **Cell holder longer than the case bay.** Keystone 1043 is 77.1 mm long; the bay is 72 mm. The case uses printed contacts for bare 65 mm cells; protected cells (about 68-70 mm) will not fit. Check with the real contacts before CDR.

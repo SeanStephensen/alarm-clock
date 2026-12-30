@@ -49,7 +49,7 @@ Before the CDR only parts for a named test are ordered, riskiest test first (own
 - Dropped: Adafruit 4090 (USB-C). The charger has its own USB-C port for the bench, and the 4090 doesn't fit the clock.
 - **Bench cells (label read 2026-12-29):** NOMA 052-5913-4 solar-light cells, Li-ion 18650, 3.7 V, 2000 mAh. The label gives no maximum current and no mention of protection, so treat them as unprotected. They are for bench tests only; the finished clock gets better cells (Samsung 30Q or similar).
   - Before use: take two from the pack, not the loose one. They must read within 0.05 V of each other and at least 2.5 V each; recycle any that read lower. About 65 mm long means a plain cell; 68 to 70 mm usually means built-in protection.
-  - The pack is dated 18/02/25, which could mean February 2025 or February 2018. If it's 2018, buy new cells instead.
+  - The pack is dated 18/02/25, most likely February 2025: the owner bought it in 2026 (answered 2026-12-29). Age is no longer a reason to replace them; the voltage and length checks still decide.
   - Leave the charger at its 1 A setting with these (0.5 A per cell), not the 1.5 A jumper. The clock's peak of about 2.2 A is about 1.1 A per cell; stop if a cell gets warm.
   - Heat at 1.5 A, charge time and running time must be measured again with the final cells.
 - Bench safety: the bare cells have a fuse each but no protection board. Charge them only while someone is watching, on a surface that can't burn.

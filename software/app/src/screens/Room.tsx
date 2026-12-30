@@ -4,8 +4,8 @@ import { Image, PanResponder, StyleSheet, View } from 'react-native';
 import Svg, { Circle, G, Path, Text as SvgText } from 'react-native-svg';
 
 import { rooms } from '../art.ts';
-import { clockTime, momentAt, spans, upcoming } from '../logic.ts';
-import { DAYS, type VakState } from '../model.ts';
+import { clockTime, momentAt, spans, stopClock, upcoming } from '../logic.ts';
+import { DAYS, STOP_INFO, type VakState } from '../model.ts';
 import { Nav, type Go } from '../Nav.tsx';
 import { onStage, Stage, Tap, Title, useScene, Voice, Words } from '../Stage.tsx';
 import { INK, LIGHT, LINE, words } from '../theme.ts';
@@ -19,6 +19,8 @@ const FROM = 45;
 const LONG = 300;
 // A short morning plays at an easy pace; a long one still ends within a quarter of a minute.
 const pace = (minutes: number) => Math.min(170, 14000 / minutes);
+// While something rings, time slows down so there is a chance to stop it.
+const RINGING_PACE = 1300;
 
 export function Room({ state, now, go }: { state: VakState; now: Date; go: Go }) {
   const { scene } = useScene();
@@ -29,15 +31,18 @@ export function Room({ state, now, go }: { state: VakState; now: Date; go: Go })
   const [t, setT] = useState(span?.from ?? 0);
   const [playing, setPlaying] = useState(true);
   const [inBedFrom, setInBedFrom] = useState<number>();
-  const live = useRef({ span, loud: false });
+  const [stopped, setStopped] = useState<string[]>([]);
+  const live = useRef({ span, loud: false, ringing: false });
   live.current.span = span;
 
   useEffect(() => {
     if (!span || !playing) return;
-    const start = Date.now();
-    const at = t >= span.to ? span.from : t;
+    let last = Date.now();
+    let next = t >= span.to ? span.from : t;
+    if (next === span.from) setStopped([]);
     const timer = setInterval(() => {
-      const next = at + (Date.now() - start) / pace(span.to - span.from);
+      next += (Date.now() - last) / (live.current.ringing ? RINGING_PACE : pace(span.to - span.from));
+      last = Date.now();
       setT(Math.min(span.to, next));
       if (next >= span.to) setPlaying(false);
     }, 40);
@@ -63,12 +68,19 @@ export function Room({ state, now, go }: { state: VakState; now: Date; go: Go })
   }
 
   const minute = Math.floor(t);
-  const m = up && span ? momentAt(state, up.cairn, up.date, span, t, inBedFrom) : undefined;
+  const m = up && span ? momentAt(state, up.cairn, up.date, span, t, inBedFrom, stopped) : undefined;
   const loud = !!m?.loud;
+  const ringing = m?.ringing;
+  live.current.ringing = !!ringing;
   // Going back to before you lay down puts you on your feet again.
   useEffect(() => {
     if (inBedFrom !== undefined && t < inBedFrom) setInBedFrom(undefined);
   }, [t, inBedFrom]);
+  // Going back to before a stone rang lets it ring again, and so does getting out of bed for a tide.
+  useEffect(() => {
+    const still = stopped.filter((id) => up?.cairn.stones.some((x) => x.id === id && (x.type === 'tide' ? inBedFrom !== undefined : t >= x.at)));
+    if (still.length < stopped.length) setStopped(still);
+  }, [t, stopped, inBedFrom, up]);
   useEffect(() => {
     if (loud && !live.current.loud) Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
     live.current.loud = loud;
@@ -106,11 +118,18 @@ export function Room({ state, now, go }: { state: VakState; now: Date; go: Go })
         <Tap key={s.name} x={30 + i * 100} y={226} width={95} soft={s.name !== span.name} onPress={() => {
           setWhich(i);
           setInBedFrom(undefined);
+          setStopped([]);
           setT(s.from);
           setPlaying(true);
         }}>{s.name}</Tap>
       ))}
-      {m.watching && (
+      {ringing && (
+        <Tap x={205} y={226} width={180} onPress={() => {
+          setStopped(stopClock(up.cairn, ringing, t, stopped));
+          setPlaying(true);
+        }}>{STOP_INFO[ringing.stop ?? 'move'].act}</Tap>
+      )}
+      {m.watching && !ringing && (
         <Tap x={inBed ? 262 : 232} y={226} width={150} onPress={() => {
           setInBedFrom(inBed ? undefined : t);
           setPlaying(true);

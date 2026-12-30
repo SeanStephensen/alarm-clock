@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Vak: 35° test print</title>
+<meta name="claude:search" content="The 3D-printed parts of a test slice weighted with quarters for the Vak alarm clock's rocking base, shown in 3D on a printer bed, pulled apart, assembled and leaning at 35 degrees, with print checks and settings.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F3F0E8,#1E1F1D);--ink:light-dark(#1E1F1D,#F3F0E8);--soft:light-dark(#5d5d59,#A2A19B);--panel:light-dark(#DCE5E6,#2D2E2B);--rule:light-dark(#C9A877,#6d5d46);--pine:light-dark(#2F5D4A,#8fb8a6);--clay:light-dark(#B5653F,#d98a63)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Helvetica,Arial,sans-serif;overflow-x:clip}
+section{padding:26px 16px}section>*{max-width:1100px;margin-inline:auto}
+h1{font-size:clamp(30px,5vw,42px);line-height:1.08;margin:0 auto 10px}h2{font-size:25px;line-height:1.15;margin:0 auto 10px}
+p{margin:0 auto 12px}p>span{display:block;max-width:72ch}
+.v{background:var(--panel)}#c{display:block;width:100%;height:min(62vh,520px);touch-action:pan-y;cursor:grab}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+button{font:inherit;min-height:44px;padding:0 16px;border:1px solid var(--pine);background:transparent;color:var(--ink);border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:#2F5D4A;color:#F3F0E8;border-color:#2F5D4A}button:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule)}
+.note{font-size:14px;color:var(--soft)}ul{padding-left:20px;margin-top:0}li{margin-bottom:6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr);gap:20px}}
+</style></head><body>
+<section><h1>Vak: the 35° test print</h1>
+<p><span>A printed core and sleeve, two small printed spacers, and one $10 roll of quarters for the weight. Nothing needs cutting. I ran every file through a print slicer, and they’re ready for an ordinary hobby printer: no supports, no thin walls, and small enough for a 180 mm bed.</span></p></section>
+<section class="v"><div class="ctl" id="ctl"></div><canvas id="c" aria-label="3D view of the test print"></canvas><p class="note" id="cap" style="min-height:3em"></p></section>
+<section><h2>What I checked in the files</h2>
+<table><tbody>
+<tr><th>Rolling surface</th><td>The printed lines run around the curve, so there are no layer steps in the rolling direction. The sliced path stays within 0.01 mm of the designed curve.</td></tr>
+<tr><th>Seam</th><td>Every layer starts at the top front corner, well away from the curve, as long as the slicer’s seam is set to “rear”.</td></tr>
+<tr><th>Walls</th><td>Sleeve 1.6 mm. Thinnest wall in the core 1.4 mm. A 0.4 mm nozzle handles both.</td></tr>
+<tr><th>Overhangs</th><td>None. All walls go straight up and the holes open upward.</td></tr>
+<tr><th>Fit</th><td>0.35 mm gap all round between core and sleeve. The holes are 24.5 mm across for a 23.9 mm quarter, which leaves room for a wrap of paper.</td></tr>
+<tr><th>Mesh</th><td>All three files are watertight, one solid piece each.</td></tr>
+<tr><th>Size</th><td>Sleeve 54 x 86 x 50 mm, core 50 x 82 x 46 mm, spacers 24 mm across. They all fit side by side on a 180 mm bed.</td></tr>
+</tbody></table>
+<p style="margin-top:14px"><span><b>What changed:</b> the core is new and replaces the one with slots for steel. The 35° sleeve is the same file as before.</span></p></section>
+<section class="v"><div class="two"><div><h2>Settings</h2>
+<ul><li>PLA or PETG, 0.4 mm nozzle, 100% infill, no supports</li><li>Sleeve: 0.2 mm layers, 4 walls, seam “rear”</li><li>Core: 0.28 mm layers, 4 walls</li><li>Spacers: print two, same settings as the core</li><li>3 mm brim, trimmed off cleanly afterwards</li><li>Load the files as they are and don’t rotate them. Units are millimetres.</li></ul></div>
+<div><h2>Time and plastic</h2>
+<ul><li>Sleeve: 25 g, 50 minutes to 2 h 20</li><li>Core: 46 g, 1 h 40 to 3 h 35</li><li>Two spacers: 3 g, about 10 minutes</li><li>About 74 g in all</li></ul>
+<p class="note">Times are the slicer’s estimates for a fast and a slow printer. Weights are for PETG.</p>
+</div></div></section>
+<section><h2>Loading the quarters</h2>
+<ol style="padding-left:20px"><li>Get a $10 roll (40 quarters) from a bank. Use ones dated 2000 or later where you can. Older ones are the same size but about 15% heavier; a few won’t matter.</li>
+<li><b>Lower hole: 27 quarters.</b> Wrap the stack in a turn or two of printer paper so it slides in snugly.</li>
+<li><b>Upper hole: spacer, 13 quarters, spacer.</b> Wrap these the same way.</li>
+<li>Pack the last millimetre with folded paper, tape over both holes, and slide the core into the sleeve. Nothing should rattle when you shake it.</li></ol>
+<p><span><b>Fine-tuning:</b> each quarter you take out of the upper hole lowers the balance point about 0.35 mm. Fill its space with folded paper. With 10 instead of 13, the simulated lean drops from 34.8° to 34°.</span></p>
+<h2 style="margin-top:22px">If you’d rather use steel</h2>
+<p><span>The backup is the earlier core with slots, and four 44 mm pieces of 1/4 x 1 in flat bar cut by a shop. It’s heavier at 326 g, but the lean and rocking come out about the same.</span></p>
+<table><tbody><tr><th><a href="https://www.metalsupermarkets.com/location/kelowna/" style="color:var(--pine)">Metal Supermarkets Kelowna</a></th><td>Cuts any metal to size with no minimum order. Pickup is often the same day, and they deliver around Kelowna. Prices are by quote: 236-361-0310.</td></tr>
+<tr><th><a href="https://metalsrus.ca/products/carbon-flat-bar-1-4-x-1-44w" style="color:var(--pine)">Metals ’R’ Us (online)</a></th><td>CAD 6.85 per foot with free cutting, but a CAD 40 minimum order plus shipping from Nova Scotia. Cut lengths can be off by 3 mm.</td></tr></tbody></table></section>
+<section class="v"><h2>What only the real print can show</h2>
+<ul><li><b>The fit.</b> Printers vary by a couple of tenths of a millimetre. If anything rattles, add a strip of tape, because loose coins would damp the rocking and spoil the test.</li>
+<li><b>How long it rocks, and how it sounds.</b> The simulation only guesses at that.</li>
+<li><b>How it feels.</b> The slice weighs 250 g and the clock about 578 g, so pushes feel a bit under half as heavy. The lean should match within about a degree, and the rocking should be about 4% quicker.</li></ul>
+<h2 style="margin-top:22px">Is the 45° sleeve still worth printing?</h2>
+<p><span>Not now. Print the core and the 35° sleeve first. If 35° feels nearly right, a sleeve a few degrees either side will teach you more than 45°, and each one takes 25 g of plastic. The core fits any of them.</span></p>
+<p><a href="https://claude.ai/artifact/SUsPS6maWcFHv56soSs7S1" style="color:var(--pine)">Rocking simulation and test sheet</a></p></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script><script src="parts.js"></script>
+<script>
+{
+const T=THREE,$=i=>document.getElementById(i),cv=$('c');
+if(!self.THREE||!self.PARTS)$('cap').textContent='The 3D view could not load.';
+const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(28,1,1,3000);cam.up.set(0,0,1);
+sc.add(new T.HemisphereLight(0xffffff,0x8d8a80,2.1));const sun=new T.DirectionalLight(0xffffff,2);sun.position.set(-120,-200,260);sc.add(sun);
+const stl=b=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);const d=new DataView(u.buffer),n=d.getUint32(80,true),p=new Float32Array(n*9);
+ for(let i=0;i<n;i++)for(let j=0;j<9;j++)p[i*9+j]=d.getFloat32(96+i*50+j*4,true);const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.computeVertexNormals();return g};
+const mk=(g,c)=>{const o=new T.Group();o.add(new T.Mesh(g,new T.MeshStandardMaterial({color:c,roughness:.75,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1})));o.add(new T.LineSegments(new T.EdgesGeometry(g,12),new T.LineBasicMaterial({color:0x2a2b28})));return o};
+const world=new T.Group();sc.add(world);
+const sleeve=mk(stl(PARTS.sleeve),0xC9A877),core=mk(stl(PARTS.core),0xB4CCD8),coin=new T.CylinderGeometry(11.94,11.94,1.58,48).rotateX(Math.PI/2),K=PARTS.kit,bars=[];
+const add=(o,p,z)=>{o.at=[p[0],p[1],z];bars.push(o)};
+for(let i=0;i<K.n[0];i++)add(mk(coin,0xaab2b6),K.low,4.8+i*1.58);for(let i=0;i<K.n[1];i++)add(mk(coin,0xaab2b6),K.high,4.8+K.spacer+i*1.58);
+const sg=stl(PARTS.spacer),sp=[mk(sg,0xD6B43E),mk(sg,0xD6B43E)];add(sp[0],K.high,4);add(sp[1],K.high,4+K.spacer+K.n[1]*1.58);
+world.add(sleeve,core,...bars);
+const bed=new T.Group();sc.add(bed);
+const slab=new T.Mesh(new T.BoxGeometry(220,220,3),new T.MeshStandardMaterial({color:0x55585a,roughness:.9}));slab.position.z=-1.6;bed.add(slab);
+const grid=new T.GridHelper(220,22,0x85898b,0x6b6f71);grid.rotation.x=Math.PI/2;bed.add(grid);
+const sq=new T.LineLoop(new T.BufferGeometry().setFromPoints([[-90,-90],[90,-90],[90,90],[-90,90]].map(p=>new T.Vector3(p[0],p[1],.3))),new T.LineBasicMaterial({color:0xD6B43E}));bed.add(sq);
+const table=new T.Mesh(new T.BoxGeometry(190,120,3),new T.MeshStandardMaterial({color:0xd9cfbd,roughness:.9}));table.position.z=-1.55;sc.add(table);
+let az=0,el=0,dist=0,look=new T.Vector3();
+const put=(pull)=>{sleeve.position.set(0,0,-pull*1.15);core.position.set(0,0,2);bars.forEach((b,i)=>b.position.set(b.at[0],b.at[1],b.at[2]+pull*1.15))};
+const M=[
+['On the bed','All the parts as they print, on a 220 mm bed. The yellow line marks a 180 mm bed. The sleeve stands on its edge and the core’s holes open upward.',()=>{bed.visible=true;table.visible=false;world.rotation.set(0,0,0);world.position.set(0,0,0);sleeve.position.set(-66,-43,0);core.position.set(10,-43,0);bars.forEach(b=>b.visible=false);sp.forEach((o,i)=>{o.visible=true;o.position.set(76,-18+i*34,0)});az=-65;el=42;dist=520;look.set(0,0,10)}],
+['Pulled apart','27 quarters for the lower hole, 13 between two spacers for the upper hole, then the core and the sleeve.',()=>{put(75);stand(0);world.position.y=25;az=-52;el=22;dist=470;look.set(0,0,43)}],
+['Together','The assembled slice, upright, 50 mm (2 in) wide. All 40 quarters sit inside the core.',()=>{put(0);stand(0);az=-62;el=16;dist=320;look.set(0,0,42)}],
+['Leaning at 35°','Where it should settle. It rolls on the curved part between the flat base and the straight heel.',()=>{put(0);stand(35);az=-72;el=10;dist=330;look.set(0,0,42)}]];
+/* stand the slice up: depth goes along x, height goes up, width along y */
+function stand(a){bed.visible=false;table.visible=true;bars.forEach(b=>b.visible=true);const t=a*Math.PI/180;world.rotation.set(Math.PI/2,t,0,'YXZ');
+ const C=[5.86,51.88],r=56.8,c=a?[C[0]+r*Math.sin(t),C[1]-r*Math.cos(t)]:[27,0],v=new T.Vector3(c[0],c[1],25).applyEuler(world.rotation);world.position.set(-v.x,-v.y,-v.z)}
+const draw=()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;const f=Math.max(1,1.25/cam.aspect),a=az*Math.PI/180,e=el*Math.PI/180;
+ cam.position.set(look.x+dist*f*Math.cos(e)*Math.cos(a),look.y+dist*f*Math.cos(e)*Math.sin(a),look.z+dist*f*Math.sin(e));cam.lookAt(look);cam.updateProjectionMatrix();R.render(sc,cam)};
+const pick=i=>{M[i][2]();$('cap').textContent=M[i][1]+' Drag to turn it.';[...$('ctl').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));draw()};
+M.forEach((m,i)=>{const b=document.createElement('button');b.id='v'+i;b.textContent=m[0];b.onclick=()=>pick(i);$('ctl').append(b)});
+let p=null;cv.onpointerdown=e=>{p=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};cv.onpointerup=cv.onpointercancel=()=>p=null;
+cv.onpointermove=e=>{if(!p)return;az-=(e.clientX-p[0])*.5;el=Math.max(3,Math.min(88,el+(e.clientY-p[1])*.4));p=[e.clientX,e.clientY];draw()};
+pick(0);const size=new ResizeObserver(draw);size.observe(cv);
+}
+</script></body></html>

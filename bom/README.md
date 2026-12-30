@@ -1,5 +1,7 @@
 # Vak BOM
 
+**On hold (owner, 2026-12-29):** nothing is ordered until the printed rocker shape is tested. Before ordering, check stock again: DigiKey had 2 main boards left on 2026-12-29 (4-week lead after that).
+
 `A1-revA.csv`: one clock, first build. Prices are CAD estimates, landed in Vernon, December 2026; the breadboard order confirms them.
 
 ## Totals

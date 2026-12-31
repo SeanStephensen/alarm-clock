@@ -11,6 +11,10 @@
 | 7 | Balance after real parts | Weak catch at 45° | Steel trimmed to the weighed parts (margins 1.8 mm or more today) | Steel offcuts |
 | 8 | Cost of the memory LCD clock (about CAD 273) | Over the CAD 200 target | Accept for the one comparison clock, or build e-paper only | n/a |
 
+## Test order (2026-12-29)
+The speaker (2) is now tested first: a failure could change the outside shape. Risk 1 is smaller since the charger became an Adafruit BQ24074 at 1 to 1.5 A. Tests and their parts: `bom/README.md`.
+
 ## Added 2026-12-26: cells
 - **No hardware protection for the bare cells.** The BQ24074 charger guards charging only. Breadboard: 3 A PTC fuse per cell, firmware cutoff below 3.3 V through the Pololu OFF pin. The clock needs a DW01-type protection circuit with a dual MOSFET on its wiring board (no in-stock board at DigiKey.ca). Close before CDR.
+- **Bench cells with no current rating on the label (2026-12-29).** The owner's NOMA 2000 mAh cells are for watched bench tests only, on fuses, at 1 A charging. Checks and limits: `bom/README.md`.
 - **Cell holder longer than the case bay.** Keystone 1043 is 77.1 mm long; the bay is 72 mm. The case uses printed contacts for bare 65 mm cells; protected cells (about 68-70 mm) will not fit. Check with the real contacts before CDR.

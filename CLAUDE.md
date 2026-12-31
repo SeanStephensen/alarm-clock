@@ -13,7 +13,8 @@ A system of identical e-ink alarm clocks (bedside, kitchen, desk) with a built-i
 ## Status
 - Stage: 3 Risk-reduction prototypes (studio PROCESS.md)
 - Last gate passed: PDR (approved 2026-12-26, docs/reviews/PDR.md): e-paper clock first, memory LCD clock once it works.
-- Next step: 3D design review page approved by the owner (studio PROCESS.md, "3D design review"; no parts are ordered before it), then buy the breadboard parts for the e-paper clock plus risk-reduction spares (docs/risks.md), bring up the breadboard, then print the case. Keyboard comes first where the two compete.
+- 3D design review approved 2026-12-31 (review model 4, docs/reviews/DESIGN-3D.md).
+- Next step: the owner's printed rocker test. Then the first test order (bom/README.md: only parts for a named test before the CDR, riskiest first), the breadboard, then the case print. Keyboard comes first where the two compete.
 - Budget: Tier B picked, then cut: no custom PCB for personal v1. Off-the-shelf boards, about CAD 130–200 per clock, printed cases first, wood later.
 
 ## Key decisions (details in docs/decisions.md)
@@ -24,8 +25,9 @@ Search `docs/decisions.md` before asking the owner anything, and log every answe
 - 2026-12-22: How each clock's part of an alarm turns off is set per device; stopping the bedside clock does NOT cancel the kitchen backup (supersedes "dismiss on one dismisses on all").
 - 2026-12-18: Sunrise light built in; room-light control (Hue or similar) in v2.
 - 2026-12-22: One rounded edge that shows how to move it (feature to protect). 2026-12-23 correction: the screen always faces the user; Concept direction (owner's lean, not final): C, stand and rock, firm upright plus 45° rear rocker; push back, pull forward and rock are inputs. A dropped as lead. "Upright down to flat" was misread as a tip back to screen-up.
-- 2026-12-25: Concept APPROVED: 2A, folded ends, top back edge 59 mm, 1 in rounded top back edge, case 101 x 86 x 60 mm (slimmed to 53.6 mm deep with an enclosed steel floor plate, same day; top back slope at exactly 45°, 32 mm back on top to 64.4 mm up the back, 2026-12-26); very subtle fillets on all other edges (R-63). Touch: three large top pads with 7 blended lights (no dividers); USB-C centred on the back, recessed; 2 A charging. Rocker reshaped for the real weight with a 20 mm flat at 45° (firm catch), same day. No tungsten.
-- 2026-12-29: The second position must rock and its angle is open (was fixed at 45° with a 20 mm flat). Printed slice tests come first (`mech/rocker/`); the owner leans to 35°, final after the print is tried.
+- 2026-12-25: Concept APPROVED: 2A, folded ends, top back edge 59 mm, 1 in rounded top back edge, case 101 x 86 x 60 mm (slimmed to 53.6 mm deep with an enclosed steel floor plate, same day; top back slope at exactly 45°, 32 mm back on top to 64.4 mm up the back, 2026-12-26); very subtle fillets on all other edges (R-63). Touch: three large top pads with 7 lights (no dividers; shown as hexagons if the printed test works, else soft dots, 2026-12-29); USB-C centred on the back, recessed; 2 A charging. Rocker reshaped for the real weight with a 20 mm flat at 45° (firm catch), same day. No tungsten.
+- 2026-12-29: The second position must rock and its angle is open (was fixed at 45° with a 20 mm flat). Printed slice tests come first (`mech/rocker/`); the owner leans to 35°, final after the print is tried. The CAD uses 35° as the working shape since 2026-12-31 (`REST` in `mech/concept/vak.py`); don't print the case base before the test.
+- 2026-12-29: Case split 7.6 mm behind the face approved. First test order on hold until the rocker print is tested.
 - 2026-12-21: The sunrise is the screen's own front light, a personal bedside glow (as Mudita Harmony 2), not a room lamp. Rectangular block sized by the 4-inch-class screen, cover flush with the casing.
 - 2026-12-18: Sleep-phase wake and vibration are out of v1.
 - 2026-12-18: Repo is public.

@@ -5,12 +5,12 @@ Vak is a family of identical alarm clocks for bedside, kitchen and desk, each wi
 ![Project timeline](docs/timeline.svg)
 
 ## Where we are
-**Stage 3: Risk-reduction prototypes.** Design review (PDR) approved on 2026-12-26 ([review](docs/reviews/PDR.md)): one e-paper clock first, a second unit if the build goes well. Next: a full 3D design review, then order the breadboard parts and bring up the breadboard.
+**Stage 3: Risk-reduction prototypes.** Design review (PDR) approved on 2026-12-26 ([review](docs/reviews/PDR.md)): one e-paper clock first, a second unit if the build goes well. The full 3D design review was approved on 2026-12-31. Next: test the printed rocker shape, then order the breadboard parts and bring up the breadboard.
 
 Stage checklist:
 - [x] Lessons review for the Concept phase done and shared ([review](docs/reviews/LESSONS-concept.md))
-- [ ] 3D design review page approved by the owner, before any parts are ordered
-- [ ] Breadboard parts and risk-reduction spares bought (owner orders)
+- [x] 3D design review page approved by the owner, before any parts are ordered ([review](docs/reviews/DESIGN-3D.md))
+- [ ] Test order bought: only parts for a named test (owner orders)
 - [ ] Charger, touch through 2 mm PETG on battery, accelerometer rests: working on the breadboard
 - [ ] Speaker measured at about 80 dB at 1 m in a printed box
 - [ ] Front light guide even on the e-paper panel

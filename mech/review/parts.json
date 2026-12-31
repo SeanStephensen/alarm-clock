@@ -1,0 +1,1325 @@
+{
+ "rev": "Review model 4",
+ "date": "31 December 2026",
+ "groups": [
+  "Case",
+  "Screen",
+  "Power",
+  "Boards",
+  "Sound, light and touch",
+  "Weight and fixings"
+ ],
+ "parts": {
+  "face": {
+   "n": "Face",
+   "g": "Case",
+   "pn": "MECH003",
+   "q": 1,
+   "what": "Front ring that holds the screen. New split just behind the screen (problem 1).",
+   "mat": "Recycled PETG",
+   "made": "3D printed",
+   "st": "proposed",
+   "ex": [
+    0,
+    -105,
+    0
+   ]
+  },
+  "body": {
+   "n": "Body",
+   "g": "Case",
+   "pn": "MECH003",
+   "q": 1,
+   "what": "The rest of the case in one piece, open at the front. Same outside shape you approved. Holds the grille, vent, USB-C opening and sticker recess. The base has the 35° working curve from the test print, not final yet.",
+   "mat": "Recycled PETG",
+   "made": "3D printed",
+   "st": "proposed",
+   "ex": [
+    0,
+    75,
+    0
+   ]
+  },
+  "cradles": {
+   "n": "Battery cradles",
+   "g": "Case",
+   "pn": "MECH003",
+   "q": 2,
+   "what": "Hold one bare cell each, open forwards so the cells come out once the face is off. Grooves on their outer sides hold the amplifier, motion sensor, booster and fuses.",
+   "mat": "Recycled PETG",
+   "made": "3D printed",
+   "st": "proposed",
+   "ex": [
+    0,
+    -22,
+    0
+   ],
+   "sx": 34
+  },
+  "rack": {
+   "n": "Board rack",
+   "g": "Case",
+   "pn": "MECH003",
+   "q": 1,
+   "what": "Holds the charger, screen adapter and wiring board between the cells, on top of the steel. Each board slides into its own pair of grooves.",
+   "mat": "Recycled PETG",
+   "made": "3D printed",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    0
+   ]
+  },
+  "speaker_box": {
+   "n": "Speaker box",
+   "g": "Case",
+   "pn": "MECH003",
+   "q": 1,
+   "what": "Sealed box behind the speaker; the air in it gives the speaker its low end. Side plates with slots hold the clock board, battery gauge, power switch and protection board. It reaches down to the base curve to keep the air it needs.",
+   "mat": "Recycled PETG",
+   "made": "3D printed",
+   "st": "proposed",
+   "ex": [
+    0,
+    18,
+    0
+   ]
+  },
+  "light_bar": {
+   "n": "Top light bar",
+   "g": "Case",
+   "pn": "MECH003",
+   "q": 1,
+   "what": "White bar that carries the seven top lights under the hexagon mask.",
+   "mat": "Recycled PETG",
+   "made": "3D printed",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    42
+   ]
+  },
+  "light_mask": {
+   "n": "Hexagon mask",
+   "g": "Case",
+   "pn": "MECH003",
+   "q": 1,
+   "what": "Thin black strip under the top with seven hexagon openings, 5.5 mm across. It stops light spreading between the hexagons. One flat piece, so there are still no dividers between the lights.",
+   "mat": "Recycled PETG",
+   "made": "3D printed, in black",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    24
+   ]
+  },
+  "frame": {
+   "n": "Screen frame",
+   "g": "Case",
+   "pn": "MECH003",
+   "q": 1,
+   "what": "Holds the screen against the face from behind. Takes either screen. Its two tongues hook under the top of the body, and four foam pads in the body press it forward, so it needs no screws.",
+   "mat": "Recycled PETG",
+   "made": "3D printed",
+   "st": "proposed",
+   "ex": [
+    0,
+    -68,
+    0
+   ]
+  },
+  "cover": {
+   "n": "Front light guide",
+   "g": "Screen",
+   "pn": "MECH001",
+   "q": 1,
+   "what": "Clear acrylic sheet, 3 mm, that sits flush with the case. Dots engraved on its back, denser towards the middle, pull the light out evenly from both edges.",
+   "mat": "Acrylic",
+   "made": "Laser cut",
+   "price": "about 8 (estimate, with its LEDs)",
+   "st": "placeholder",
+   "ex": [
+    0,
+    -140,
+    0
+   ],
+   "stage": 3,
+   "test": "the screen test"
+  },
+  "fl_leds": {
+   "n": "Screen lights",
+   "g": "Screen",
+   "pn": "ELEC025",
+   "q": 6,
+   "what": "Soft light filaments, 3 V each. Warm white shines up from the bottom edge and cool white down from the top edge of the clear front. Each runs through a 100 Ω resistor, about 20 mA.",
+   "st": "placeholder",
+   "ex": [
+    0,
+    -140,
+    -22
+   ],
+   "stage": 3,
+   "test": "the screen test",
+   "maker": "Adafruit 6141 (warm) and 6139 (cool), three of each",
+   "shop": "DigiKey.ca",
+   "link": "https://www.digikey.co.uk/en/products/detail/adafruit-industries-llc/6139/26249983",
+   "dk": "1528-6141-ND; 1528-6139-ND",
+   "price": "USD 2.50 each",
+   "checked": "29 Dec 2026: cool 35 in stock, warm 0 (due 25 January)",
+   "size": "25 long x 2 dia",
+   "src": "length from the shop; 2 mm thickness assumed",
+   "flag": "Thickness isn't confirmed."
+  },
+  "screen": {
+   "n": "E-paper screen, 4.2 in",
+   "g": "Screen",
+   "pn": "ELEC008",
+   "q": 1,
+   "what": "Black and white, 400 x 300, keeps its picture without power.",
+   "maker": "Good Display GDEY042T81",
+   "shop": "Good Display (buyepaper.com)",
+   "link": "https://www.buyepaper.com/products/42-inch-e-paper-display-morochrome-spi-e-ink-for-digital-price-tags-gdey042t91-578",
+   "price": "25.00 with its adapter, plus about 25 shipping",
+   "checked": "26 Dec 2026, 296 in stock",
+   "size": "91.0 x 77.0 x 1.2",
+   "g_": 16.1,
+   "src": "maker's datasheet",
+   "flag": "Ships from China, with a shipping charge. You chose this on 26 December. Order by 15 January.",
+   "ex": [
+    0,
+    -86,
+    0
+   ],
+   "stage": 2,
+   "test": "the screen test"
+  },
+  "adapter": {
+   "n": "Screen adapter",
+   "g": "Screen",
+   "pn": "ELEC009",
+   "q": 1,
+   "what": "Connects the screen's flat ribbon to the main board and makes its drive voltages. The earlier model had no space for it.",
+   "maker": "Good Display DESPI-C02",
+   "shop": "Good Display (buyepaper.com)",
+   "link": "https://www.good-display.com/product/516.html",
+   "price": "included with the screen",
+   "checked": "26 Dec 2026",
+   "size": "41 x 22, thickness estimated",
+   "g_": 4,
+   "est": 1,
+   "src": "maker's product page",
+   "flag": "Ships from China with the screen.",
+   "ex": [
+    0,
+    -32,
+    0
+   ],
+   "stage": 2,
+   "test": "the screen test"
+  },
+  "cells": {
+   "n": "Battery cells, 18650",
+   "g": "Power",
+   "pn": "ELEC004",
+   "q": 2,
+   "what": "Two cells in parallel, about 6000 mAh. Must be bare cells: protected ones are too long for the cradles.",
+   "maker": "Samsung 30Q (or your own, if they pass the checks)",
+   "shop": "Local (Vernon) or Rotor Village",
+   "link": "https://rotorvillage.ca/samsung-30q-18650-3000mah-15a-li-ion-2pc/",
+   "price": "8.00 each",
+   "checked": "not checked, waiting for your label photo",
+   "size": "18.3 dia x 65",
+   "g_": 96,
+   "src": "standard 18650 size",
+   "mat": "Lithium-ion",
+   "ex": [
+    0,
+    -55,
+    0
+   ],
+   "sx": 34,
+   "stage": 1,
+   "test": "the battery test"
+  },
+  "contacts": {
+   "n": "Battery contacts",
+   "g": "Power",
+   "pn": "HW003",
+   "q": 4,
+   "what": "A spring contact at the minus end of each cell and a flat one at the plus end. Made for cells 17 to 19 mm across.",
+   "ex": [
+    0,
+    -22,
+    0
+   ],
+   "sx": 34,
+   "maker": "Keystone 209 (spring) and 228 (flat), two of each",
+   "shop": "DigiKey.ca",
+   "link": "https://www.digikey.ca/en/products/detail/keystone-electronics/209/151583",
+   "dk": "36-209-ND; 36-228-ND",
+   "price": "0.38 and 0.36 each",
+   "checked": "29 Dec 2026: 46,147 and 152,882 in stock",
+   "flag": "Their exact size isn't confirmed, so the slots in the cradles get their final width when the parts are in hand.",
+   "stage": 4
+  },
+  "charger": {
+   "n": "Charger",
+   "g": "Power",
+   "pn": "ELEC002",
+   "q": 1,
+   "what": "Charges the cells from USB-C at up to 1.5 A and runs the clock at the same time. Its round power jack has to come off to fit.",
+   "maker": "Adafruit 4755 (BQ24074)",
+   "shop": "DigiKey.ca",
+   "link": "https://www.digikey.ca/en/products/detail/adafruit-industries-llc/4755/13231325",
+   "dk": "1528-4755-ND",
+   "price": "23.99",
+   "checked": "26 Dec 2026, 698 in stock",
+   "size": "41 x 33 (size of the older version, Adafruit 390)",
+   "g_": 9,
+   "est": 1,
+   "src": "Adafruit 390 product page; 4755's own page gives no size",
+   "flag": "Measure the real board before the rack is printed.",
+   "ex": [
+    0,
+    -50,
+    0
+   ],
+   "stage": 1,
+   "test": "the battery test"
+  },
+  "gauge": {
+   "n": "Battery gauge",
+   "g": "Power",
+   "pn": "ELEC003",
+   "q": 1,
+   "what": "Reads how full the battery is.",
+   "maker": "Adafruit 5580 (MAX17048)",
+   "shop": "DigiKey.ca",
+   "link": "https://www.digikey.ca/en/products/detail/adafruit-industries-llc/5580/16719287",
+   "dk": "1528-5580-ND",
+   "price": "8.96",
+   "checked": "26 Dec 2026, 493 in stock",
+   "size": "25.7 x 20.3 x 7.2",
+   "g_": 2.6,
+   "src": "shop product page",
+   "ex": [
+    48,
+    18,
+    -14
+   ],
+   "stage": 1,
+   "test": "the battery test"
+  },
+  "boost": {
+   "n": "5 V booster",
+   "g": "Power",
+   "pn": "ELEC022",
+   "q": 1,
+   "what": "Makes 5 V from the battery for the lights and the amplifier.",
+   "maker": "Adafruit 4654 (TPS61023)",
+   "shop": "DigiKey.ca",
+   "link": "https://www.digikey.ca/en/products/detail/adafruit-industries-llc/4654/12697636",
+   "dk": "1528-4654-ND",
+   "price": "6.34",
+   "checked": "26 Dec 2026, 2369 in stock",
+   "size": "17.8 x 11.3 x 5.6",
+   "g_": 1,
+   "src": "shop product page",
+   "ex": [
+    78,
+    -8,
+    0
+   ],
+   "stage": 1,
+   "test": "the battery test"
+  },
+  "switch": {
+   "n": "Power switch board",
+   "g": "Power",
+   "pn": "ELEC018",
+   "q": 1,
+   "what": "Cuts all power on a long hold, even if the software is frozen. Works from the small button behind the hexagon hole.",
+   "maker": "Adafruit 1400",
+   "shop": "DigiKey.ca",
+   "link": "https://www.digikey.ca/en/products/result?keywords=Adafruit%201400",
+   "dk": "1528-1811-ND",
+   "price": "8.96",
+   "checked": "26 Dec 2026, none in stock, due about 2 Feb",
+   "size": "20.5 x 17.8 x 2.7",
+   "g_": 2.6,
+   "src": "Adafruit product page",
+   "flag": "Out of stock until about 2 February.",
+   "ex": [
+    48,
+    18,
+    14
+   ],
+   "stage": 3,
+   "test": "the power-off test"
+  },
+  "fuses": {
+   "n": "Resettable fuses",
+   "g": "Power",
+   "pn": "ELEC021",
+   "q": 2,
+   "what": "One per cell, 3 A. They trip if something shorts. They don't replace a protection circuit (problem 5).",
+   "maker": "Littelfuse RXEF300",
+   "shop": "DigiKey.ca",
+   "link": "https://www.digikey.ca/en/products/detail/littelfuse-inc/RXEF300/5015933",
+   "dk": "RXEF300HF-ND",
+   "price": "1.70 each",
+   "checked": "26 Dec 2026, 5477 in stock",
+   "size": "about 14 dia x 3 (estimate)",
+   "g_": 2,
+   "est": 1,
+   "src": "estimate",
+   "ex": [
+    78,
+    -8,
+    16
+   ],
+   "stage": 1,
+   "test": "the battery test"
+  },
+  "usb": {
+   "n": "USB-C socket strip",
+   "g": "Power",
+   "pn": "ELEC017",
+   "q": 1,
+   "what": "The charging socket on the back: a socket that points straight out, only 6.84 mm deep. It sits on a 40 x 8 mm strip cut from prototype board, with two 5.1 kΩ resistors that ask the charger for 5 V, and shares the strip with the power button.",
+   "maker": "GCT USB4750-GF-C",
+   "shop": "DigiKey.ca",
+   "link": "https://www.digikey.ca/en/products/detail/gct/USB4750-GF-C/26225363",
+   "dk": "2073-USB4750-GF-CCT-ND",
+   "price": "2.42",
+   "checked": "29 Dec 2026, 172 in stock",
+   "size": "socket 6.84 deep; strip 40 x 8 x 1.6",
+   "g_": 3,
+   "est": 1,
+   "src": "maker's product page (depth); board thickness assumed",
+   "flag": "The pin spacing isn't confirmed: the maker's drawing couldn't be opened. If the pins don't match the board's holes, they're wired directly.",
+   "ex": [
+    0,
+    40,
+    0
+   ],
+   "stage": 3,
+   "test": "the USB-C fit"
+  },
+  "feather": {
+   "n": "Main board",
+   "g": "Boards",
+   "pn": "ELEC001",
+   "q": 1,
+   "what": "The computer: runs the alarms, Wi-Fi, screen, sound and touch. 16 MB of storage. Sits under the 45° slope because it's too long for its old place between the cells.",
+   "maker": "FeatherS3[D], Adafruit 6399",
+   "shop": "Unexpected Maker (the maker, Australia)",
+   "link": "https://unexpectedmaker.com/shop/feathers3d",
+   "dk": "1528-6399-ND",
+   "price": "USD 23.00 plus postage",
+   "checked": "31 Dec: 99 at the maker, 0 at DigiKey.ca until 1 March",
+   "size": "52.3 x 22.9 x 6.6",
+   "g_": 8,
+   "est": 1,
+   "src": "shop product page",
+   "flag": "Only 3 were in stock. Recheck on the day you order.",
+   "ex": [
+    0,
+    14,
+    62
+   ],
+   "stage": 1,
+   "test": "every test"
+  },
+  "wiring_board": {
+   "n": "Wiring board",
+   "g": "Boards",
+   "pn": "not numbered",
+   "q": 1,
+   "what": "Hand-soldered board that joins everything: the level shifter (ELEC020), three light switches (ELEC007 and 011) and their resistors, on prototype board cut to 40 x 32 mm. The first test order has two of the three switches; the third waits for the CDR.",
+   "maker": "On Adafruit 4785 prototype board (3-pack): TI SN74AHCT125N; 3 x Infineon IRLB3813PBF; Yageo 100 Ω and 10 kΩ",
+   "shop": "DigiKey.ca",
+   "link": "https://www.digikey.ca/en/products/detail/infineon-technologies/IRLB3813PBF/2118485",
+   "dk": "296-4655-5-ND; IRLB3813PBF-ND; 100QBK-ND; 10KQBK-ND",
+   "price": "about 18.33 for the parts on it",
+   "checked": "26 Dec 2026, in stock (level shifter: October listing)",
+   "size": "40 x 32 x 7.7 (allowance)",
+   "g_": 14,
+   "est": 1,
+   "st": "placeholder",
+   "ex": [
+    0,
+    -15,
+    0
+   ],
+   "stage": 1,
+   "test": "the screen and lights tests",
+   "src": "DigiKey page for the bare board (60 x 40)"
+  },
+  "amp": {
+   "n": "Amplifier",
+   "g": "Boards",
+   "pn": "ELEC012",
+   "q": 1,
+   "what": "Drives the speaker. The software limits it to 2 W.",
+   "maker": "Adafruit 3006 (MAX98357A)",
+   "shop": "DigiKey.ca",
+   "link": "https://www.digikey.ca/en/products/detail/adafruit-industries-llc/3006/6058477",
+   "dk": "1528-1696-ND",
+   "price": "9.55",
+   "checked": "26 Dec 2026, 2617 in stock",
+   "size": "19.4 x 17.8 x 3.0",
+   "g_": 1.2,
+   "src": "Adafruit product page",
+   "ex": [
+    -78,
+    -8,
+    0
+   ],
+   "stage": 1,
+   "test": "the speaker test"
+  },
+  "accel": {
+   "n": "Motion sensor",
+   "g": "Boards",
+   "pn": "ELEC014",
+   "q": 1,
+   "what": "Feels which way the clock is resting, and pushes, pulls and rocking.",
+   "maker": "Adafruit 2809 (LIS3DH)",
+   "shop": "DigiKey.ca",
+   "link": "https://www.digikey.ca/en/products/detail/adafruit-industries-llc/2809/5774319",
+   "dk": "1528-1516-ND",
+   "price": "7.45",
+   "checked": "26 Dec 2026, 1153 in stock",
+   "size": "20.6 x 20.3 x 2.6",
+   "g_": 1.5,
+   "src": "shop product page (older version of the board)",
+   "ex": [
+    -78,
+    -8,
+    16
+   ],
+   "stage": 1,
+   "test": "the rests test"
+  },
+  "rtc": {
+   "n": "Clock-keeping board",
+   "g": "Boards",
+   "pn": "ELEC015",
+   "q": 1,
+   "what": "Keeps the time through a battery swap, on its own CR1220 coin cell.",
+   "maker": "Adafruit 5189 (PCF8523)",
+   "shop": "DigiKey.ca",
+   "link": "https://www.digikey.ca/en/products/detail/adafruit-industries-llc/5189/15189154",
+   "dk": "1528-5189-ND",
+   "price": "7.94, plus a coin cell (about 2, local)",
+   "checked": "26 Dec 2026, 149 in stock",
+   "size": "25.4 x 17.8 x 7.8",
+   "g_": 2.3,
+   "src": "Adafruit product page",
+   "ex": [
+    -48,
+    18,
+    -14
+   ],
+   "stage": 4
+  },
+  "sensor": {
+   "n": "Temperature and humidity board",
+   "g": "Boards",
+   "pn": "ELEC016",
+   "q": 1,
+   "what": "Reads the room through the small holes in the back, along a short printed duct. It sits on four posts with two small screws.",
+   "maker": "Adafruit 5665 (SHT45)",
+   "shop": "DigiKey.ca",
+   "link": "https://www.digikey.ca/en/products/detail/adafruit-industries-llc/5665/17831054",
+   "dk": "1528-5665-ND",
+   "price": "18.72",
+   "checked": "October 2026 listing, 1188 in stock",
+   "size": "25.5 x 17.7 x 4.8",
+   "g_": 1.7,
+   "src": "shop product page",
+   "ex": [
+    -34,
+    46,
+    0
+   ],
+   "stage": 4
+  },
+  "speaker": {
+   "n": "Speaker, 40 mm",
+   "g": "Sound, light and touch",
+   "pn": "ELEC013",
+   "q": 1,
+   "what": "Faces the back and plays out through the hexagon holes. About 80 dB at 1 m on paper; to be measured.",
+   "maker": "Same Sky CMS-40504N-L152A",
+   "shop": "DigiKey.ca",
+   "link": "https://www.digikey.ca/en/products/detail/same-sky-formerly-cui-devices/CMS-40504N-L152A/13563548",
+   "dk": "2223-CMS-40504N-L152A-ND",
+   "price": "10.70",
+   "checked": "28 Dec 2026, 965 in stock",
+   "size": "40 dia x 5.0",
+   "g_": 15,
+   "est": 1,
+   "src": "DigiKey page",
+   "ex": [
+    0,
+    36,
+    0
+   ],
+   "stage": 1,
+   "test": "the speaker test"
+  },
+  "top_lights": {
+   "n": "Top lights",
+   "g": "Sound, light and touch",
+   "pn": "ELEC005",
+   "q": 7,
+   "what": "Seven colour lights, 13 mm apart. Each one shows as a small hexagon through the top.",
+   "maker": "Adafruit 2659 (SK6812, 3535)",
+   "shop": "DigiKey.ca",
+   "link": "https://www.digikey.ca/en/products/detail/adafruit-industries-llc/2659/5804108",
+   "dk": "1528-2659-ND",
+   "price": "7.94 for 10",
+   "checked": "26 Dec 2026, 4229 in stock",
+   "size": "3.5 x 3.5 x 1.9 each",
+   "g_": 1,
+   "est": 1,
+   "src": "3535 package size",
+   "ex": [
+    0,
+    0,
+    54
+   ],
+   "stage": 1,
+   "test": "the lights test"
+  },
+  "glow_lights": {
+   "n": "Back glow lights",
+   "g": "Sound, light and touch",
+   "pn": "ELEC006",
+   "q": 2,
+   "what": "Shine through the thin skin on the back to light the wall. Moved up 11 mm to clear the temperature board.",
+   "maker": "Adafruit 2758 (SK6812 RGBW, 5050)",
+   "shop": "DigiKey.ca",
+   "link": "https://www.digikey.ca/en/products/detail/adafruit-industries-llc/2758/6134706",
+   "dk": "1528-1709-ND",
+   "price": "9.55 for 10",
+   "checked": "26 Dec 2026, 1609 in stock",
+   "size": "5.0 x 5.0 x 1.6 on a 10 mm board",
+   "g_": 2,
+   "est": 1,
+   "src": "5050 package size",
+   "ex": [
+    0,
+    52,
+    0
+   ],
+   "sx": 20,
+   "stage": 1,
+   "test": "the lights test"
+  },
+  "pads": {
+   "n": "Touch pads",
+   "g": "Sound, light and touch",
+   "pn": "ELEC019",
+   "q": 3,
+   "what": "Copper tape inside the top. The main board senses a finger through 2 mm of plastic. They have a gap down the middle so they don't block the lights.",
+   "maker": "Adafruit 3483, 6 mm x 5 m tape",
+   "shop": "DigiKey.ca",
+   "link": "https://www.digikey.ca/en/products/detail/adafruit-industries-llc/3483/9745247",
+   "dk": "1528-3483-ND",
+   "price": "7.45 a roll",
+   "checked": "26 Dec 2026, 34 in stock",
+   "mat": "Copper foil",
+   "g_": 1,
+   "est": 1,
+   "ex": [
+    0,
+    0,
+    70
+   ],
+   "stage": 1,
+   "test": "the touch test"
+  },
+  "steel_plate": {
+   "n": "Steel floor plate",
+   "g": "Weight and fixings",
+   "pn": "MECH002",
+   "q": 1,
+   "what": "Main weight, low down, so both rests hold.",
+   "made": "Cut from 1/4 x 3/4 in mild steel flat bar, 88 mm",
+   "mat": "Mild steel",
+   "shop": "Metal Supermarkets Kelowna",
+   "link": "https://www.metalsupermarkets.com/location/kelowna",
+   "price": "about 25 for both clocks, all steel (estimate)",
+   "checked": "not checked, call first",
+   "ex": [
+    0,
+    0,
+    -34
+   ],
+   "stage": 4
+  },
+  "steel_strip": {
+   "n": "Steel front strip",
+   "g": "Weight and fixings",
+   "pn": "MECH002",
+   "q": 1,
+   "what": "Extra weight under the screen. 8 mm shorter than in the packaging model, to make room for the two screws.",
+   "made": "Cut from 1/8 x 1/4 in mild steel flat bar, 80 mm",
+   "mat": "Mild steel",
+   "shop": "Metal Supermarkets Kelowna",
+   "link": "https://www.metalsupermarkets.com/location/kelowna",
+   "price": "in the same cut order",
+   "checked": "not checked, call first",
+   "st": "proposed",
+   "ex": [
+    0,
+    -26,
+    -34
+   ],
+   "stage": 4
+  },
+  "steel_block": {
+   "n": "Steel middle stack",
+   "g": "Weight and fixings",
+   "pn": "MECH002",
+   "q": 4,
+   "what": "Goes in loose, then gets moved slightly until the clock settles where it should. No filing.",
+   "made": "Cut from 1/4 x 3/4 in mild steel flat bar, 30 mm",
+   "mat": "Mild steel",
+   "shop": "Metal Supermarkets Kelowna",
+   "link": "https://www.metalsupermarkets.com/location/kelowna",
+   "price": "in the same cut order",
+   "checked": "not checked, call first",
+   "ex": [
+    0,
+    -4,
+    -16
+   ],
+   "stage": 4
+  },
+  "steel_bars": {
+   "n": "Steel side bars",
+   "g": "Weight and fixings",
+   "pn": "MECH002",
+   "q": 2,
+   "what": "Weight low down, outside the cells.",
+   "made": "Cut from 1/4 x 1/2 in mild steel flat bar, 21.5 mm",
+   "mat": "Mild steel",
+   "shop": "Metal Supermarkets Kelowna",
+   "link": "https://www.metalsupermarkets.com/location/kelowna",
+   "price": "in the same cut order",
+   "checked": "not checked, call first",
+   "ex": [
+    0,
+    0,
+    -26
+   ],
+   "sx": 14,
+   "stage": 4
+  },
+  "screws": {
+   "n": "Case screws, M2.5",
+   "g": "Weight and fixings",
+   "pn": "HW002",
+   "q": 2,
+   "what": "Hold the face to the body, up through the base where they don’t show. Two more of the same screw hold the temperature board.",
+   "maker": "Keystone 29301, M2.5 x 6 mm",
+   "shop": "DigiKey.ca",
+   "price": "about USD 0.31 each",
+   "checked": "29 Dec 2026, 25,421 in stock",
+   "mat": "Steel",
+   "ex": [
+    0,
+    -105,
+    -30
+   ],
+   "stage": 4,
+   "link": "https://www.digikey.hk/en/products/detail/keystone-electronics/29301/1532984",
+   "dk": "36-29301-ND",
+   "size": "6 long",
+   "src": "DigiKey page"
+  },
+  "inserts": {
+   "n": "Threaded inserts, M2.5",
+   "g": "Weight and fixings",
+   "pn": "HW002",
+   "q": 2,
+   "what": "Brass threads melted into the body, so the case can be opened many times.",
+   "maker": "M2.5 x 3.5 x 4 mm, pack of 50",
+   "shop": "3DLabTech (Canada)",
+   "price": "about 7 a pack",
+   "checked": "not checked",
+   "mat": "Brass",
+   "ex": [
+    0,
+    40,
+    -26
+   ],
+   "stage": 4,
+   "link": "https://www.3dlabtech.ca/product/heat-set-insert/",
+   "size": "3.5 dia x 4",
+   "src": "shop page"
+  },
+  "sticker": {
+   "n": "Base sticker",
+   "g": "Weight and fixings",
+   "pn": "not numbered",
+   "q": 1,
+   "what": "Your hand-cut hexagon with the logo, Vak A1 and serial number.",
+   "made": "Cut and lettered by hand",
+   "mat": "Sticker paper under clear film",
+   "ex": [
+    0,
+    75,
+    -24
+   ]
+  },
+  "button": {
+   "n": "Power button",
+   "g": "Power",
+   "pn": "ELEC023",
+   "q": 1,
+   "what": "Small push button behind the hexagon hole, on the same strip as the USB-C socket. Two wires go to the power switch board. A straightened paperclip reaches it.",
+   "maker": "C&K PTS645SL43-2 LFS",
+   "shop": "DigiKey.ca",
+   "link": "https://www.digikey.ca/en/products/detail/c-k/PTS645SL43-2-LFS/1146755",
+   "dk": "CKN9098-ND",
+   "price": "0.43",
+   "checked": "29 Dec 2026, 29,185 in stock",
+   "size": "6 x 6 x 4.3",
+   "g_": 0.3,
+   "src": "DigiKey page",
+   "ex": [
+    0,
+    40,
+    0
+   ],
+   "stage": 3,
+   "test": "the power-off test"
+  },
+  "protection": {
+   "n": "Battery protection board",
+   "g": "Power",
+   "pn": "ELEC024",
+   "q": 1,
+   "what": "Cuts the battery off if it runs too low, is overcharged or shorts. One board looks after both cells, wired after the two fuses.",
+   "maker": "ABRA BAT-C-18650-S1-L (one cell in series, 3 A)",
+   "shop": "ABRA Electronics, Montreal",
+   "link": "https://abra-electronics.com/batteries-holders/battery-chargers-testers/bat-c-18650-s1-l-bms-protection-board-module-1s-18650-li-ion-lithium-battery-charger-cells-3.7-4.2v-3a.html",
+   "price": "not confirmed",
+   "checked": "not confirmed, the shop's page couldn't be read",
+   "size": "36.7 x 7 x 3 (space kept for it)",
+   "g_": 2,
+   "est": 1,
+   "src": "largest of two similar boards: 33 x 7 x 3 and 36.7 x 4.2 x 2.2",
+   "flag": "Measure it before the case is printed. Backup: Tenergy 32190, 36.7 x 4.2 x 2.2 mm, 6 A, USD 8.49 from a US shop.",
+   "ex": [
+    -40,
+    20,
+    8
+   ],
+   "stage": 3,
+   "test": "the battery test"
+  },
+  "collar": {
+   "n": "Sound collar",
+   "g": "Case",
+   "pn": "MECH003",
+   "q": 1,
+   "what": "Printed ring between the speaker and the back wall, with foam against the speaker. Sound can only leave through the grille, even though the grille sits higher. Its slots also hold the USB-C strip.",
+   "mat": "Recycled PETG",
+   "made": "3D printed",
+   "st": "proposed",
+   "ex": [
+    0,
+    46,
+    0
+   ]
+  },
+  "board_screws": {
+   "n": "Sensor board screws, M2.5",
+   "g": "Weight and fixings",
+   "pn": "HW002",
+   "q": 2,
+   "what": "Hold the temperature board on two of its four posts. They cut their own thread in the plastic.",
+   "mat": "Steel",
+   "maker": "Keystone 29301, M2.5 x 6 mm",
+   "dk": "",
+   "shop": "DigiKey.ca",
+   "link": "https://www.digikey.hk/en/products/detail/keystone-electronics/29301/1532984",
+   "price": "about USD 0.31 each",
+   "size": "6 long",
+   "stage": 4,
+   "ex": [
+    0,
+    10,
+    0
+   ]
+  },
+  "foam": {
+   "n": "Foam seals",
+   "g": "Weight and fixings",
+   "pn": "HW002",
+   "q": 1,
+   "what": "Soft open-cell foam. One ring seals the speaker to the sound collar, and four small pads press the screen forward. Cut from one roll.",
+   "g_": 1,
+   "maker": "Frost King open-cell foam tape, 3/8 in x 17 ft, 064-0961",
+   "shop": "Canadian Tire",
+   "link": "https://www.canadiantire.ca/en/pdp/frost-king-open-cell-self-stick-foam-seal-tape-3-8-in-x-17-ft-white-0640961p.html",
+   "price": "not read, a few dollars",
+   "size": "squeezed to 1.8 thick",
+   "src": "gap in the model; tape thickness to confirm",
+   "ex": [
+    0,
+    30,
+    0
+   ],
+   "stage": 4
+  },
+  "cloth": {
+   "n": "Grille cloth",
+   "g": "Weight and fixings",
+   "pn": "HW002",
+   "q": 1,
+   "what": "Thin black cloth glued behind the speaker holes, so you can’t see in.",
+   "g_": 0.2,
+   "maker": "Parts Express 260-335, black speaker cloth",
+   "shop": "Parts Express, or any thin black voile locally",
+   "link": "https://www.parts-express.com/Speaker-Grill-Cloth-Black-Yard-70-Wide-260-335",
+   "price": "USD 9.98",
+   "ex": [
+    0,
+    54,
+    0
+   ],
+   "stage": 4
+  }
+ },
+ "notModelled": [
+  [
+   "ELEC011",
+   "Resistors, 100 Ω and 10 kΩ, 10 of each",
+   "Too small to matter for fit. They go on the wiring board, where three are drawn as a stand-in."
+  ],
+  [
+   "CBL001",
+   "Two STEMMA QT sensor cables, 100 mm",
+   "Shown only as lines in the wiring view."
+  ],
+  [
+   "HW001",
+   "Two Keystone 1043 cell holders",
+   "Breadboard only. At 77.1 mm they're too long for the case."
+  ],
+  [
+   "STUDIO",
+   "Breadboard and two sets of jumper wires",
+   "Test gear, not part of the clock."
+  ],
+  [
+   "ELEC004, 005, 008, 009",
+   "Screen, cells and top lights for clock 2",
+   "They wait until after the CDR."
+  ],
+  [
+   "HW002",
+   "Wires, JST connectors, grip strips",
+   "Lengths and types not chosen."
+  ]
+ ],
+ "problems": [
+  {
+   "t": "The screen can't go into the case as it was split",
+   "lvl": "Approved 29 December",
+   "p": [
+    "face",
+    "frame",
+    "screen"
+   ],
+   "view": [
+    1,
+    -0.7,
+    0.4
+   ],
+   "explode": 0.55,
+   "d": "The proposed split was 32 mm back. The case narrows towards the back, so that opening is only 76 mm wide at the top, and the screen is 91 mm.",
+   "s": "I moved the split to just behind the screen. Now every part slides in from the front, and I checked each path. The cost is a fine line around the case 7.6 mm behind the face, where the old split followed an existing crease. You approved this split on 29 December."
+  },
+  {
+   "t": "The USB-C board and the speaker need the same space",
+   "lvl": "Solved in the model",
+   "p": [
+    "usb",
+    "collar",
+    "speaker"
+   ],
+   "view": [
+    1,
+    0.55,
+    0.35
+   ],
+   "slice": [
+    "x",
+    0
+   ],
+   "d": "The board is 14.2 mm deep. There's only 7.6 mm between the speaker and the back wall.",
+   "s": "A socket that points straight out: GCT USB4750-GF-C, 6.84 mm deep, CAD 2.42 at DigiKey.ca, 172 in stock on 31 December. It sits on a strip of prototype board in the sound collar, clear of the speaker. The opening gets smaller to suit, and the recess goes from 2 mm to 0.5 mm.",
+   "t2": "The six pins may not line up with the prototype board. If they don’t, they get short wires instead. The size and depth don’t change."
+  },
+  {
+   "t": "The boards are bigger than the earlier model assumed",
+   "lvl": "Fixed on this page",
+   "p": [
+    "feather",
+    "charger",
+    "adapter",
+    "rtc",
+    "gauge"
+   ],
+   "view": [
+    0.8,
+    -0.9,
+    0.5
+   ],
+   "d": "The main board is 52.3 mm long and had 39 mm. The charger is 41 x 33 mm and had 30 x 23. The screen adapter, booster, power switch and wiring board had no space at all.",
+   "s": "I rearranged the inside with real sizes. Everything now fits the approved outside shape. The charger's round jack must come off, and its size needs measuring."
+  },
+  {
+   "t": "The temperature board touches the left glow light",
+   "lvl": "Solved in the model",
+   "p": [
+    "sensor",
+    "glow_lights"
+   ],
+   "view": [
+    -0.5,
+    1,
+    0.3
+   ],
+   "d": "The board is 25.5 x 17.7 mm. The pocket drawn for it was 13 x 7 mm, the size of the sensor alone.",
+   "s": "Both glow lights move up 11 mm, and the board sits further in, behind a short duct to the vent holes. Same Adafruit 5665 board, no new part. The lights still clear the speaker and grille. One of the four holes ends up behind the collar, so three do the work.",
+   "t2": "One of the four vent holes sits behind the collar. If readings run warm, a smaller sensor board fits the same spot."
+  },
+  {
+   "t": "No battery protection circuit",
+   "lvl": "Part chosen, one price open",
+   "p": [
+    "protection",
+    "cells",
+    "fuses"
+   ],
+   "view": [
+    0.7,
+    -1,
+    0.4
+   ],
+   "d": "The cells are bare, and the charger only guards charging. The fuses trip on a short but don't stop a deep discharge. This was already on the risk list.",
+   "s": "One protection board for both cells: ABRA BAT-C-18650-S1-L, 3 A, from Montreal. Vak should draw about 2.2 A at most. The space behind the left cell is 36.7 x 7 x 3 mm, and boards of this common type measure about 33 x 7 x 3 mm.",
+   "t2": "ABRA’s page wouldn’t load, so its price is still open. It’s in the second order, not the first. Backup: Tenergy 32190."
+  },
+  {
+   "t": "Nothing behind the hidden power button's hole",
+   "lvl": "Solved in the model",
+   "p": [
+    "button",
+    "usb",
+    "switch"
+   ],
+   "view": [
+    0.4,
+    1,
+    0.2
+   ],
+   "d": "The hole is 12 mm right of the USB-C port, seen from the front. The switch board is too big to sit there.",
+   "s": "A small push button, C&K PTS645SL43-2 LFS, 6 x 6 x 4.3 mm, CAD 0.43 at DigiKey.ca, 29,185 in stock. It sits on the same strip as the USB-C socket. The hole is now a 2 mm hexagon, and a 1 mm paperclip goes straight to the button in the model."
+  },
+  {
+   "t": "The top lights show as separate dots",
+   "lvl": "Accepted, hexagon shape to test",
+   "p": [
+    "light_mask",
+    "top_lights",
+    "light_bar"
+   ],
+   "view": [
+    0.35,
+    -0.5,
+    1
+   ],
+   "d": "They sit 2.3 mm under the thin skin, too close to blend into one strip. You’re fine with dots, and asked for hexagons (29 December).",
+   "s": "The top is thinned to 0.8 mm only in seven hexagon pockets, 5.5 mm across, with a black mask underneath. In a light simulation the edges stay sharp: 0.7 mm outside a hexagon there’s almost no light. The middle is brightest and the corners are a bit under half as bright. Press Lights to see it.",
+   "t2": "The printed test decides the size and skin thickness, and checks that nothing shows with the lights off. If the hexagons don’t read well, leave the mask out for plain soft dots."
+  },
+  {
+   "t": "The speaker sits lower than its grille",
+   "lvl": "Solution to test",
+   "p": [
+    "speaker",
+    "collar",
+    "body"
+   ],
+   "view": [
+    1,
+    0.5,
+    0.3
+   ],
+   "slice": [
+    "x",
+    0
+   ],
+   "d": "The middle of the speaker is 40.6 mm up and the middle of the grille is 53.9 mm up. Checking the cone’s movement also showed the USB-C strip was only 1.3 mm in front of it, and the speaker had no ledge to sit on.",
+   "s": "The speaker stays low for balance and moves 1.2 mm further in, against a new ledge. With the cone pushed out 1.5 mm, 0.5 mm of space is left. The speaker box now reaches down to the base, so it keeps about the same air inside. A printed collar and foam lead the sound to the grille.",
+   "t2": "The 1.5 mm of cone travel is my guess, because the maker gives no figure. The speaker test comes first. If it’s under 80 dB, the grille grows downwards beside the USB-C socket."
+  },
+  {
+   "t": "Board mounts and screen clips aren't drawn",
+   "lvl": "Solved in the model",
+   "p": [
+    "feather",
+    "rtc",
+    "gauge",
+    "switch",
+    "amp",
+    "accel",
+    "boost",
+    "rack",
+    "cradles",
+    "speaker_box"
+   ],
+   "view": [
+    0.9,
+    0.9,
+    0.5
+   ],
+   "d": "The loose boards sit in the right place with nothing holding them. The frame has no fixing to the face.",
+   "s": "Every board now has a place to sit. Main board: four pegs and two pairs of hooks on the slope. Charger, screen adapter and wiring board: grooves in the rack. Amplifier, motion sensor and booster: grooves on the battery cradles. Clock board, gauge and power switch: slots on the speaker box. Temperature board: posts and two M2.5 screws. Screen: pressed forward by four foam pads, no screws.",
+   "t2": "Screws into threaded inserts where a groove turns out loose."
+  },
+  {
+   "t": "Parts missing from the order list",
+   "lvl": "Parts chosen",
+   "p": [
+    "contacts",
+    "fl_leds",
+    "cover",
+    "wiring_board",
+    "protection",
+    "button"
+   ],
+   "view": [
+    0.8,
+    -1,
+    0.4
+   ],
+   "explode": 0.8,
+   "d": "Battery contacts, protection board, push button, bare wiring board, screen light LEDs and guide, black grille cloth, speaker sealant.",
+   "s": "Threaded inserts: 3DLabTech M2.5 x 3.5 x 4, pack of 50, about CAD 7, Canadian shop. Foam: Frost King open-cell tape, 3/8 in x 17 ft, Canadian Tire 064-0961. Grille cloth: Parts Express 260-335, USD 9.98, or any thin black voile you can blow through. Battery contacts: Keystone 209 and 228. Screen lights: Adafruit 6141 and 6139. Clear front: 3 mm acrylic, laser cut. Screws: Keystone 29301.",
+   "t2": "The warm screen lights were out of stock until about 25 January. None of these is in the first order. All but the screen lights and clear front wait for the final design."
+  },
+  {
+   "t": "The base has to rock",
+   "lvl": "Working shape, waiting for your test print",
+   "p": [
+    "body",
+    "steel_plate",
+    "steel_strip",
+    "steel_block",
+    "steel_bars"
+   ],
+   "view": [
+    1,
+    0.35,
+    0.15
+   ],
+   "d": "The old 20 mm flat at 45° stopped the clock rocking. You want a curve it rocks on and settles, and you lean to 35°.",
+   "s": "The model now has the same 35° curve as your test print. With the real parts it settles at BALREST°, weighs BALW g, and doesn’t fall back until about BALTOP°. The steel, floor, label and sound collar are refitted to it.",
+   "t2": "Your print decides the angle. Changing it a few degrees means changing one number and rerunning the checks. Nothing in the first order depends on it."
+  },
+  {
+   "t": "A straight USB-C plug hits the table",
+   "lvl": "Needs your OK",
+   "p": [
+    "body",
+    "usb"
+   ],
+   "view": [
+    0.6,
+    1,
+    0.1
+   ],
+   "d": "When the clock leans back, a normal 30 mm plug touches the table at about 34°, just before it settles.",
+   "s": "Charge with a right-angle USB-C cable, with the cable leaving sideways or up. A plug that sticks out 14 mm leaves about 6 mm at the 35° rest.",
+   "t2": "With a straight cable it can still charge standing upright. Raising the socket enough to clear the table while rocking would mean moving the speaker grille."
+  },
+  {
+   "t": "The base label crosses the case split",
+   "lvl": "Needs your OK",
+   "p": [
+    "body",
+    "face",
+    "sticker"
+   ],
+   "view": [
+    -0.4,
+    -1,
+    -0.9
+   ],
+   "d": "The standard 26.8 mm label no longer fits on one part. The split is 7.6 mm back and the curve starts at 29 mm, so opening the case would tear it.",
+   "s": "The same hexagon label at 84 %, 22.6 mm point to point, turned a quarter turn. It sits fully on the body.",
+   "t2": "The other choice is full size across the split, cut along the line. Every other product keeps the standard size."
+  },
+  {
+   "t": "The steel needed filing to size",
+   "lvl": "Solved in the model",
+   "p": [
+    "steel_plate",
+    "steel_strip",
+    "steel_block",
+    "steel_bars"
+   ],
+   "view": [
+    0.5,
+    -1,
+    0.7
+   ],
+   "d": "The middle pieces had to be filed from 25 to 18 mm, and the floor plate no longer cleared the new curve.",
+   "s": "All the steel is now standard flat bar that only needs cutting to length: 1/4 x 3/4 in for the floor plate and middle pieces, 1/4 x 1/2 in for the side bars, 1/8 x 1/4 in for the front strip. Metal Supermarkets lists all three and cuts them for you.",
+   "t2": "Price not quoted yet. It waits for the final design."
+  }
+ ],
+ "wires": [
+  [
+   "usb",
+   "charger",
+   "#c0392b"
+  ],
+  [
+   "cells",
+   "fuses",
+   "#c0392b"
+  ],
+  [
+   "protection",
+   "charger",
+   "#c0392b"
+  ],
+  [
+   "charger",
+   "switch",
+   "#c0392b"
+  ],
+  [
+   "switch",
+   "wiring_board",
+   "#c0392b"
+  ],
+  [
+   "cells",
+   "gauge",
+   "#c0392b"
+  ],
+  [
+   "wiring_board",
+   "boost",
+   "#c0392b"
+  ],
+  [
+   "boost",
+   "amp",
+   "#c0392b"
+  ],
+  [
+   "wiring_board",
+   "feather",
+   "#c0392b"
+  ],
+  [
+   "feather",
+   "adapter",
+   "#2e7d5b"
+  ],
+  [
+   "screen",
+   "adapter",
+   "#b9782f"
+  ],
+  [
+   "feather",
+   "rtc",
+   "#3b6ea5"
+  ],
+  [
+   "rtc",
+   "sensor",
+   "#3b6ea5"
+  ],
+  [
+   "feather",
+   "accel",
+   "#3b6ea5"
+  ],
+  [
+   "feather",
+   "gauge",
+   "#3b6ea5"
+  ],
+  [
+   "feather",
+   "amp",
+   "#2e7d5b"
+  ],
+  [
+   "amp",
+   "speaker",
+   "#55595c"
+  ],
+  [
+   "wiring_board",
+   "top_lights",
+   "#8e6bb0"
+  ],
+  [
+   "top_lights",
+   "glow_lights",
+   "#8e6bb0"
+  ],
+  [
+   "wiring_board",
+   "fl_leds",
+   "#8e6bb0"
+  ],
+  [
+   "pads",
+   "feather",
+   "#b87333"
+  ],
+  [
+   "fuses",
+   "protection",
+   "#c0392b"
+  ],
+  [
+   "button",
+   "switch",
+   "#55595c"
+  ]
+ ],
+ "approve": [
+  "The inside layout, the parts and the assembly steps shown here.",
+  "The outside, which is the shape you approved with three small changes: a slimmer USB-C opening, a hexagon power button hole, and hexagon top lights.",
+  "Charging with a right-angle USB-C cable, because a straight plug hits the table when the clock leans back.",
+  "A smaller base label for Vak, 84 % of the standard size, so it doesn’t cross the case split.",
+  "three.js for this 3D page. It’s free under the MIT licence and isn’t part of the clock."
+ ],
+ "later": [
+  "The 35° base, by your rocker print.",
+  "Hexagon size and skin thickness for the top lights, by the printed light test.",
+  "Loudness, by the speaker test."
+ ]
+}

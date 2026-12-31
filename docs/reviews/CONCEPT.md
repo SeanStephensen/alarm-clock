@@ -10,7 +10,7 @@ Date: 2026-12-25. Result: **approved by the owner, 2026-12-25** ("Yes to everyth
 | Shape | **2A**: folded ends (one fold per end from the top front corner to the end of the base edge), top a true trapezoid with a 59 mm back edge; rocker curve (updated 2026-12-25 after the packaging check: 41.4 mm radius with a 20 mm flat at 45° for a firm catch, see decisions.md); **1 in (25.4 mm) rounded top back edge** | Owner's lean, 2026-12-25 |
 | Feel | Very subtle fillets (start 1.5 mm) on every other edge, to soften how it feels in the hand (R-63) | Owner, 2026-12-25 |
 | Touch | **Three large pads in a row on the flat top** (10 to 28 mm back; centre 24 mm wide). One big button, a swipe across, or two or three buttons: what each does is set in software (R-41, R-44) | Owner, 2026-12-25 |
-| Glow | **7 hidden lights** on a line 19 mm back, 13 mm apart, under the pads; **no dividers**, so they blend into one sweep. A wall separates them from the screen. Wood version: one long thinned strip with a clear backing (R-36) | Owner, 2026-12-25 |
+| Glow | **7 hidden lights** on a line 19 mm back, 13 mm apart, under the pads; **no dividers**. Visible dots are fine (owner, 2026-12-29); they no longer have to blend into one sweep. A wall separates them from the screen. Wood version: one long thinned strip with a clear backing (R-36) | Owner, 2026-12-25 |
 | USB-C | **Back, centred**, on the flat between the rocker and the rounding (about 56 mm up), in a pocket about 2 mm deep so the plug's overmold seats and the case takes side loads; through-hole socket on a board screwed to the case; reset pinhole 12 mm to the right. Charge upright with any cable; a right-angle cable also works at 45°. [Comparison](https://claude.ai/artifact/Xaborh58AiWJaGhqvUqDcN) (R-50) | Owner, 2026-12-25 |
 | Charging | **2 A** (about 4 hours for two cells in parallel, about 1 A per cell, well inside the cells' standard charge rate) through a switching charger, from a 10 W or larger USB-C charger. 4 A not worth it: more heat and battery wear for no gain overnight. The 7 lights get a power switch so they draw nothing when dark (R-50, R-51) | Owner, 2026-12-25 |
 | Screen | 4.2 in e-paper and 4.4 in memory LCD prototypes in one shared case (R-31) | Decided 2026-12-22 |
@@ -39,7 +39,7 @@ Block, slim and soft wireframes (105 x 87 x 70/52 mm); the smaller 101 x 86 x 60
 **Steel fitted last:** the electronics' weight changes the balance, so the steel goes in after them, as flat-bar pieces in a pocket with a little room to slide (about ±5 mm) and add or remove pieces. If that isn't enough, a reprinted case or a different bar is a small change.
 
 ## Lights, also tested in the first clock
-1. The gap from the lights to the skin that gives a smooth sweep (estimate 6 to 13 mm).
+1. ~~The gap from the lights to the skin that gives a smooth sweep.~~ Closed 2026-12-29: visible dots are fine.
 2. Enough brightness through the skin in the chosen material and colour, without hot spots.
 3. No light leaks towards the screen.
 4. Touch still works over pads that have holes for the lights.

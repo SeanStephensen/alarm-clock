@@ -7,7 +7,7 @@ Status: first estimate, 2026-12-25, from the parts in elec/ARCHITECTURE.md. Data
 |---|---|
 | Sleep floor: MCU board in deep sleep, charger, fuel gauge, accelerometer, touch wake, RTC, sensor (about 0.2 mA in all) | 4.8 |
 | Screen update every minute (about 0.3 s at 40 mA each) | 4.8 |
-| Calendar and settings sync every 30 minutes over Wi-Fi (about 3 s at 120 mA) | 4.8 |
+| Calendar and settings sync every 30 minutes over Wi-Fi (about 3 s at 120 mA). Every 10 minutes would be 14.4, for about 8 weeks in total | 4.8 |
 | Sunrise: 30 minute ramp plus 10 minutes at full front light (about 0.5 W at full) | 58 |
 | Alarm sound: 2 minutes at about 0.5 W | 5 |
 | Touch hints on the 7 lights (a few seconds a day) | 1 |

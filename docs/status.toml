@@ -32,6 +32,7 @@ done = false
 text = "Ready for detailed design: risks closed or a fallback chosen"
 done = false
 
+# 2026-12-31: ordering waits for the owner's go-ahead, not before February 2027. The dates below predate that and get reviewed then.
 # Proposed 2026-12-26, owner to confirm: after the keyboard's gates (its TRR is Feb, MRR Apr 2027)
 [targets]
 CDR = "2027-04"

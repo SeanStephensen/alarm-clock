@@ -35,7 +35,7 @@ Every requirement traces to at least one story (the Story column). US-1, 2, 4, 1
 | R-05 | M | **Settings from an iPhone app** (owner, 2026-12-26, *decided*; replaces the clock-served web page of 2026-12-18), with no account (R-74). *Proposal:* each clock also serves a basic setup page (Wi-Fi, pairing, alarms) so it works without the app. | US-8 | D: all settings changed from the app; with the proposal, basic setup from a browser with no app installed. |
 | R-06 | M | Firmware updates over Wi-Fi. | US-12 | D: firmware update over Wi-Fi, and a failed update falls back to the old firmware. |
 | R-07 | S | Keeps correct time through power cuts and battery swaps (backup RTC). | US-10 | D: pull power and battery for 1 h; time still correct. |
-| R-08 | N | Room-light control (Hue or similar). *decided for v2* | US-2 | — (v2) |
+| R-08 | N | Room-light control (Hue or similar, and the studio's own desk lamp). *decided for v2* | US-2 | — (v2) |
 | R-09 | N | Home Assistant integration. Kept as a later software option (Claude's call, 2026-12-22, in line with the owner's smart-home plans). | US-8 | — |
 | R-10 | N | Sleep-phase wake from an external sensor (studio idea #10). *out of v1, option kept* | US-2 | — |
 

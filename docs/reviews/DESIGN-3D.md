@@ -1,6 +1,6 @@
 # 3D design review: Vak clock 1, rev A
 
-**Status: ready for the owner's final yes (review model 4, 2026-12-31).** No parts are ordered before it (studio PROCESS.md, "3D design review"), and the first test order also waits for the rocker print.
+**Status: approved by the owner on 2026-12-31 (review model 4).** The first test order still waits for the rocker print test.
 
 Page: https://claude.ai/artifact/95EVhjpntJmhZocyxY6DKY (source `site/review/`, model `mech/review/`).
 
@@ -44,4 +44,4 @@ Decided later, by a test:
 
 ## Approval
 - 2026-12-29, case split only: "For Vak seam, yes."
-- Whole design: still open, and it waits for the base shape.
+- 2026-12-31, whole design as listed under "What the approval covers": the owner chose "Approve the review" on the decision card. The 35° base, the hexagon light size and the loudness stay open until their tests.

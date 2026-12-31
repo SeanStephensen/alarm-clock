@@ -124,7 +124,7 @@ $('c').addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e
 function select(id,list){S.sel=id;if(list||!id||S.isoSel){S.isoSel=false;S.iso=id&&list&&!S.ex&&!S.ax?[id]:null}card();if(S.tab==='parts')mark();apply()
   if(id&&innerWidth>860)$('scroll').scrollTop=0;else if(id){const y=$('side').offsetTop-$('left').offsetHeight;if(scrollY>y)scrollTo({top:y})}}
 const ST={clash:'Doesn’t fit yet',placeholder:'Placeholder: size or design not final',proposed:'Proposed, not approved by you yet'};
-const stages={1:'First test order',2:'First test order, from Good Display by 15 January',3:'Second test order, before the CDR',4:'After the CDR'};
+const stages={1:'First test order',2:'First test order, from Good Display',3:'Second test order, before the CDR',4:'After the CDR'};
 function card(){
   const c=$('card'),P=parts[S.sel];c.hidden=!P;if(!P)return;
   const r=(k,v)=>v?`<dt>${k}</dt><dd>${v}</dd>`:'';

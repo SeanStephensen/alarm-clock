@@ -1,6 +1,6 @@
 # Vak BOM
 
-**On hold (owner, 2026-12-29):** nothing is ordered until the printed rocker shape is tested. Before ordering, check stock again: DigiKey had 2 main boards left on 2026-12-29 (4-week lead after that).
+**On hold (owner, 2026-12-29):** nothing is ordered until the printed rocker shape is tested. Before ordering, check stock again: DigiKey.ca sold out of the main board by 2026-12-31 (1 due 1 March).
 
 `A1-revA.csv`: one clock, first build. Prices are CAD estimates, landed in Vernon, December 2026; the breadboard order confirms them.
 
@@ -28,11 +28,12 @@ Before the CDR only parts for a named test are ordered, riskiest test first (own
 
 | Order | What | CAD |
 |---|---|---|
-| 1 First test order | DigiKey (ships free, over CAD 100). Import file: `digikey-test-order-1.csv` | 183 |
+| 1 First test order | DigiKey (ships free, over CAD 100). Import file: `digikey-test-order-1.csv` | 136 |
+| | Main board FeatherS3[D] from its maker, Unexpected Maker in Australia: USD 23.00, 99 in stock on 31 December. Postage not quoted. Backup: Jameco, 375 due 13 January, USD 40.75 | about 32, plus postage |
 | | One screen from Good Display, by 15 January, before Chinese New Year; 25 plus about 25 shipping, and GST and a possible courier fee on top | 50 |
 | | Two cells: the owner's NOMA cells | 0 |
 | 2 Second test order | Battery protection board (ABRA, price to confirm), clear front and six light filaments, slim USB-C socket, prototype board, power button, power switch (back about 2 February). Mostly under DigiKey's free-shipping limit, so it carries shipping | about 46, plus the protection board and shipping |
-| 3 After the CDR | Battery contacts, screws, temperature sensor, clock-keeping board, lights cut-off, steel, wiring; screen, cells and lights for clock 2 | about 118, before clock 2's boards |
+| 3 After the CDR | Battery contacts, screws, temperature sensor, clock-keeping board, lights cut-off, steel, inserts, foam, grille cloth, wiring; screen, cells and lights for clock 2 | about 147, before clock 2's boards |
 | 5 Optional | Bed presence sensor | 76 |
 
 | Test, riskiest first | Why it could change the design | Also needs |

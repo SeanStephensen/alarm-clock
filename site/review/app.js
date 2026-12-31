@@ -6,7 +6,7 @@ const fail=m=>{$('load').hidden=false;$('load').textContent=m};
 let D;
 try{D=await (await fetch('model.json')).json()}catch(e){fail('The 3D model did not load. Reload the page to try again.');throw e}
 
-// ---- scene: x right, y back, z up, in mm. "rig" tilts for the 45 degree rest.
+// ---- scene: x right, y back, z up, in mm. "rig" tilts for the leaning rest.
 let R;try{R=new T.WebGLRenderer({canvas:$('c'),antialias:true})}catch(e){fail('This browser can’t show 3D. Try the page in Safari or Chrome.');throw e}
 R.setPixelRatio(Math.min(devicePixelRatio,2));R.localClippingEnabled=true;R.setClearColor(0,0);
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(28,1,5,3000);cam.up.set(0,0,1);
@@ -52,7 +52,7 @@ let arrows=new T.Group();rig.add(arrows);
 function apply(){
   const st=inStep()?D.steps[S.step]:null;
   rig.rotation.x=0;rig.position.set(0,0,0);
-  if(S.rest&&!st){rig.rotation.x=-Math.PI/4;rig.position.z=-low45}
+  if(S.rest&&!st){rig.rotation.x=-lean;rig.position.z=-lowest}
   rig.updateMatrixWorld(true);
   const cutOn=S.ax&&!st;
   if(cutOn){const n=new T.Vector3();n[S.ax]=-S.flip;const [a,b]=RNG[S.ax],c=a+(b-a)*S.cut;plane.set(n,c*S.flip);plane.applyMatrix4(rig.matrixWorld)}
@@ -96,8 +96,8 @@ function drawWires(st){
     const t=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([p,m,q]),20,.55,6),new T.MeshBasicMaterial({color:c,depthTest:false,transparent:true}));t.renderOrder=5;wires.add(t)})}
 function draw(){R.render(scene,cam)}
 function size(){const r=$('stage').getBoundingClientRect();if(!r.width||!r.height)return;R.setSize(r.width,r.height,false);const o=cam.aspect;cam.aspect=r.width/r.height;cam.updateProjectionMatrix();draw();return o}
-// lowest point when leaning back 45 degrees, so it sits on the table
-let low45=1e9;{for(const pc of parts.body.pcs){const v=pc.a.geometry.attributes.position.array;for(let i=0;i<v.length;i+=3)low45=Math.min(low45,(v[i+2]-v[i+1])*Math.SQRT1_2)}}
+// lowest point at the leaning rest, so it sits on the table
+const lean=D.rest*Math.PI/180;let lowest=1e9;{const a=Math.sin(lean),b=Math.cos(lean);for(const pc of parts.body.pcs){const v=pc.a.geometry.attributes.position.array;for(let i=0;i<v.length;i+=3)lowest=Math.min(lowest,v[i+2]*b-v[i+1]*a)}}
 function bounds(ids){const b=new T.Box3();rig.updateMatrixWorld(true);for(const P of Object.values(parts))if(P.vis&&(!ids||ids.includes(P.id)))for(const pc of P.pcs)b.expandByObject(pc.a);return b}
 let tw=0;
 function look(dir,ids,pad=1){
@@ -146,9 +146,10 @@ function partsHtml(){
   <p class="s">Prices and stock are from the order list unless a part says otherwise. 3D view made with three.js (MIT licence).</p>`}
 function mark(){document.querySelectorAll('[data-row]').forEach(r=>{const P=parts[r.dataset.row];r.classList.toggle('off',!P.on);r.firstChild.setAttribute('aria-pressed',S.sel===P.id);const e=r.lastChild;e.textContent=P.on?'Hide':'Show';e.setAttribute('aria-label',(P.on?'Hide ':'Show ')+P.n)})}
 function problemsHtml(){
-  const n=D.problems.length;return `<h2>${n} things found while building this model</h2><p>Each one is closed or has a proposed solution, and the parts it needs are in the model. <b>The base shape is under test and will change.</b> The rest of the outside is still the shape you approved, apart from a smaller USB-C opening and a hexagon hole for the power button. The top lights become hexagons. None of this holds up the first test order.</p>`+
-  D.problems.map((p,i)=>`<section class="pb"><h3>${i+1}. ${esc(p.t)}</h3><p class="st ${/^(F|Solved|Accepted|Approved)/.test(p.lvl)?'':'warn'}">${esc(p.lvl)}</p><p>${esc(p.d)}</p><p><b>Solution:</b> ${esc(p.s)}</p>${p.t2?`<p class="s"><b>Backup or still open:</b> ${esc(p.t2)}</p>`:''}<button data-prob="${i}">Show me</button></section>`).join('')+
-  `<h3>What was checked</h3><p>Every part against every other part, a 2 mm wall, and the straight path each part takes into the case in assembly order. Balance: ${D.total} g, centred ${D.cg[1]} mm back and ${D.cg[2]} mm up; both rests still hold on paper.</p><p class="s">Not checked: wire routes, how tight the parts fit once printed, and sizes marked as estimates.</p>`}
+  const n=D.problems.length,li=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  return `<h2>What your yes covers</h2>${li(D.approve)}<h3>Decided later, by a test</h3>${li(D.later)}<p>Approving this page doesn’t order anything.</p><h2>${n} things found and what was done</h2>`+
+  D.problems.map((p,i)=>`<section class="pb"><h3>${i+1}. ${esc(p.t)}</h3><p class="st ${/^(F|Solved|Accepted|Approved|Part)/.test(p.lvl)?'':'warn'}">${esc(p.lvl)}</p><p>${esc(p.d)}</p><p><b>Solution:</b> ${esc(p.s)}</p>${p.t2?`<p class="s"><b>Backup or still open:</b> ${esc(p.t2)}</p>`:''}<button data-prob="${i}">Show me</button></section>`).join('')+
+  `<h3>What was checked</h3><p>Every part against every other part and the case, a 2 mm wall, and the path each part takes into the case in assembly order. Also the speaker cone moving, a USB-C plug and a paperclip going in, and the clock rocking on a table. Balance: ${D.total} g, centred ${D.cg[1]} mm back and ${D.cg[2]} mm up. By calculation it settles at ${D.balance.rest}°.</p><p class="s">Not checked: wire routes, how tight the parts fit once printed, and sizes marked as estimates.</p>`}
 function stepHtml(){const s=D.steps[S.step],i=S.step,ns=[...s.adds,...(s.moves||[])];
   return `<div class="row"><button id="prev" ${i?'':'disabled'}>Previous</button><button id="next" class="go" ${i<D.steps.length-1?'':'disabled'}>Next step</button><button id="again" ${s.dir?'':'hidden'}>Replay</button></div>
   <h2 style="margin-top:16px">Step ${i+1} of ${D.steps.length}: ${esc(s.title)}</h2>${s.warn?`<p class="warn">${esc(s.warn)}</p>`:''}<p>${esc(s.do)}</p>

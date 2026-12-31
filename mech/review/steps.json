@@ -28,6 +28,8 @@
   "adds": [
    "glow_lights",
    "sensor",
+   "board_screws",
+   "cloth",
    "collar",
    "usb",
    "button"
@@ -43,7 +45,7 @@
    -1,
    0.45
   ],
-  "do": "Glue black cloth inside the grille. Fit the two back glow lights. Put the temperature board on its four posts and hold it with two small screws. Solder the USB-C socket, its two 5.1 kΩ resistors and the power button to one 40 x 8 mm strip of prototype board, drop the strip into the slots of the sound collar, and press the collar against the back wall with foam tape.",
+  "do": "Glue black cloth inside the grille. Fit the two back glow lights. Put the temperature board on its four posts and hold it with two small screws. Solder the USB-C socket, its two 5.1 kΩ resistors and the power button to one 40 x 8 mm strip of prototype board, drop the strip into the slots of the sound collar, trim the solder points flush, and press the collar against the back wall.",
   "tools": "Soldering iron, 1.5 mm Phillips or slotted driver, foam tape",
   "check": "A USB-C plug goes in fully and doesn't push the strip. A straightened paperclip clicks the button through the small hexagon."
  },
@@ -55,7 +57,8 @@
    "protection",
    "rtc",
    "gauge",
-   "switch"
+   "switch",
+   "foam"
   ],
   "dir": [
    0,
@@ -68,7 +71,7 @@
    -1,
    0.5
   ],
-  "do": "On the bench, seat the speaker in its box with the cone facing out and seal the rim and wire exit. Put a CR1220 coin cell in the clock board. Slide the clock board, the battery gauge and the power switch board down into their slots on the box's side plates, and stick the battery protection board above the clock board. Slide the whole block to the back until the speaker meets the foam on the collar.",
+  "do": "On the bench, drop the speaker into the recess of its box with the cone facing out, and seal the rim and wire exit. Stick the foam ring on its front. Put a CR1220 coin cell in the clock board. Slide the clock board, the battery gauge and the power switch board down into their slots on the box's side plates, and stick the battery protection board above the clock board. Slide the whole block to the back until the speaker meets the foam on the collar.",
   "tools": "Sealant, foam tape",
   "check": "Press the cone gently: it should return slowly, which means the box is airtight. The coin cell reads about 3 V."
  },
@@ -133,11 +136,11 @@
    -1,
    0.6
   ],
-  "do": "File off sharp edges and cover the steel with polyimide tape so it can't short a board. Slide the floor plate in over the two screw lugs and lower it to the floor, then add the two side bars, then the stack of four pieces in the middle.",
+  "do": "Smooth any sharp cut edges and cover the steel with polyimide tape so it can't short a board. Slide the floor plate in over the two screw lugs and lower it to the floor, then add the two side bars, then the stack of four pieces in the middle.",
   "tools": "File, polyimide tape",
   "check": "Nothing rattles. Leave the middle stack loose until the balance check in the last step.",
   "lift": {
-   "steel_plate": 3.8
+   "steel_plate": 5.0
   }
  },
  {
@@ -322,7 +325,7 @@
    -1,
    -0.35
   ],
-  "do": "Stick 1 mm foam on the four pads inside the body: they press the frame and screen forward, so the frame needs no screws. Fold the screen ribbon back to its adapter. Slide the two tongues on the frame under the top of the body, close the bottom, then drive the two M2.5 screws up from the base.",
+  "do": "Check the foam on the four pads inside the body: they press the frame and screen forward, so the frame needs no screws. Fold the screen ribbon back to its adapter. Slide the two tongues on the frame under the top of the body, close the bottom, then drive the two M2.5 screws up from the base.",
   "tools": "M2.5 driver",
   "check": "The gap around the face is even, and no wire is trapped."
  },
@@ -342,8 +345,8 @@
    -1,
    -0.7
   ],
-  "do": "Stick the hexagon label in its recess on the base. Stand the clock up, then rock it back to 45°. If either rest feels weak, open the face and move or trim the middle steel stack.",
+  "do": "Stick the hexagon label in its recess on the base. Stand the clock up, then push the top back gently. If it settles too far back or not far enough, open the face and slide the middle steel stack: 1 mm moves the rest by about half a degree.",
   "tools": "Kitchen scale",
-  "check": "It stands firmly upright, catches at 45°, and weighs about 565 g."
+  "check": "It stands firmly upright, rocks, and settles at about 35°. It weighs about BALW g."
  }
 ]

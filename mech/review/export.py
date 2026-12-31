@@ -33,11 +33,21 @@ for k, ps in M.items():
     d['c'] = [round(q, 1) for q in cm]; W += g; G = [G[i]+g*cm[i] for i in range(3)]
     out[k] = pc
 G = [q/W for q in G]
-import balance_check as bc
+sys.path[:0] = [os.path.join(HERE, '../rocker')]
+import math, vak; from motion import P as Rock
 W2, y, z = W+20, (G[1]*W+20*22)/(W+20), (G[2]*W+20*42)/(W+20)   # 20 g of wire and solder at the case centre
-bal = bc.analyse('slope', (y, z), W2)
-print(f'{tris} triangles; {W2:.0f} g with 20 g of wiring; centre y {y:.1f} z {z:.1f}'); print(bal)
+def balance(y, z, w):
+    """The case shape as drawn, with this balance point: where it settles and what it takes to move it."""
+    r = Rock('', vak.REST, vak.b, vak.LIFT, vak.HEEL, D=vak.D, G=vak.G); r.G = (y, z)
+    r.rest = math.atan2(y-r.C[0], r.C[1]-z); assert r.a1 < r.rest < r.a2, 'does not settle on the curve'
+    st = r.stat(); k = w/578                                      # motion.py assumes 578 g for its forces
+    return dict(rest=round(math.degrees(r.rest), 1), hold_upright_mm=st['leave'], hold_rest_mm=st['catch'], push_N=round(st['push']*k, 2),
+        pull_back_N=round(st['pull']*k, 2), over_N=round(st['over']*k, 2), falls_back_deg=st['top_deg'])
+bal = balance(y, z, W2)
+print(f'{tris} triangles; {W2:.0f} g with 20 g of wiring; centre y {y:.2f} z {z:.2f}'); print(bal)
+info['balance'] = bal; info['rest'] = vak.REST
 info['total'] = round(W2); info['cg'] = [round(G[0]*W/W2, 1), round(y, 1), round(z, 1)]
-info['steps'] = steps; info['mesh'] = out; info['q'] = Q
+fill = lambda o: json.loads(json.dumps(o, ensure_ascii=False).replace('BALREST', str(bal['rest'])).replace('BALW', str(round(W2))).replace('BALTOP', str(round(bal['falls_back_deg']))))
+info['problems'] = fill(info['problems']); steps = fill(steps); info['steps'] = steps; info['mesh'] = out; info['q'] = Q
 p = os.path.join(HERE, '../../site/review/model.json')
 json.dump(info, open(p, 'w'), separators=(',', ':'), ensure_ascii=False); print(os.path.getsize(p)//1024, 'KB')

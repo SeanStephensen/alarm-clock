@@ -1,18 +1,17 @@
 from build123d import *
 import math
-# Rocker (owner, 2026-12-25): curve reshaped to balance at 45 deg with the real parts
-# (centre of weight about 21.6 mm back, 37 mm up), plus a 20 mm flat at 45 deg so the
-# back rest catches firmly. Approved 60 mm curve centred (0, 51.96) is superseded.
-# 2026-12-25 (owner): slimmed to about 54 mm with a 6 mm steel floor plate lowering the
-# centre of weight (about 19.4 mm back, 31.1 mm up). Rocker re-centred on the 45 deg line
-# through it, still with the 20 mm flat at 45 deg. Top back: straight slope at exactly 45 deg (owner, 2026-12-26;
-# stands vertical when rocked to 45 deg; replaces the steeper 52 mm slope of 2026-12-25). Soft 1.5 mm edges as elsewhere.
+# Rocker (owner, 2026-12-29): upright on a flat base, then a curve the clock rocks on and settles.
+# Working shape: a 35 deg rest, the owner's lean, not final until the printed rocker test (mech/rocker).
+# To change the rest by a few degrees, change REST and rerun mech/review/check.py and export.py.
+# Same construction as mech/rocker/motion.py: the arc centre sits LIFT mm from the balance point along the
+# rest direction, so the clock settles there; at HEEL the arc runs straight on up to the back face.
+# The earlier shape (R 36.13 with a 20 mm flat at 45 deg) is in git before 2026-12-31.
 L,H=101.0,86.0
-RC=(17.43,33.06); R=36.13          # rocker arc centre (y, z) and radius; tangent to the back
-D=RC[0]+R                          # depth, about 53.6
-b=32.0                             # flat base depth (behind the cells' corner)
-FLAT=20.0                          # flat on the rocker, centred on the 45 deg point
-cy=RC[1]                           # where the rocker meets the flat back (about 33 mm up)
+D=53.56                            # depth, unchanged
+G=(20.2,31.4)                      # balance point the parts must hit (y, z)
+REST,b,LIFT,HEEL=35.0,29.0,25.0,45.0
+RC=(G[0]-LIFT*math.sin(math.radians(REST)),G[1]+LIFT*math.cos(math.radians(REST)))
+R=math.hypot(b-RC[0],RC[1])        # arc centre and radius
 SLOPE=((D,H-(D-32.0)),(32.0,H))     # 45 deg top back slope (owner, 2026-12-26): 32 mm back on the top to 64.4 mm up the back          # top back slope, from the back face up to the top
 TOP='slope'                        # 'slope' (chosen) or 'round' (the earlier 1 in fillet, for reference)
 ST=21.0; RF=25.4; EF=1.5
@@ -21,7 +20,8 @@ FB,FD=30.0,60.0                    # fold planes kept as approved: through the t
                                    # case just ends sooner), so the ends look the same
 def _arc(a):                       # point on the rocker at angle a (deg) from straight down
     return (RC[0]+R*math.sin(math.radians(a)), RC[1]-R*math.cos(math.radians(a)))
-_a0=math.degrees(math.asin((b-RC[0])/R)); _h=math.degrees(FLAT/2/R)
+_a0=math.degrees(math.asin((b-RC[0])/R))
+cy=_arc(HEEL)[1]+(D-_arc(HEEL)[0])*math.tan(math.radians(HEEL))      # where the heel meets the flat back
 def _fillet(p0,v,p1,r):
     """tangent arc of radius r at corner v between segments p0-v and v-p1: (start, mid, end)"""
     import math as m
@@ -38,9 +38,8 @@ def outer(soft=True):
         with BuildSketch(Plane.YZ) as s:
             with BuildLine():
                 Line((0,0),(b,0))
-                ThreePointArc((b,0),_arc((_a0+45-_h)/2),_arc(45-_h))
-                Line(_arc(45-_h),_arc(45+_h))
-                ThreePointArc(_arc(45+_h),_arc((45+_h+90)/2),(D,cy))
+                ThreePointArc((b,0),_arc((_a0+HEEL)/2),_arc(HEEL))
+                Line(_arc(HEEL),(D,cy))
                 (q0,q1)=SLOPE
                 if TOP=='round':
                     Line((D,cy),(D,H-RF)); RadiusArc((D,H-RF),(D-RF,H),-RF); Line((D-RF,H),(0,H))
@@ -106,15 +105,15 @@ def grille_points():
 def grille_cut(depth=3.0):          # deeper than the 2 mm wall
     return [_hex_cut(x,z,GRILLE_AF,depth) for x,z in grille_points()]+\
            [_hex_cut(x,PORT_Z,VENT_AF,depth) for x in VENT_X]
-# Base label (owner, 2026-12-26): a hexagon sticker, cut and lettered by hand, 26.8 mm point to
-# point, under clear film. The recess is 0.3 mm deep so the stack ends flush
-# or just below: paper label about 0.15 mm (Avery 8165 is 9 mil with its backing; backing share
-# estimated) plus 3M 3850 clear tape 0.08 mm (3.1 mil). Measure the real stack before printing. It leaves 1.35 mm of the 1.65 mm floor over the steel; 0.4 mm is the limit.
-LABEL_Y,LABEL_R,LABEL_DEPTH=16.5,13.9,0.3   # centre from the front, centre to point (0.5 mm of play)
-def label_cut():
-    pl=Plane(origin=(0,LABEL_Y,-1),x_dir=(1,0,0),z_dir=(0,0,1))
-    h=RegularPolygon(LABEL_R,6,rotation=30)
-    return extrude(pl*fillet(h.vertices(),0.8),amount=1+LABEL_DEPTH)
+# Base label (owner, 2026-12-26): a hexagon sticker, cut and lettered by hand, under clear film, in a recess
+# 0.3 mm deep so the stack (about 0.23 mm, estimate) ends just below the surface. Measure the real stack first.
+# 2026-12-31: the standard 26.8 mm label no longer fits on the body's flat base (the case split is at 7.6 mm and
+# the rocker starts at 29 mm). Proposed: the same label at 84 %, 22.6 mm point to point, turned a quarter turn.
+LABEL_Y,LABEL_R,LABEL_DEPTH=18.35,11.65,0.3   # centre from the front, recess centre to point (0.35 mm of play)
+def label_hex(r,z0,z1):
+    h=RegularPolygon(r,6,rotation=0)
+    return extrude(Pos(0,LABEL_Y,z0)*fillet(h.vertices(),0.8),amount=z1-z0)
+def label_cut(): return label_hex(LABEL_R,-1,LABEL_DEPTH)
 def concept():
     return outer()-port_cut()-grille_cut()-label_cut()
 # dummy: steel flat-bar pocket, open at the base

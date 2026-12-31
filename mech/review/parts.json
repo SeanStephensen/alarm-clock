@@ -1,6 +1,6 @@
 {
- "rev": "Review model 3",
- "date": "29 December 2026",
+ "rev": "Review model 4",
+ "date": "31 December 2026",
  "groups": [
   "Case",
   "Screen",
@@ -30,7 +30,7 @@
    "g": "Case",
    "pn": "MECH003",
    "q": 1,
-   "what": "The rest of the case in one piece, open at the front. Same outside shape you approved. Holds the grille, vent, USB-C opening and sticker recess. The base curve is under test and will change.",
+   "what": "The rest of the case in one piece, open at the front. Same outside shape you approved. Holds the grille, vent, USB-C opening and sticker recess. The base has the 35° working curve from the test print, not final yet.",
    "mat": "Recycled PETG",
    "made": "3D printed",
    "st": "proposed",
@@ -76,7 +76,7 @@
    "g": "Case",
    "pn": "MECH003",
    "q": 1,
-   "what": "Sealed box behind the speaker; the air in it gives the speaker its low end. Side plates with slots hold the clock board, battery gauge, power switch and protection board.",
+   "what": "Sealed box behind the speaker; the air in it gives the speaker its low end. Side plates with slots hold the clock board, battery gauge, power switch and protection board. It reaches down to the base curve to keep the air it needs.",
    "mat": "Recycled PETG",
    "made": "3D printed",
    "st": "proposed",
@@ -250,7 +250,6 @@
    "pn": "HW003",
    "q": 4,
    "what": "A spring contact at the minus end of each cell and a flat one at the plus end. Made for cells 17 to 19 mm across.",
-   "st": "placeholder",
    "ex": [
     0,
     -22,
@@ -417,11 +416,11 @@
    "q": 1,
    "what": "The computer: runs the alarms, Wi-Fi, screen, sound and touch. 16 MB of storage. Sits under the 45° slope because it's too long for its old place between the cells.",
    "maker": "FeatherS3[D], Adafruit 6399",
-   "shop": "DigiKey.ca",
-   "link": "https://www.digikey.ca/en/products/detail/adafruit-industries-llc/6399/27545866",
+   "shop": "Unexpected Maker (the maker, Australia)",
+   "link": "https://unexpectedmaker.com/shop/feathers3d",
    "dk": "1528-6399-ND",
-   "price": "46.95",
-   "checked": "26 Dec 2026, only 3 in stock",
+   "price": "USD 23.00 plus postage",
+   "checked": "31 Dec: 99 at the maker, 0 at DigiKey.ca until 1 March",
    "size": "52.3 x 22.9 x 6.6",
    "g_": 8,
    "est": 1,
@@ -652,7 +651,7 @@
    "pn": "MECH002",
    "q": 1,
    "what": "Main weight, low down, so both rests hold.",
-   "made": "Cut from 1/4 x 7/8 in mild steel flat bar, 88 mm",
+   "made": "Cut from 1/4 x 3/4 in mild steel flat bar, 88 mm",
    "mat": "Mild steel",
    "shop": "Metal Supermarkets Kelowna",
    "link": "https://www.metalsupermarkets.com/location/kelowna",
@@ -690,8 +689,8 @@
    "g": "Weight and fixings",
    "pn": "MECH002",
    "q": 4,
-   "what": "Goes in loose, then gets moved or trimmed until both rests feel right. The top piece needs filing down slightly to fit under the rack.",
-   "made": "Cut from 1/4 x 1 in mild steel flat bar, 30 mm, filed to 18 mm deep",
+   "what": "Goes in loose, then gets moved slightly until the clock settles where it should. No filing.",
+   "made": "Cut from 1/4 x 3/4 in mild steel flat bar, 30 mm",
    "mat": "Mild steel",
    "shop": "Metal Supermarkets Kelowna",
    "link": "https://www.metalsupermarkets.com/location/kelowna",
@@ -752,18 +751,20 @@
    "pn": "HW002",
    "q": 2,
    "what": "Brass threads melted into the body, so the case can be opened many times.",
-   "maker": "Not chosen (about 3 mm long)",
-   "shop": "Amazon.ca or local",
-   "price": "in the same small hardware",
+   "maker": "M2.5 x 3.5 x 4 mm, pack of 50",
+   "shop": "3DLabTech (Canada)",
+   "price": "about 7 a pack",
    "checked": "not checked",
    "mat": "Brass",
-   "st": "placeholder",
    "ex": [
     0,
     40,
     -26
    ],
-   "stage": 4
+   "stage": 4,
+   "link": "https://www.3dlabtech.ca/product/heat-set-insert/",
+   "size": "3.5 dia x 4",
+   "src": "shop page"
   },
   "sticker": {
    "n": "Base sticker",
@@ -831,7 +832,7 @@
    "g": "Case",
    "pn": "MECH003",
    "q": 1,
-   "what": "Printed ring between the speaker and the back wall, with foam on both faces. Sound can only leave through the grille, even though the grille sits higher than the speaker. Its slots also hold the USB-C strip.",
+   "what": "Printed ring between the speaker and the back wall, with foam against the speaker. Sound can only leave through the grille, even though the grille sits higher. Its slots also hold the USB-C strip.",
    "mat": "Recycled PETG",
    "made": "3D printed",
    "st": "proposed",
@@ -840,6 +841,64 @@
     46,
     0
    ]
+  },
+  "board_screws": {
+   "n": "Sensor board screws, M2.5",
+   "g": "Weight and fixings",
+   "pn": "HW002",
+   "q": 2,
+   "what": "Hold the temperature board on two of its four posts. They cut their own thread in the plastic.",
+   "mat": "Steel",
+   "maker": "Keystone 29301, M2.5 x 6 mm",
+   "dk": "",
+   "shop": "DigiKey.ca",
+   "link": "https://www.digikey.hk/en/products/detail/keystone-electronics/29301/1532984",
+   "price": "about USD 0.31 each",
+   "size": "6 long",
+   "stage": 4,
+   "ex": [
+    0,
+    10,
+    0
+   ]
+  },
+  "foam": {
+   "n": "Foam seals",
+   "g": "Weight and fixings",
+   "pn": "HW002",
+   "q": 1,
+   "what": "Soft open-cell foam. One ring seals the speaker to the sound collar, and four small pads press the screen forward. Cut from one roll.",
+   "g_": 1,
+   "maker": "Frost King open-cell foam tape, 3/8 in x 17 ft, 064-0961",
+   "shop": "Canadian Tire",
+   "link": "https://www.canadiantire.ca/en/pdp/frost-king-open-cell-self-stick-foam-seal-tape-3-8-in-x-17-ft-white-0640961p.html",
+   "price": "not read, a few dollars",
+   "size": "squeezed to 1.8 thick",
+   "src": "gap in the model; tape thickness to confirm",
+   "ex": [
+    0,
+    30,
+    0
+   ],
+   "stage": 4
+  },
+  "cloth": {
+   "n": "Grille cloth",
+   "g": "Weight and fixings",
+   "pn": "HW002",
+   "q": 1,
+   "what": "Thin black cloth glued behind the speaker holes, so you can’t see in.",
+   "g_": 0.2,
+   "maker": "Parts Express 260-335, black speaker cloth",
+   "shop": "Parts Express, or any thin black voile locally",
+   "link": "https://www.parts-express.com/Speaker-Grill-Cloth-Black-Yard-70-Wide-260-335",
+   "price": "USD 9.98",
+   "ex": [
+    0,
+    54,
+    0
+   ],
+   "stage": 4
   }
  },
  "notModelled": [
@@ -910,8 +969,8 @@
     0
    ],
    "d": "The board is 14.2 mm deep. There's only 7.6 mm between the speaker and the back wall.",
-   "s": "Use a socket that points straight out: GCT USB4750-GF-C, 6.84 mm deep, CAD 2.42 at DigiKey.ca, 172 in stock. It goes on a strip of prototype board held in the new sound collar, clear of the speaker. The opening gets smaller to suit, and the recess goes from 2 mm to 0.5 mm.",
-   "t2": "If the pins don't match the prototype board's holes, wire them directly. The maker's drawing couldn't be opened to check."
+   "s": "A socket that points straight out: GCT USB4750-GF-C, 6.84 mm deep, CAD 2.42 at DigiKey.ca, 172 in stock on 31 December. It sits on a strip of prototype board in the sound collar, clear of the speaker. The opening gets smaller to suit, and the recess goes from 2 mm to 0.5 mm.",
+   "t2": "The six pins may not line up with the prototype board. If they don’t, they get short wires instead. The size and depth don’t change."
   },
   {
    "t": "The boards are bigger than the earlier model assumed",
@@ -945,11 +1004,11 @@
    ],
    "d": "The board is 25.5 x 17.7 mm. The pocket drawn for it was 13 x 7 mm, the size of the sensor alone.",
    "s": "Both glow lights move up 11 mm, and the board sits further in, behind a short duct to the vent holes. Same Adafruit 5665 board, no new part. The lights still clear the speaker and grille. One of the four holes ends up behind the collar, so three do the work.",
-   "t2": "Swap to a smaller sensor board if the readings run warm."
+   "t2": "One of the four vent holes sits behind the collar. If readings run warm, a smaller sensor board fits the same spot."
   },
   {
    "t": "No battery protection circuit",
-   "lvl": "Part chosen, size to confirm",
+   "lvl": "Part chosen, one price open",
    "p": [
     "protection",
     "cells",
@@ -961,8 +1020,8 @@
     0.4
    ],
    "d": "The cells are bare, and the charger only guards charging. The fuses trip on a short but don't stop a deep discharge. This was already on the risk list.",
-   "s": "One protection board for both cells: ABRA BAT-C-18650-S1-L, 3 A, from Montreal. The most Vak should draw is about 2.2 A. It sits behind the left cell, in a space 36.7 x 7 x 3 mm.",
-   "t2": "Tenergy 32190 (6 A, 36.7 x 4.2 x 2.2 mm, USD 8.49, US shop) fits the same space. ABRA's price and exact size couldn't be confirmed."
+   "s": "One protection board for both cells: ABRA BAT-C-18650-S1-L, 3 A, from Montreal. Vak should draw about 2.2 A at most. The space behind the left cell is 36.7 x 7 x 3 mm, and boards of this common type measure about 33 x 7 x 3 mm.",
+   "t2": "ABRA’s page wouldn’t load, so its price is still open. It’s in the second order, not the first. Backup: Tenergy 32190."
   },
   {
    "t": "Nothing behind the hidden power button's hole",
@@ -1014,9 +1073,9 @@
     "x",
     0
    ],
-   "d": "The middle of the speaker is 40.6 mm up and the middle of the grille is 53.9 mm up. Raising the speaker 10 mm would spoil the balance.",
-   "s": "Leave the speaker low for balance and add a printed collar with foam that joins it to the grille. A quick calculation says the grille lets sound through freely up to about 4 kHz. No bought part except foam tape.",
-   "t2": "If it measures under 80 dB, enlarge the grille downwards on both sides of the USB-C socket."
+   "d": "The middle of the speaker is 40.6 mm up and the middle of the grille is 53.9 mm up. Checking the cone’s movement also showed the USB-C strip was only 1.3 mm in front of it, and the speaker had no ledge to sit on.",
+   "s": "The speaker stays low for balance and moves 1.2 mm further in, against a new ledge. With the cone pushed out 1.5 mm, 0.5 mm of space is left. The speaker box now reaches down to the base, so it keeps about the same air inside. A printed collar and foam lead the sound to the grille.",
+   "t2": "The 1.5 mm of cone travel is my guess, because the maker gives no figure. The speaker test comes first. If it’s under 80 dB, the grille grows downwards beside the USB-C socket."
   },
   {
    "t": "Board mounts and screen clips aren't drawn",
@@ -1044,7 +1103,7 @@
   },
   {
    "t": "Parts missing from the order list",
-   "lvl": "Mostly chosen",
+   "lvl": "Parts chosen",
    "p": [
     "contacts",
     "fl_leds",
@@ -1060,12 +1119,12 @@
    ],
    "explode": 0.8,
    "d": "Battery contacts, protection board, push button, bare wiring board, screen light LEDs and guide, black grille cloth, speaker sealant.",
-   "s": "Battery contacts: Keystone 209 and 228, two of each, CAD 1.48 in all. Screen lights: Adafruit 6141 warm and 6139 cool, three of each, USD 15. Clear front: 3 mm acrylic, laser cut. Wiring board and USB-C strip: Adafruit 4785 prototype board. Screws: Keystone 29301, M2.5 x 6 mm.",
-   "t2": "Still to pick: the threaded inserts, foam tape and grille cloth. The warm lights are out of stock until about 25 January."
+   "s": "Threaded inserts: 3DLabTech M2.5 x 3.5 x 4, pack of 50, about CAD 7, Canadian shop. Foam: Frost King open-cell tape, 3/8 in x 17 ft, Canadian Tire 064-0961. Grille cloth: Parts Express 260-335, USD 9.98, or any thin black voile you can blow through. Battery contacts: Keystone 209 and 228. Screen lights: Adafruit 6141 and 6139. Clear front: 3 mm acrylic, laser cut. Screws: Keystone 29301.",
+   "t2": "The warm screen lights were out of stock until about 25 January. None of these is in the first order. All but the screen lights and clear front wait for the final design."
   },
   {
-   "t": "The base no longer rocks",
-   "lvl": "Under test",
+   "t": "The base has to rock",
+   "lvl": "Working shape, waiting for your test print",
    "p": [
     "body",
     "steel_plate",
@@ -1078,9 +1137,60 @@
     0.35,
     0.15
    ],
-   "d": "The 20 mm flat at 45° holds the second position firmly, but it stops the clock rocking back and forth. You want a curve it can rock on and settle.",
-   "s": "The base curve is being redesigned with small test prints before anything else depends on it. The base, the steel weights and the base sticker shown here are the old version.",
-   "t2": "Taking the flat away isn’t enough: by calculation the clock would settle near 59°, not 45°. The curve or the weights have to move too."
+   "d": "The old 20 mm flat at 45° stopped the clock rocking. You want a curve it rocks on and settles, and you lean to 35°.",
+   "s": "The model now has the same 35° curve as your test print. With the real parts it settles at BALREST°, weighs BALW g, and doesn’t fall back until about BALTOP°. The steel, floor, label and sound collar are refitted to it.",
+   "t2": "Your print decides the angle. Changing it a few degrees means changing one number and rerunning the checks. Nothing in the first order depends on it."
+  },
+  {
+   "t": "A straight USB-C plug hits the table",
+   "lvl": "Needs your OK",
+   "p": [
+    "body",
+    "usb"
+   ],
+   "view": [
+    0.6,
+    1,
+    0.1
+   ],
+   "d": "When the clock leans back, a normal 30 mm plug touches the table at about 34°, just before it settles.",
+   "s": "Charge with a right-angle USB-C cable, with the cable leaving sideways or up. A plug that sticks out 14 mm leaves about 6 mm at the 35° rest.",
+   "t2": "With a straight cable it can still charge standing upright. Raising the socket enough to clear the table while rocking would mean moving the speaker grille."
+  },
+  {
+   "t": "The base label crosses the case split",
+   "lvl": "Needs your OK",
+   "p": [
+    "body",
+    "face",
+    "sticker"
+   ],
+   "view": [
+    -0.4,
+    -1,
+    -0.9
+   ],
+   "d": "The standard 26.8 mm label no longer fits on one part. The split is 7.6 mm back and the curve starts at 29 mm, so opening the case would tear it.",
+   "s": "The same hexagon label at 84 %, 22.6 mm point to point, turned a quarter turn. It sits fully on the body.",
+   "t2": "The other choice is full size across the split, cut along the line. Every other product keeps the standard size."
+  },
+  {
+   "t": "The steel needed filing to size",
+   "lvl": "Solved in the model",
+   "p": [
+    "steel_plate",
+    "steel_strip",
+    "steel_block",
+    "steel_bars"
+   ],
+   "view": [
+    0.5,
+    -1,
+    0.7
+   ],
+   "d": "The middle pieces had to be filed from 25 to 18 mm, and the floor plate no longer cleared the new curve.",
+   "s": "All the steel is now standard flat bar that only needs cutting to length: 1/4 x 3/4 in for the floor plate and middle pieces, 1/4 x 1/2 in for the side bars, 1/8 x 1/4 in for the front strip. Metal Supermarkets lists all three and cuts them for you.",
+   "t2": "Price not quoted yet. It waits for the final design."
   }
  ],
  "wires": [
@@ -1199,5 +1309,17 @@
    "switch",
    "#55595c"
   ]
+ ],
+ "approve": [
+  "The inside layout, the parts and the assembly steps shown here.",
+  "The outside, which is the shape you approved with three small changes: a slimmer USB-C opening, a hexagon power button hole, and hexagon top lights.",
+  "Charging with a right-angle USB-C cable, because a straight plug hits the table when the clock leans back.",
+  "A smaller base label for Vak, 84 % of the standard size, so it doesn’t cross the case split.",
+  "three.js for this 3D page. It’s free under the MIT licence and isn’t part of the clock."
+ ],
+ "later": [
+  "The 35° base, by your rocker print.",
+  "Hexagon size and skin thickness for the top lights, by the printed light test.",
+  "Loudness, by the speaker test."
  ]
 }

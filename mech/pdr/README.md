@@ -1,5 +1,7 @@
 # PDR packaging check
 
+**Note (2026-12-31):** these are the checks for the PDR shape. The base curve changed after it; the current fit and balance checks are in `mech/review/`.
+
 **Correction, 2026-12-28:** "real parts" and "datasheet sizes" below were wrong for several boxes. The main board, charger, USB-C board and light strip were drawn too small, and some boards were missing. Don't rely on "everything fits" here. See `docs/reviews/LESSONS-3d-review.md`.
 
 `python3 package.py` places the real parts (as boxes, datasheet sizes and weights) inside the approved 2A case, checks a 2 mm wall and no overlaps, and reports the weight and centre of weight.

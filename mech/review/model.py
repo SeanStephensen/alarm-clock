@@ -6,13 +6,16 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, p) for p in ('../print', '../pdr', '../concept')]
 from build123d import *
 import parts as pp
-from vak import outer, port_cut, grille_cut, label_cut, H, D, PORT_Z, POCKET_W, POCKET_H, VENT_AF, _hex_cut
+from vak import outer, port_cut, grille_cut, label_cut, label_hex, H, D, PORT_Z, POCKET_W, POCKET_H, VENT_AF, _hex_cut
 box = pp.box
 
+FOAM = 1.8          # gap for the foam at the speaker and behind the screen frame: 4.8 mm open-cell strip, squeezed
+SPY = 42.8          # front rim of the speaker, 1.2 mm further in than before so the cone can move
 SPZ = 40.6          # speaker centre height
 MOUTH = 53.1        # front of the USB-C socket: 0.5 mm inside the back face
 GLOW_Z = 58         # back glow lights, moved up 11 mm to clear the temperature board
 HEX_AF, HEX_Y = 5.5, 19.0   # top light hexagons: size across flats, and the line they sit on
+STACK_Y, BAR = 8.4, 21.5   # front of the middle steel stack, length of the side bars: set by the balance
 SEAM = 7.6          # case split just behind the screen (see README: the 32 mm split traps the screen)
 PCB, BLACK, GOLD = '#1f3d36', '#24262a', '#c8a24a'
 CHIP, WHITE, METAL, STEEL = '#33363a', '#e9e8e3', '#b9bcbe', '#8d9499'
@@ -67,7 +70,7 @@ def build():
     body = outer(); hard = outer(soft=False)
     room = offset(hard, amount=-2.0); room1 = offset(hard, amount=-1.0)
     old = pp.build()
-    shell = body - room - box(-44.1, 44.1, 1.95, 30.6, 1.65, 3)
+    shell = body - room - box(-44.1, 44.1, 1.95, 27.6, 1.65, 3)
     fwd = box(-60, 60, -5, SEAM, -5, 95)
 
     frame = old['frame']
@@ -76,7 +79,6 @@ def build():
     face -= box(-45.3, 45.3, -1, 5, 8.9, 77.1)
     face -= box(-47.6, 47.6, 3.4, SEAM+1, 5, 85) & room1
     back = shell - fwd - port_cut() - label_cut()
-    face -= label_cut()
     for c in grille_cut(): back -= c
     for x in (-28, 28): back -= box(x-6, x+6, 48, D-.8, GLOW_Z-5.5, GLOW_Z+5.5)
     # USB-C opening: the wall closes up around the slim socket, leaving a 0.5 mm recess
@@ -89,29 +91,30 @@ def build():
     # short duct from the vent holes to the sensor, so it reads room air rather than the air in the case
     back += (box(-34.6, -21.8, 41.4, 52, 35.6, 43.4) - box(-33.6, -22.6, 41, 51.7, 36.6, 42.4)) & hard
     back -= box(-39.7, -37, 38.7, 40.7, 38, 52.6)            # 0.6 mm relief for the board's corner
-    # four pads that press the screen frame against the panel through 1 mm foam
+    # four pads that press the screen frame against the panel through foam
     for s in (1, -1):
-        for z in (32, 62): back += box(*sorted((s*43.6, s*49.5)), 8.0, 12, z, z+8) & offset(hard, amount=-.5)
+        for z in (32, 62): back += box(*sorted((s*43.6, s*49.5)), 8.0+FOAM-1, 12, z, z+8) & offset(hard, amount=-.5)
     # main board: four pegs through its holes and a hook at each short edge, on the 45 degree slope
     # top lights: the wall stays 2 mm, thinned to 0.8 mm only in seven hexagon pockets (points front and back,
     # the same way round as the speaker holes when you look at the back)
     for x in range(-39, 40, 13): back -= hex_top(x, 80, H-.8)
     for s in (1, -1):
         x0, x1 = sorted((s*40.4, s*48.4))
-        lug = (box(x0, x1, 2.2, 14, 1.7, 5.1) & offset(hard, amount=-1.9)) - cyl_z(0, 8, s*44.4, 4.9, 1.75)
+        lug = (box(x0, x1, 2.2, 14, 1.7, 6.3) & offset(hard, amount=-1.9)) - cyl_z(0, 8, s*44.4, 4.9, 1.75) 
         lug -= box(-60, 60, 8.1, 31, 1.6, 9)                             # clears the steel plate
         back += lug
-        face -= cyl_z(-1, 3, s*44.4, 4.9, 1.45) + cyl_z(-1, .9, s*44.4, 4.9, 2.5)
+        face -= cyl_z(-1, 3, s*44.4, 4.9, 1.45) + cyl_z(-1, 1.2, s*44.4, 4.9, 2.5)
     for s in (1, -1):                                 # tongues on the screen frame that slide under the body's top wall
         x0, x1 = sorted((s*22, s*34)); frame += box(x0, x1, 6.9, 13.5, 82.1, 83.7)
     face -= box(-41.5, 41.5, .8, 3.5, 6.9, 9) + box(-41.5, 41.5, .8, 3.5, 76.9, 79.1)              # slot for the screen's edge LEDs
     M['face'] = [(face, CASE)]
     back += slope_mounts() & offset(hard, amount=-.5)
+    back -= box(-60, 60, -1, SEAM, -1, 2.05)                          # the face's floor passes under the two lugs
     M['body'] = [(back, CASE)]
     for dy in (1, 2.2, 3.4): face -= Pos(0, dy, 0)*old['frame']      # straight way in for the frame and panel
     face -= box(-45.7, 45.7, 3.4, 9, 7.2, 84.6)
     M['face'] = [(face, CASE)]
-    for s in (1, -1): frame -= cyl_z(5, 7.3, s*44.4, 4.9, 1.6)      # room for the tips of the 6 mm case screws
+    for s in (1, -1): frame -= cyl_z(5, 7.6, s*44.4, 4.9, 1.6) + box(*sorted((s*40, s*49)), 3, 8, 5, 6.5)      # room for the tips of the 6 mm case screws
     M['frame'] = [(frame, INNER)]
     flip = lambda s: mirror(s, about=Plane.XZ.offset(-19.4))
     # grooves on the outer faces: the side boards slide in from the front (amp, motion sensor; booster, fuses)
@@ -127,7 +130,12 @@ def build():
     wing += lips(-39.2, -21.4, 8.8, 34.2, 31) + lips(21.5, 41.8, 8.6, 34.3, 31) + lips(21.5, 39.25, 36.5, 57, 31)
     wing -= box(-21.3, 21.3, 31, 44, 19, 62)
     wing &= offset(hard, amount=-2.2)
-    M['speaker_box'] = [(wing + box(-21.4, 21.4, 30.7, 44, 19.4, 61.8) - box(-20.2, 20.2, 32.2, 42.1, 20.6, 60.6) - cyl_y(41, 45, 0, SPZ, 20.15), INNER)]
+    # closed box behind the speaker. It reaches down to the new base curve, which wins back more air than moving
+    # the speaker in costs. The speaker drops into a recess against a 1.2 mm ledge.
+    lim = offset(hard, amount=-2.3)
+    sb = (box(-21.4, 21.4, 30.7, SPY, 11.0, 61.8) & lim) - (box(-20.2, 20.2, 32.2, SPY-3, 12.2, 60.6) & offset(hard, amount=-3.5))
+    sb -= cyl_y(SPY-4, SPY+1, 0, SPZ, 18.3) + cyl_y(SPY-1.8, SPY+1, 0, SPZ, 20.15)
+    M['speaker_box'] = [(wing + sb, INNER)]
     M['light_bar'] = [(box(-41, 41, 15.2, 22.8, 80.1, 81.0), WHITE)]
     # flat black mask against the underside of the top: keeps each light inside its hexagon
     mask = box(-42.3, 42.3, 14.6, 23.4, 83.55, 83.95) & offset(hard, amount=-2.0)
@@ -135,11 +143,15 @@ def build():
     for x in range(-39, 40, 13): mask -= hex_top(x, 80, 90)
     M['light_mask'] = [(mask, '#26282a')]
     # sound collar: joins the speaker to the grille and carries the board with the USB-C socket and button
-    ring = (box(-21.4, 21.4, 44.1, 51.4, 19.4, 62.6) - box(-20.2, 20.2, 44, 52, 20.6, 61.4)) & offset(hard, amount=-2.2)
+    ring = (box(-21.4, 21.4, SPY+FOAM, 51.4, 19.4, 62.6) - box(-20.2, 20.2, 44, 52, 20.6, 61.4)) & offset(hard, amount=-2.2)
     for s in (1, -1):
-        ring += box(*sorted((s*18.4, s*21)), 46.5, 47.7, 35.2, 43.8) + box(*sorted((s*18.4, s*21)), 44.1, 46.6, 34.2, 35.3) + box(*sorted((s*18.4, s*21)), 44.1, 46.6, 43.7, 44.8)
+        ring += box(*sorted((s*18.4, s*21)), 46.5, 47.7, 35.2, 43.8) + box(*sorted((s*18.4, s*21)), SPY+FOAM, 46.6, 34.2, 35.3) + box(*sorted((s*18.4, s*21)), SPY+FOAM, 46.6, 43.7, 44.8)
+    # flange that the foam seals against, clear of the moving cone; notched for the ends of the USB-C strip
+    fl = box(-21.4, 21.4, SPY+FOAM, SPY+FOAM+1.2, 19.4, 62.6) - box(-18, 18, 44, 47, 22.6, 58.6)
+    ring += fl
+    ring -= box(-20.25, 20.25, 44, 46.45, 35.3, 43.7)
     M['collar'] = [(ring, INNER)]
-    rack = box(-16.6, 16.6, 8, 30.6, 33.2, 34.4) + box(-16.6, 16.6, 29.6, 30.6, 33.2, 77.6) + box(-16.6, 16.6, 8, 30.6, 76.4, 77.6)
+    rack = box(-16.6, 16.6, 8, 30.6, 33.5, 34.4) + box(-16.6, 16.6, 29.6, 30.6, 33.5, 77.6) + box(-16.6, 16.6, 8, 30.6, 76.4, 77.6)
     rack -= box(-10, 10, 29, 31, 40, 70)
     for y, x0, x1, top in ((14.0, 11, 16.6, 75.9), (19.8, 8, 10.9, 75.9), (27.3, 12.5, 16.6, 75.0)):   # grooves for the three boards
         for s in (1, -1):
@@ -154,8 +166,8 @@ def build():
                    (box(-6, 6, 4.9, 5.05, 7.6, 14), '#b9782f')]
 
     # --- speaker, lights, touch ---------------------------------------------------------
-    sp = cyl_y(42.2, 44, 0, SPZ, 20) - cyl_y(43, 45, 0, SPZ, 17.5)
-    M['speaker'] = [(sp, METAL), (cyl_y(42.4, 43.4, 0, SPZ, 17.5), '#3b3d40'), (cyl_y(39, 42.2, 0, SPZ, 12), '#5a5d60')]
+    sp = cyl_y(SPY-1.8, SPY, 0, SPZ, 20) - cyl_y(SPY-1, SPY+1, 0, SPZ, 17.5)
+    M['speaker'] = [(sp, METAL), (cyl_y(SPY-1.6, SPY-.6, 0, SPZ, 17.5), '#3b3d40'), (cyl_y(SPY-5, SPY-1.8, 0, SPZ, 12), '#5a5d60')]
     leds = [(box(x-1.75, x+1.75, 17.25, 20.75, 81.0, 82.9), WHITE) for x in range(-39, 40, 13)]
     M['top_lights'] = leds
     M['glow_lights'] = [(box(x-5, x+5, 46.4, 47.5, GLOW_Z-5, GLOW_Z+5), WHITE) for x in (-28, 28)] + [(box(x-2.5, x+2.5, 47.5, 49.1, GLOW_Z-2.5, GLOW_Z+2.5), '#f4efdc') for x in (-28, 28)]
@@ -207,12 +219,17 @@ def build():
         chips=((8.1, 12, 1.5, 1.5, .5, WHITE),), conns=((5.8, 0, 6, 4.3, 3, BLACK), (5.8, 21.2, 6, 4.3, 3, BLACK))), stand_back(-21.5, 38.9, 26.8))
 
     # --- steel, screws, sticker ------------------------------------------------------------
-    M['steel_plate'] = [(box(-44, 44, 8.35, 30.55, 1.65, 8.0), STEEL)]
+    M['steel_plate'] = [(box(-44, 44, 8.35, 27.4, 1.65, 8.0), STEEL)]
     M['steel_strip'] = [(box(-40, 40, 2.0, 8.3, 1.65, 4.83), STEEL)]
-    M['steel_block'] = [(box(-15, 15, 8.4, 26.4, 8+i*6.35, 14.3+i*6.35) & box(-20, 20, 0, 30, 8, 33.2), STEEL) for i in range(4)]
-    M['steel_bars'] = [(box(*sorted((s*38, s*44.35)), 8.4, 29.9, 8, 20.7), STEEL) for s in (1, -1)]
-    M['screws'] = [(cyl_z(-.05, .9, s*44.4, 4.9, 2.25) + cyl_z(.9, 6.9, s*44.4, 4.9, 1.25), '#6f7478') for s in (1, -1)]
-    M['inserts'] = [((cyl_z(2.05, 5.05, s*44.4, 4.9, 1.75) - cyl_z(2, 8, s*44.4, 4.9, 1.25)), '#c9a14a') for s in (1, -1)]
-    hexa = lambda r, z0, z1: extrude(Pos(0, 16.5, z0)*RegularPolygon(r, 6, rotation=30), amount=z1-z0)
-    M['sticker'] = [(hexa(13.4, .05, .28), WHITE)]
+    M['steel_block'] = [(box(-15, 15, STACK_Y, STACK_Y+19.05, 8+i*6.35, 14.35+i*6.35), STEEL) for i in range(4)]
+    M['steel_bars'] = [(box(*sorted((s*38, s*44.35)), 8.4, 8.4+BAR, 8, 20.7), STEEL) for s in (1, -1)]
+    M['screws'] = [(cyl_z(.2, 1.2, s*44.4, 4.9, 2.25) + cyl_z(1.2, 7.2, s*44.4, 4.9, 1.25), '#6f7478') for s in (1, -1)]
+    M['board_screws'] = [(cyl_y(37.6, 38.9, -24.0, z, 2.25) + cyl_y(38.9, 44.9, -24.0, z, 1.25), '#6f7478') for z in (29.3, 49.8)]
+    M['inserts'] = [((cyl_z(2.1, 6.1, s*44.4, 4.9, 1.75) - cyl_z(2, 8, s*44.4, 4.9, 1.25)), '#c9a14a') for s in (1, -1)]
+    M['sticker'] = [(label_hex(11.3, .05, .28), WHITE)]
+    # --- soft parts: foam shown squeezed to its fitted thickness, and the grille cloth
+    g = .02
+    gasket = box(-21.3, 21.3, SPY+g, SPY+FOAM-g, 19.5, 61.7) - box(-18, 18, 40, 47, 22.6, 58.6)
+    M['foam'] = [(gasket, '#55595c')] + [(box(*sorted((s*43.8, s*47.2)), 7+g, 7+FOAM-g, z+.5, z+7.5), '#55595c') for s in (1, -1) for z in (32, 62)]
+    M['cloth'] = [(box(-20.6, 20.6, 51.42, 51.54, 44.4, 62.4), '#1f2022')]
     return M

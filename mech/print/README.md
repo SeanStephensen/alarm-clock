@@ -1,19 +1,22 @@
-# Printed parts (old split, don't print the case yet)
+# Printed parts
 
-**2026-12-29:** the approved split is 7.6 mm behind the face (`mech/review/model.py`), not the 32 mm one below, and the base shape is under test. The case parts here get redrawn once the base is settled. The two test samples are still good to print.
+The case is drawn in `mech/review/model.py`. After `mech/review/check.py`, run `python3 case.py` here to write its STL files to `out/` (not tracked) and print the sizes. `python3 parts.py` does the same for the test samples. These are for sizing, pricing and tests; release files come at the CDR.
 
-`python3 parts.py` splits the approved case into printable parts, checks that they clear each other and the packaged electronics, and prints sizes and weights. It writes STL files to `out/` (not tracked). These are for sizing and pricing, not release files: details such as contacts, clips and tolerances come at CDR.
+**Don't print the case yet:** the 35° base waits for the printed rocker test. The speaker box and the test samples can be printed now.
 
 | Part | Qty | Size (mm) | Each (g, PETG) |
 |---|---|---|---|
-| Front | 1 | 101 x 86 x 32 | 32 |
-| Back | 1 | 99.2 x 85.8 x 27.6 | 27 |
-| Screen frame (either panel) | 1 | 94.8 x 79.7 x 3.4 | 8 |
-| Battery cradle (left and right are mirrored) | 2 | 71.6 x 20.8 x 20.1 | 10 |
-| Speaker box | 1 | 42 x 40 x 13 | 6 |
-| Board tray | 1 | 45.4 x 33.2 x 20.2 | 4 |
-| Light bar | 1 | 34 x 12 x 5.1 | 1 |
-| **One clock** | **8 pieces** | | **about 97** |
+| Face | 1 | 101.0 x 7.6 x 86.0 | 10.0 |
+| Body | 1 | 101.0 x 51.4 x 86.0 | 48.5 |
+| Screen frame | 1 | 94.8 x 9.9 x 79.7 | 7.8 |
+| Battery cradle, left | 1 | 23.1 x 21.3 x 71.6 | 10.3 |
+| Battery cradle, right | 1 | 24.4 x 21.8 x 71.6 | 10.4 |
+| Speaker box | 1 | 84.2 x 12.7 x 64.9 | 12.9 |
+| Sound collar | 1 | 42.8 x 6.8 x 43.2 | 2.2 |
+| Board rack | 1 | 33.2 x 22.6 x 44.1 | 3.1 |
+| Top light bar | 1 | 82.0 x 7.6 x 0.9 | 0.7 |
+| Hexagon mask (black) | 1 | 83.2 x 8.8 x 0.4 | 0.3 |
+| **One clock** | **10 pieces** | | **about 106** |
 | Test sample (touch and glow, printed first) | 1 | 80 x 40 x 12 | 13 |
 | Hexagon light test: plate, black mask, light bar | 1 | 46 x 56 x 5 | 8 in all |
 
@@ -21,6 +24,4 @@
 
 Allow about 25% more for supports and waste. The light guide is laser-cut acrylic and the weights are steel, so neither is printed.
 
-**How it opens:** the case splits 32 mm back, where the flat base and flat top already end. Two M2.5 screws go in low on the back, and two tabs hook under the top.
-
-**Screen height (found while splitting, 2026-12-26):** the packaging check allowed 71 mm for the screen, but the panels are 77.0 mm (e-paper) and 75.2 mm (memory LCD). The frame here holds the e-paper at 7.4 to 85.0 mm up and the memory LCD at 5.6 to 81.4 mm up, which leaves a 1 mm wall above the e-paper. The steel follows `mech/pdr/package.py`: a plate behind the screen, a thinner strip under it and two side bars, on a 1.65 mm printed floor. Still to check: the window position against each panel's own borders.
+**How it opens:** the case splits 7.6 mm behind the face (approved 2026-12-29). Two tongues on the screen frame hook under the top, and two M2.5 screws go up through the base into threaded inserts.

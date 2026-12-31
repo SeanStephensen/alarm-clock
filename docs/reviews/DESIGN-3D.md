@@ -1,6 +1,6 @@
 # 3D design review: Vak clock 1, rev A
 
-**Status: approved by the owner on 2026-12-31 (review model 4).** The first test order still waits for the rocker print test.
+**Status: open. Review model 4 (2026-12-31) is ready for the owner's approval.** The first test order also waits for the rocker print test and the owner's go-ahead to order.
 
 Page: https://claude.ai/artifact/95EVhjpntJmhZocyxY6DKY (source `site/review/`, model `mech/review/`).
 
@@ -44,4 +44,4 @@ Decided later, by a test:
 
 ## Approval
 - 2026-12-29, case split only: "For Vak seam, yes."
-- 2026-12-31, whole design as listed under "What the approval covers": the owner chose "Approve the review" on the decision card. The 35° base, the hexagon light size and the loudness stay open until their tests.
+- 2026-12-31, whole design: **not approved.** The owner tapped "Approve the review" on the decision card, then said it was a mistake: "I still need to approve both reviews my mistake". Everything under "What the approval covers" is still a proposal.

@@ -10,7 +10,7 @@ done = true
 
 [[criteria]]
 text = "3D design review page approved by the owner, before any parts are ordered"
-done = true
+done = false
 
 [[criteria]]
 text = "Test order bought: only parts for a named test (owner orders)"
